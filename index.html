@@ -184,53 +184,70 @@ section{padding:70px 0}
 .clip-raster{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
 .clip{position:relative;width:min(340px,82vw);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;
   box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 100px rgba(0,0,0,.6),0 0 80px rgba(16,185,129,.15)}
-.cam{position:absolute;left:0;right:0;top:0;height:37.5%;overflow:hidden;
-  background:radial-gradient(120% 90% at 50% 120%,#2b3242,#12151c 70%)}
-.cam .raum{position:absolute;inset:0;background:
-  radial-gradient(60px 120px at 14% 30%,rgba(145,70,255,.45),transparent 70%),
-  radial-gradient(80px 140px at 88% 25%,rgba(16,185,129,.4),transparent 70%),
-  linear-gradient(180deg,transparent 60%,rgba(0,0,0,.4))}
-.person{position:absolute;left:50%;bottom:-6%;width:46%;height:96%;transform:translateX(-50%);animation:wippen 4s ease-in-out infinite}
-.person .kopf{position:absolute;left:50%;top:8%;width:46%;aspect-ratio:1/1.15;transform:translateX(-50%);border-radius:48%;
-  background:radial-gradient(circle at 40% 35%,#5a6274,#363c4a 70%)}
-.person .hs{position:absolute;left:50%;top:4%;width:62%;height:26%;transform:translateX(-50%);border:6px solid #1a1d24;border-bottom:0;border-radius:60% 60% 0 0}
-.person .hs::before,.person .hs::after{content:"";position:absolute;bottom:-22px;width:16px;height:26px;border-radius:7px;background:var(--rasta)}
-.person .hs::before{left:-12px}.person .hs::after{right:-12px}
-.person .koerper{position:absolute;left:50%;bottom:0;width:100%;height:44%;transform:translateX(-50%);border-radius:48% 48% 0 0;
-  background:linear-gradient(180deg,#2a2f3a,#1b1f27)}
-@keyframes wippen{50%{transform:translateX(-50%) translateY(-3px) rotate(-1.5deg)}}
-.track{position:absolute;left:30%;top:7%;width:40%;height:56%;border:2px solid #FBBF24;border-radius:6px;animation:tracken 4s ease-in-out infinite;opacity:.85}
-.track::after{content:"FACE";position:absolute;top:-1px;left:-1px;transform:translateY(-100%);font:700 9px/1 var(--mono);background:#FBBF24;color:#1A1203;padding:3px 5px;border-radius:4px 4px 0 0}
-@keyframes tracken{50%{transform:translate(-1px,-3px) rotate(-1.5deg)}}
-.live{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:6px;font:700 10px/1 var(--font);letter-spacing:.06em;padding:5px 8px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff}
-.live i{width:6px;height:6px;border-radius:50%;background:#E11D48;animation:puls 1s infinite}
-.game{position:absolute;left:0;right:0;bottom:0;top:37.5%;overflow:hidden;
-  background:linear-gradient(180deg,#3b2a6b 0%,#a2407a 38%,#f59e0b 62%,#2b1d12 62.5%,#140d08 100%)}
-.game .sonne{position:absolute;left:50%;top:32%;width:120px;height:120px;transform:translate(-50%,-50%);border-radius:50%;
-  background:radial-gradient(circle,#FDE68A,#FBBF24 55%,transparent 72%);filter:blur(1px)}
-.game .berge{position:absolute;left:-10%;right:-10%;top:42%;height:22%;
-  background:linear-gradient(135deg,transparent 33%,#1d1431 33.5%) 0 0/120px 100% repeat-x,
-             linear-gradient(225deg,transparent 33%,#1d1431 33.5%) 60px 0/120px 100% repeat-x;opacity:.9;animation:scroll 9s linear infinite}
-.game .boden{position:absolute;left:-50%;right:-50%;top:62.5%;bottom:0;transform:perspective(220px) rotateX(58deg);transform-origin:top;
-  background:
-   repeating-linear-gradient(90deg,rgba(251,191,36,.55) 0 2px,transparent 2px 40px),
-   repeating-linear-gradient(0deg,rgba(225,29,72,.5) 0 2px,transparent 2px 30px);animation:boden 1s linear infinite}
-@keyframes boden{to{background-position:0 0,0 30px}}
-@keyframes scroll{to{background-position:-120px 0,-60px 0}}
-.game .auto{position:absolute;left:50%;bottom:12%;width:84px;height:34px;transform:translateX(-50%);border-radius:12px 12px 6px 6px;
-  background:linear-gradient(180deg,#10B981,#047857);box-shadow:0 0 24px rgba(16,185,129,.6);animation:fahren 2.4s ease-in-out infinite}
-.game .auto::before{content:"";position:absolute;left:14px;right:14px;top:-14px;height:16px;border-radius:10px 10px 0 0;background:#065f46}
-.game .auto::after{content:"";position:absolute;left:6px;right:6px;bottom:4px;height:5px;background:linear-gradient(90deg,#E11D48 0 18%,transparent 18% 82%,#E11D48 82%);border-radius:2px}
-@keyframes fahren{0%,100%{transform:translateX(-80%)}50%{transform:translateX(-20%)}}
-.hud{position:absolute;right:10px;top:18%;font:800 11px/1.2 var(--mono);color:#fff;text-align:right;text-shadow:0 1px 3px #000}
-.hud b{display:block;font-size:18px;color:#FBBF24}
 .trenn{position:absolute;left:0;right:0;top:37.5%;height:2px;background:var(--rasta);z-index:2}
-.untertitel{position:absolute;left:6%;right:6%;top:37.5%;transform:translateY(-50%);z-index:3;text-align:center;
-  font:900 clamp(22px,6.6vw,29px)/1.15 Arial,Helvetica,sans-serif;color:#fff;letter-spacing:.01em;
-  -webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:0 3px 0 #000,0 4px 12px rgba(0,0,0,.6)}
-.untertitel span{display:inline-block;opacity:0;transform:scale(.6) translateY(6px);transition:opacity .15s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.szene{position:absolute;inset:0;width:100%;height:100%;display:block}
+.game{position:absolute;left:0;right:0;bottom:0;top:37.5%;overflow:hidden;background:#03050a}
+.cam2{position:absolute;left:0;right:0;top:0;height:37.5%;overflow:hidden;background:#05070b}
+.cam2 .mic{position:absolute;left:-4px;bottom:-6px;height:86%;width:auto;z-index:2;filter:drop-shadow(0 6px 10px rgba(0,0,0,.7))}
+.rgb-rahmen{position:absolute;inset:9px;border-radius:14px;padding:2px;z-index:1;
+  background:conic-gradient(from 0deg,#10B981,#22d3ee,#9146FF,#E11D48,#FBBF24,#10B981);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.85;animation:rgbDreh 6s linear infinite}
+.rgb-rahmen::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:0 0 18px rgba(34,211,238,.35)}
+@keyframes rgbDreh{to{filter:hue-rotate(360deg)}}
+.drittel{position:absolute;inset:11px;border-radius:12px;z-index:1;pointer-events:none;
+  background:linear-gradient(90deg,transparent calc(33.3% - .5px),rgba(255,255,255,.06) 33.3%,transparent calc(33.3% + .5px),transparent calc(66.6% - .5px),rgba(255,255,255,.06) 66.6%,transparent calc(66.6% + .5px)),
+  linear-gradient(180deg,transparent calc(33.3% - .5px),rgba(255,255,255,.06) 33.3%,transparent calc(33.3% + .5px),transparent calc(66.6% - .5px),rgba(255,255,255,.06) 66.6%,transparent calc(66.6% + .5px))}
+.tracking{position:absolute;left:50%;top:52%;width:34%;aspect-ratio:1/1.08;transform:translate(-50%,-50%);z-index:3;animation:folgen 5s ease-in-out infinite}
+@keyframes folgen{0%,100%{transform:translate(-50%,-50%)}30%{transform:translate(-46%,-53%)}65%{transform:translate(-53%,-48%)}}
+.ecke{position:absolute;width:16px;height:16px;border:2px solid #34D399;filter:drop-shadow(0 0 4px rgba(52,211,153,.8))}
+.e1{left:0;top:0;border-right:0;border-bottom:0;border-radius:4px 0 0 0}.e2{right:0;top:0;border-left:0;border-bottom:0;border-radius:0 4px 0 0}
+.e3{left:0;bottom:0;border-right:0;border-top:0;border-radius:0 0 0 4px}.e4{right:0;bottom:0;border-left:0;border-top:0;border-radius:0 0 4px 0}
+.kreuz{position:absolute;left:50%;top:50%;width:22px;height:22px;transform:translate(-50%,-50%);
+  background:linear-gradient(#34D399,#34D399) center/1.5px 100% no-repeat,linear-gradient(#34D399,#34D399) center/100% 1.5px no-repeat;opacity:.85}
+.kreuz::after{content:"";position:absolute;inset:4px;border:1.5px solid rgba(52,211,153,.7);border-radius:50%}
+.tlabel{position:absolute;left:50%;top:-6px;transform:translate(-50%,-100%);white-space:nowrap;font:700 9.5px/1 var(--mono);letter-spacing:.06em;color:#06140E;background:#34D399;padding:4px 7px;border-radius:5px;box-shadow:0 0 12px rgba(52,211,153,.5)}
+.tlabel b{font-weight:800}
+.pegel{position:absolute;right:18px;top:20%;bottom:16%;display:flex;gap:3px;z-index:3;padding:5px;border-radius:7px;background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.08)}
+.pegel .kanal{display:flex;flex-direction:column-reverse;gap:2px;width:6px}
+.pegel i{flex:1;border-radius:1px;background:rgba(255,255,255,.07);transition:background .06s}
+.pegel i.g{background:#22c55e;box-shadow:0 0 4px rgba(34,197,94,.6)}
+.pegel i.y{background:#FBBF24;box-shadow:0 0 4px rgba(251,191,36,.6)}
+.pegel i.r{background:#ef4444;box-shadow:0 0 4px rgba(239,68,68,.7)}
+.live{position:absolute;display:flex;align-items:center;gap:6px;font:700 10px/1 var(--font);letter-spacing:.06em;padding:5px 8px;border-radius:6px;background:rgba(0,0,0,.6);color:#fff}
+.live i{width:6px;height:6px;border-radius:50%;background:#E11D48;animation:puls 1s infinite}
+.cam2 .live{z-index:4;left:16px;top:16px}
+.game .score{position:absolute;left:10px;top:56px;display:flex;align-items:stretch;border-radius:7px;overflow:hidden;font:800 12px/1 var(--mono);color:#fff;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:2}
+.score span{padding:5px 8px}
+.score .t1{background:rgba(34,211,238,.85);color:#031318}.score .t2{background:rgba(225,29,72,.85)}
+.score .uhr{background:rgba(5,7,11,.85);font-size:11px;letter-spacing:.04em}
+.killfeed{position:absolute;right:8px;top:56px;display:grid;gap:3px;justify-items:end;z-index:2}
+.kf{display:flex;align-items:center;gap:5px;padding:3px 7px;border-radius:4px;background:rgba(5,7,11,.72);font:700 9.5px/1.2 var(--font);color:#e6edf5;border-right:2px solid transparent;animation:kfRein .35s var(--ease)}
+.kf.ich{border-right-color:#FBBF24;background:rgba(40,30,5,.75)}
+.kf .a{color:#22d3ee}.kf .o{color:#fb7185}
+.kf svg{width:18px;height:8px;fill:#cbd5e1}
+@keyframes kfRein{from{opacity:0;transform:translateX(12px)}}
+.fadenkreuz{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%);z-index:2;filter:drop-shadow(0 0 3px rgba(0,0,0,.9))}
+.vital{position:absolute;left:10px;bottom:44px;display:grid;gap:4px;z-index:2;width:44%}
+.v-zeile{display:flex;align-items:center;gap:6px;font:800 11px/1 var(--mono);color:#fff;text-shadow:0 1px 2px #000}
+.v-sym{width:14px;text-align:center;color:#f1f5f9;font-size:11px}
+.v-sym.sh{color:#60a5fa}
+.v-bar{flex:1;height:7px;display:flex;gap:2px;transform:skewX(-18deg)}
+.v-bar.hp{background:rgba(255,255,255,.12);border-radius:1px}
+.v-bar.hp i{display:block;height:100%;background:linear-gradient(90deg,#e2e8f0,#fff);box-shadow:0 0 6px rgba(255,255,255,.5)}
+.v-bar.sh i{flex:1;background:#3b82f6;box-shadow:0 0 6px rgba(59,130,246,.7)}
+.v-bar.sh i.leer{background:rgba(59,130,246,.2);box-shadow:none}
+.munition{position:absolute;right:10px;bottom:44px;z-index:2;text-align:right;color:#fff;text-shadow:0 1px 3px #000;font-family:var(--mono)}
+.munition b{font-size:22px;font-weight:800}
+.munition span{font-size:12px;opacity:.7;margin-left:3px}
+.munition em{display:block;font-style:normal;font-size:8.5px;letter-spacing:.14em;opacity:.65;margin-top:1px}
+.untertitel{position:absolute;left:4%;right:4%;top:37.5%;transform:translateY(-50%);z-index:5;text-align:center;
+  font-family:"Arial Black","Arial",Helvetica,sans-serif;font-weight:900;letter-spacing:.01em;line-height:1.02;
+  -webkit-text-stroke:6px #000;paint-order:stroke fill;text-shadow:0 4px 0 rgba(0,0,0,.85),0 8px 18px rgba(0,0,0,.55)}
+.untertitel span{display:block;opacity:0;transform:scale(.55) translateY(8px);transition:opacity .14s,transform .32s cubic-bezier(.3,1.7,.5,1)}
+.untertitel .z1{color:#fff;font-size:clamp(20px,6.2vw,26px)}
+.untertitel .z2{color:#FFE600;font-size:clamp(30px,9.4vw,40px);margin-top:2px}
 .untertitel span.da{opacity:1;transform:none}
-.untertitel span.jetzt{color:#FBBF24}
 .clip-meta{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;font:600 12px/1.2 var(--font);color:#fff;text-shadow:0 1px 3px #000}
 .clip-meta .av{width:26px;height:26px;border-radius:50%;background:var(--rasta);flex:none;box-shadow:0 0 0 2px #fff}
 .clip-meta .zeit{margin-left:auto;font-family:var(--mono);opacity:.85}
@@ -385,16 +402,37 @@ footer{margin-top:40px;border-top:1px solid var(--kante);background:rgba(10,12,1
 .mk .th{position:relative;border-radius:11px;overflow:hidden;background:#000}
 .m-raster.hoch .th{aspect-ratio:9/16}
 .m-raster.quer .th{aspect-ratio:16/9}
-.th .fc{position:absolute;left:0;right:0;top:0;height:37.5%;background:radial-gradient(60% 80% at 50% 110%,#3a4152,#151820)}
-.th .fc::after{content:"";position:absolute;left:50%;bottom:0;width:34%;height:70%;transform:translateX(-50%);border-radius:50% 50% 0 0;background:#2a2f3a}
-.th .gp{position:absolute;left:0;right:0;bottom:0;top:37.5%}
-.th .ut{position:absolute;left:6%;right:6%;top:37.5%;transform:translateY(-50%);text-align:center;font:900 13px/1.1 Arial,sans-serif;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill}
 .th .dauer{position:absolute;right:6px;bottom:6px;font:700 10.5px/1 var(--mono);padding:4px 6px;border-radius:6px;background:rgba(0,0,0,.7);color:#fff}
 .th .check{position:absolute;left:7px;top:7px;width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.4);display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;cursor:pointer}
 .mk.gewaehlt .check{background:#10B981;border-color:#10B981}
-.th .cam169{position:absolute;right:4%;top:6%;width:24%;aspect-ratio:16/9;border-radius:6px;border:2px solid rgba(255,255,255,.5);background:radial-gradient(40% 70% at 50% 110%,#3a4152 0 60%,transparent 61%),radial-gradient(18% 30% at 50% 45%,#4a5263 0 90%,transparent 92%),#151820}
-.th .sonne169{position:absolute;left:18%;top:22%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#FDE68A,#FBBF24 55%,transparent 72%)}
-.th .berg169{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(135deg,transparent 33%,rgba(20,14,30,.85) 33.5%) 0 0/90px 100% repeat-x,linear-gradient(225deg,transparent 33%,rgba(20,14,30,.85) 33.5%) 45px 0/90px 100% repeat-x}
+.th .fc2{position:absolute;left:0;right:0;top:0;height:37.5%;overflow:hidden;background:#05070b}
+.th .rgb-mini{position:absolute;inset:5px;border-radius:8px;padding:1.5px;background:conic-gradient(#10B981,#22d3ee,#9146FF,#E11D48,#FBBF24,#10B981);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;opacity:.8}
+.th .wave{position:absolute;left:12%;right:12%;bottom:9px;height:18%;filter:drop-shadow(0 0 3px rgba(52,211,153,.6))}
+.th .rec{position:absolute;right:10px;top:10px;font:800 8.5px/1 var(--mono);color:#fff;background:rgba(225,29,72,.9);padding:3px 5px;border-radius:4px;letter-spacing:.06em}
+.th .tr-mini{position:absolute;left:50%;top:48%;width:26%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:linear-gradient(#34D399,#34D399) 0 0/9px 2px,linear-gradient(#34D399,#34D399) 0 0/2px 9px,linear-gradient(#34D399,#34D399) 100% 0/9px 2px,linear-gradient(#34D399,#34D399) 100% 0/2px 9px,
+  linear-gradient(#34D399,#34D399) 0 100%/9px 2px,linear-gradient(#34D399,#34D399) 0 100%/2px 9px,linear-gradient(#34D399,#34D399) 100% 100%/9px 2px,linear-gradient(#34D399,#34D399) 100% 100%/2px 9px;background-repeat:no-repeat;filter:drop-shadow(0 0 3px rgba(52,211,153,.8))}
+.th .gp2{position:absolute;left:0;right:0;bottom:0;top:37.5%;overflow:hidden}
+.th .fk-mini{position:absolute;left:50%;top:50%;width:16px;height:16px;transform:translate(-50%,-50%);opacity:.9;
+  background:linear-gradient(#7CFFB2,#7CFFB2) center/1.5px 100% no-repeat,linear-gradient(#7CFFB2,#7CFFB2) center/100% 1.5px no-repeat}
+.th .ut2{position:absolute;left:4%;right:4%;top:37.5%;transform:translateY(-50%);text-align:center;z-index:2;font-family:"Arial Black",Arial,sans-serif;font-weight:900;line-height:1;
+  -webkit-text-stroke:3.5px #000;paint-order:stroke fill;text-shadow:0 2px 0 rgba(0,0,0,.85)}
+.th .ut2 span{display:block;color:#fff;font-size:11.5px}
+.th .ut2 b{display:block;color:#FFE600;font-size:17px;margin-top:1px}
+.th .vign{position:absolute;inset:0;background:radial-gradient(120% 90% at 30% 40%,transparent 40%,rgba(0,0,0,.65))}
+.th .rang{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:6px;padding:5px 9px 5px 6px;border-radius:7px;font:800 11px/1 var(--font);letter-spacing:.08em;color:#fff;
+  background:linear-gradient(135deg,rgba(14,20,34,.85),rgba(14,20,34,.6));border:1px solid rgba(255,255,255,.18);box-shadow:0 6px 18px rgba(0,0,0,.5)}
+.th .rang i{width:16px;height:16px;flex:none;background:linear-gradient(135deg,#a5f3fc,#38bdf8 45%,#6366f1);clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);filter:drop-shadow(0 0 4px #38bdf8)}
+.th .rang.hl i{background:linear-gradient(135deg,#FDE68A,#FBBF24 50%,#E11D48);clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
+.th .th-titel{position:absolute;left:12px;bottom:30px;font-family:"Arial Black",Arial,sans-serif;font-weight:900;line-height:.95;color:#fff;font-size:clamp(14px,2.2vw,22px);
+  text-shadow:0 3px 0 rgba(0,0,0,.6),0 6px 20px rgba(0,0,0,.6);letter-spacing:-.01em}
+.th .th-titel b{display:block;font-size:1.45em;background:linear-gradient(90deg,var(--n1),var(--n2));-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 rgba(0,0,0,.6))}
+.th .cam-ov{position:absolute;right:10px;bottom:10px;width:30%;aspect-ratio:16/9;border-radius:8px;overflow:hidden;padding:2px;background:conic-gradient(#10B981,#22d3ee,#9146FF,#E11D48,#FBBF24,#10B981);box-shadow:0 8px 20px rgba(0,0,0,.6)}
+.th .cam-ov>span{position:relative;display:block;width:100%;height:100%;border-radius:6px;overflow:hidden;background:#05070b}
+.th .cam-ov .tr-mini{width:34%}
+.th .dauer.links{right:auto;left:10px;bottom:9px}
+.th .play{z-index:2;width:52px;height:52px;background:rgba(255,255,255,.14);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.4);box-shadow:0 8px 26px rgba(0,0,0,.5);font-size:18px;padding-left:3px}
 .th .play{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;font-size:16px;border:1px solid rgba(255,255,255,.25)}
 .mk .nm{margin:9px 2px 2px;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mk .sub{margin:0 2px 8px;font-size:11.5px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -444,6 +482,87 @@ select.ein option{background:#1b1e24}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="fxBlur8" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="fxBlur3" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="3"/></filter>
+    <linearGradient id="gNacht" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#03050a"/><stop offset=".5" stop-color="#0a0f1d"/><stop offset=".62" stop-color="#070a12"/><stop offset="1" stop-color="#030408"/></linearGradient>
+    <linearGradient id="gBoden" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c111c"/><stop offset="1" stop-color="#020306"/></linearGradient>
+    <radialGradient id="gVignette" cx=".5" cy=".5" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
+    <linearGradient id="gWand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0e15"/><stop offset="1" stop-color="#05070b"/></linearGradient>
+    <radialGradient id="gSubjektLicht" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#2a3346" stop-opacity=".8"/><stop offset="1" stop-color="#2a3346" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gMic" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0d1017"/><stop offset=".45" stop-color="#3a4252"/><stop offset="1" stop-color="#0d1017"/></linearGradient>
+    <pattern id="pHex" width="16" height="27.7" patternUnits="userSpaceOnUse">
+      <path d="M8 0l8 4.6v9.2L8 18.5 0 13.8V4.6zM0 18.5v9.2M16 18.5v9.2" fill="none" stroke="#1a2030" stroke-width="1"/>
+    </pattern>
+
+    <!-- Nacht-Arena (Gameplay) -->
+    <symbol id="sArena" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="180" fill="url(#gNacht)"/>
+      <ellipse cx="110" cy="22" rx="90" ry="34" style="fill:var(--n1,#22d3ee)" opacity=".16" filter="url(#fxBlur8)"/>
+      <ellipse cx="230" cy="26" rx="90" ry="34" style="fill:var(--n2,#a855f7)" opacity=".16" filter="url(#fxBlur8)"/>
+      <path d="M0 74L30 68V54h22v12l40-3V46h14v16l38 1V36h18v27l40 1V48h16v16l38 2V52h20v16l24 4v44H0z" fill="#060910"/>
+      <g opacity=".85">
+        <rect x="34" y="58" width="3" height="1.4" style="fill:var(--n1,#22d3ee)"/><rect x="42" y="61" width="3" height="1.4" style="fill:var(--n1,#22d3ee)"/>
+        <rect x="96" y="52" width="3" height="1.4" style="fill:var(--n2,#a855f7)"/><rect x="152" y="42" width="3" height="1.4" style="fill:var(--n1,#22d3ee)"/>
+        <rect x="158" y="48" width="3" height="1.4" style="fill:var(--n2,#a855f7)"/><rect x="218" y="54" width="3" height="1.4" style="fill:var(--n1,#22d3ee)"/>
+        <rect x="262" y="58" width="3" height="1.4" style="fill:var(--n2,#a855f7)"/>
+      </g>
+      <g filter="url(#fxBlur8)">
+        <polygon points="120,40 70,180 170,180" style="fill:var(--n1,#22d3ee)" opacity=".24"><animateTransform attributeName="transform" type="rotate" values="-10 120 40;10 120 40;-10 120 40" dur="8s" repeatCount="indefinite"/></polygon>
+        <polygon points="204,40 150,180 258,180" style="fill:var(--n2,#a855f7)" opacity=".22"><animateTransform attributeName="transform" type="rotate" values="9 204 40;-9 204 40;9 204 40" dur="10s" repeatCount="indefinite"/></polygon>
+        <polygon points="40,52 0,180 90,180" fill="#cfe0ff" opacity=".06"/>
+        <polygon points="282,52 240,180 320,180" fill="#cfe0ff" opacity=".06"/>
+      </g>
+      <g fill="#eaf2ff" opacity=".55" filter="url(#fxBlur3)"><ellipse cx="120" cy="38.5" rx="10" ry="4"/><ellipse cx="204" cy="38.5" rx="10" ry="4"/></g><g fill="#f4f8ff"><rect x="116" y="37" width="8" height="3" rx="1"/><rect x="200" y="37" width="8" height="3" rx="1"/><rect x="37" y="50" width="6" height="2" rx="1" opacity=".7"/><rect x="279" y="50" width="6" height="2" rx="1" opacity=".7"/></g>
+      <rect y="108" width="320" height="72" fill="url(#gBoden)"/>
+      <g stroke="#9fb4ff" stroke-opacity=".08" stroke-width=".6">
+        <path d="M0 114H320M0 122H320M0 134H320M0 150H320M0 172H320"/>
+        <path d="M160 108L-200 180M160 108L-80 180M160 108L40 180M160 108L120 180M160 108L200 180M160 108L280 180M160 108L400 180M160 108L520 180"/>
+      </g>
+      <ellipse cx="120" cy="160" rx="60" ry="10" style="fill:var(--n1,#22d3ee)" opacity=".18" filter="url(#fxBlur8)"/>
+      <ellipse cx="210" cy="164" rx="60" ry="10" style="fill:var(--n2,#a855f7)" opacity=".16" filter="url(#fxBlur8)"/>
+      <g>
+        <rect x="40" y="96" width="66" height="40" fill="#0a0e17"/><path d="M40 96h66" style="stroke:var(--n1,#22d3ee)" stroke-width="1.4"/><path d="M48 104v26M58 104v26M68 104v26M78 104v26M88 104v26M98 104v26" stroke="#ffffff" stroke-opacity=".05"/>
+        <rect x="214" y="100" width="74" height="36" fill="#0a0e17"/><path d="M214 100h74" style="stroke:var(--n2,#a855f7)" stroke-width="1.4"/><path d="M222 108v22M232 108v22M242 108v22M252 108v22M262 108v22M272 108v22M282 108v22" stroke="#ffffff" stroke-opacity=".05"/>
+        <rect x="140" y="116" width="40" height="24" fill="#0c111b"/><path d="M140 116h40" stroke="#FBBF24" stroke-opacity=".7" stroke-width="1"/>
+      </g>
+      <rect y="84" width="320" height="46" fill="#a8bcff" opacity=".05" filter="url(#fxBlur8)"/>
+      <rect width="320" height="180" fill="url(#gVignette)"/>
+    </symbol>
+
+    <!-- Streaming-Studio (Facecam-Hintergrund) -->
+    <symbol id="sStudio" viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice">
+      <rect width="320" height="180" fill="url(#gWand)"/>
+      <rect width="320" height="180" fill="url(#pHex)"/>
+      <rect x="0" y="14" width="320" height="28" fill="#10B981" opacity=".22" filter="url(#fxBlur8)"><animate attributeName="fill" values="#10B981;#FBBF24;#E11D48;#9146FF;#10B981" dur="8s" repeatCount="indefinite"/></rect>
+      <rect x="0" y="26" width="320" height="2.4" fill="#10B981"><animate attributeName="fill" values="#10B981;#FBBF24;#E11D48;#9146FF;#10B981" dur="8s" repeatCount="indefinite"/></rect>
+      <rect x="262" y="40" width="42" height="80" rx="6" fill="#e8eefc" opacity=".12" filter="url(#fxBlur8)"/>
+      <rect x="268" y="48" width="30" height="64" rx="4" fill="#dfe7f7" opacity=".12"/>
+      <g filter="url(#fxBlur3)">
+        <circle cx="34" cy="70" r="7" fill="#9146FF" opacity=".35"/><circle cx="60" cy="96" r="5" fill="#10B981" opacity=".3"/>
+        <circle cx="236" cy="64" r="6" fill="#FBBF24" opacity=".28"/><circle cx="250" cy="102" r="4" fill="#E11D48" opacity=".3"/>
+        <circle cx="96" cy="58" r="4" fill="#22d3ee" opacity=".25"/>
+      </g>
+      <ellipse cx="160" cy="104" rx="96" ry="70" fill="url(#gSubjektLicht)"/>
+      <rect y="150" width="320" height="30" fill="#080a10"/>
+      <path d="M0 150H320" stroke="#ffffff" stroke-opacity=".08"/>
+      <rect x="200" y="140" width="64" height="10" rx="2" fill="#111622"/><g fill="#10B981" opacity=".7"><rect x="206" y="143" width="4" height="4"/><rect x="213" y="143" width="4" height="4" fill="#FBBF24"/><rect x="220" y="143" width="4" height="4" fill="#E11D48"/></g>
+    </symbol>
+
+    <!-- Studio-Mikrofon am Schwenkarm -->
+    <symbol id="sMic" viewBox="0 0 70 140">
+      <path d="M70 4L44 40L50 72" fill="none" stroke="#1d2331" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M70 4L44 40L50 72" fill="none" stroke="#ffffff" stroke-opacity=".08" stroke-width="1.5"/>
+      <circle cx="44" cy="40" r="4" fill="#2a3142"/>
+      <ellipse cx="36" cy="92" rx="22" ry="8" fill="none" stroke="#2a3142" stroke-width="2.2"/>
+      <rect x="20" y="66" width="32" height="64" rx="15" fill="url(#gMic)"/>
+      <g stroke="#ffffff" stroke-opacity=".14" stroke-width="1"><path d="M24 74h24M22 80h28M22 86h28M22 92h28M22 98h28M24 104h24"/></g>
+      <rect x="20" y="108" width="32" height="5" fill="#4a5366"/>
+      <rect x="22" y="70" width="4" height="34" rx="2" fill="#ffffff" opacity=".1"/>
+    </symbol>
+  </defs>
+</svg>
 <div class="hintergrund" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div></div>
 
 <header class="kopf">
@@ -571,15 +690,32 @@ select.ein option{background:#1b1e24}
         <p>So kommt ein fertiger Clip aus der App: Facecam oben, Gameplay unten, Untertitel Wort für Wort mittig auf der Naht.</p></div>
       <div class="clip-raster">
         <div class="clip" aria-label="Animierte Vorschau eines 9:16-Clips">
-          <div class="cam"><div class="raum"></div>
-            <div class="person"><div class="koerper"></div><div class="kopf"></div><div class="hs"></div></div>
-            <div class="track"></div>
-            <div class="live"><i></i>FACECAM</div>
+          <div class="cam2">
+            <svg class="szene" aria-hidden="true"><use href="#sStudio" width="100%" height="100%"/></svg>
+            <svg class="mic" viewBox="0 0 70 140" aria-hidden="true"><use href="#sMic"/></svg>
+            <div class="rgb-rahmen"></div>
+            <div class="drittel"></div>
+            <div class="tracking" id="tracking">
+              <span class="ecke e1"></span><span class="ecke e2"></span><span class="ecke e3"></span><span class="ecke e4"></span>
+              <span class="kreuz"></span>
+              <span class="tlabel">AI TRACKING • <b id="trackWert">99.4%</b></span>
+            </div>
+            <div class="pegel" id="pegel" aria-hidden="true"></div>
+            <div class="live"><i></i>LIVE · CAM</div>
           </div>
-          <div class="game"><div class="sonne"></div><div class="berge"></div><div class="boden"></div><div class="auto"></div>
-            <div class="hud">LAP 3/3<b>1. PLATZ</b></div></div>
+          <div class="game" style="--n1:#22d3ee;--n2:#a855f7">
+            <svg class="szene" aria-hidden="true"><use href="#sArena" width="100%" height="100%"/></svg>
+            <div class="score"><span class="t1">12</span><span class="uhr" id="rundenUhr">1:42</span><span class="t2">11</span></div>
+            <div class="killfeed" id="killfeed"></div>
+            <svg class="fadenkreuz" viewBox="0 0 40 40" aria-hidden="true"><g stroke="#7CFFB2" stroke-width="2" stroke-linecap="round"><path d="M20 6v8M20 26v8M6 20h8M26 20h8"/></g><circle cx="20" cy="20" r="1.6" fill="#7CFFB2"/></svg>
+            <div class="vital">
+              <div class="v-zeile"><span class="v-sym sh">⬢</span><div class="v-bar sh"><i></i><i></i><i></i><i class="leer"></i></div><b>75</b></div>
+              <div class="v-zeile"><span class="v-sym">✚</span><div class="v-bar hp"><i style="width:100%"></i></div><b>100</b></div>
+            </div>
+            <div class="munition"><b>24</b><span>/ 90</span><em>VANDAL-X</em></div>
+          </div>
           <div class="trenn"></div>
-          <div class="untertitel" id="untertitel"></div>
+          <div class="untertitel" id="untertitel"><span class="z1"></span><span class="z2"></span></div>
           <div class="clip-meta"><span class="av"></span>@StreamCreator<span class="zeit" id="clipZeit">0:00 / 0:30</span></div>
           <div class="clip-fort" id="clipFort"></div>
         </div>
@@ -591,7 +727,7 @@ select.ein option{background:#1b1e24}
           <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></div>
             <div><h4>Highlights automatisch finden</h4><p>Lautheit und Sprache werden analysiert, der lauteste Moment landet nach ein paar Sekunden im Clip. Anzahl (1–12) und Länge (10–90 s) stellst du selbst ein.</p></div></div>
           <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9146FF" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div>
-            <div><h4>1-Klick-Export zu Buffer</h4><p>In „Fertige Clips &amp; Buffer“ prüfst du jeden Clip im Player, passt Titel und Hashtags an, hakst die besten an und schickst sie gesammelt an deine Buffer-Kanäle für TikTok, YouTube Shorts und Instagram Reels.</p></div></div>
+            <div><h4>1-Klick-Export zu Buffer</h4><p>In „Fertige Clips &amp; Buffer“ prüfst du jeden Clip im Player, passt Titel und Hashtags an, hakst die besten an und schickst sie gesammelt an deine Buffer-Kanäle für TikTok, Instagram und YouTube.</p></div></div>
         </div>
       </div>
     </div>
@@ -613,7 +749,7 @@ select.ein option{background:#1b1e24}
 
           <div class="glas m-aktion" id="aktionClips">
             <button class="mbtn rasta" id="bufferBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span id="bufferText">Ausgewählte Clips an Buffer senden</span></button>
-            <div class="ziele"><span class="ziel">TikTok</span><span class="ziel">YouTube Shorts</span><span class="ziel">Instagram Reels</span></div>
+            <div class="ziele"><span class="ziel">TikTok</span><span class="ziel">Instagram</span><span class="ziel">YouTube</span></div>
             <button class="mbtn" id="alleBtn" style="margin-left:auto">✓ Alle</button>
             <button class="mbtn" id="keineBtn">Keine</button>
           </div>
@@ -884,24 +1020,41 @@ select.ein option{background:#1b1e24}
   $('mAbbr').addEventListener('click', function(){ if(lauf){ log('Abgebrochen.'); stoppe('Abgebrochen'); $('mPhaseText').textContent='Abgebrochen'; } });
 
   /* ---------- (b) Untertitel ---------- */
-  var SAETZE = [
-    ['NEIN','NEIN','NEIN,','BITTE'],['DAS','IST','JETZT','NICHT'],['EUER','ERNST','LEUTE!'],
-    ['LETZTE','KURVE','UND …'],['ERSTER','PLATZ!','LET’S','GO!'],['DANKE','FÜR','DEN','RAID!']
-  ];
-  var ut = $('untertitel'), s=0, w=0, t=0, LAENGE=30;
-  function satz(){
-    ut.innerHTML = SAETZE[s].map(function(x){return '<span>'+x+'</span>'}).join(' ');
-    w = 0;
+  var SAETZE = [['WAS FÜR EIN','CLUTCH!'],['1 GEGEN 4','GEWONNEN!'],['LETZTER','HEADSHOT!'],['DAS WAR','KRANK!'],['DANKE FÜR','DEN RAID!']];
+  var ut = $('untertitel'), z1 = ut.querySelector('.z1'), z2 = ut.querySelector('.z2'), s=0, t=0, LAENGE=30;
+  function zeigeSatz(){
+    z1.classList.remove('da'); z2.classList.remove('da');
+    setTimeout(function(){ z1.textContent = SAETZE[s][0]; z2.textContent = SAETZE[s][1]; z1.classList.add('da'); }, 180);
+    setTimeout(function(){ z2.classList.add('da'); }, 620);
+    s = (s+1) % SAETZE.length;
   }
-  satz();
+  zeigeSatz(); setInterval(zeigeSatz, 2600);
+
+  /* Audio-Pegel */
+  var pegel = $('pegel'), SEG = 14, kanaele = [];
+  for(var k=0;k<2;k++){ var kd=document.createElement('div'); kd.className='kanal'; for(var q=0;q<SEG;q++){ kd.appendChild(document.createElement('i')); } pegel.appendChild(kd); kanaele.push({el:kd, wert:4}); }
   setInterval(function(){
-    var spans = ut.querySelectorAll('span');
-    if(w < spans.length){
-      spans.forEach(function(e){e.classList.remove('jetzt')});
-      spans[w].classList.add('da','jetzt'); w++;
-    } else if (w === spans.length) { w++; }
-    else { s = (s+1)%SAETZE.length; satz(); }
-  }, 380);
+    kanaele.forEach(function(kn, idx){
+      var ziel = 3 + Math.random()*8 + (Math.random()<.18 ? 4 : 0);
+      kn.wert = kn.wert*.45 + ziel*.55;
+      var n = Math.round(kn.wert);
+      kn.el.querySelectorAll('i').forEach(function(seg, q){ seg.className = q < n ? (q < 9 ? 'g' : q < 12 ? 'y' : 'r') : ''; });
+    });
+  }, 90);
+  setInterval(function(){ $('trackWert').textContent = (99 + Math.random()*.8).toFixed(1)+'%'; }, 700);
+
+  /* Killfeed + Rundenuhr */
+  var WAFFE = '<svg viewBox="0 0 36 14"><path d="M1 5h22l2-3h6l1 3h3v3h-9l-2 5h-4l1-5H9l-2 4H3l1-4H1z"/></svg>';
+  var KILLS = [['StreamCreator','Gegner_07',1],['Teamkollege','Gegner_02',0],['StreamCreator','Gegner_11',1],['Gegner_04','Teamkollege',0],['StreamCreator','Gegner_04',1]];
+  var kfListe = [], kfI = 0;
+  function neuerKill(){
+    kfListe.unshift(KILLS[kfI]); kfI = (kfI+1) % KILLS.length; if(kfListe.length>3) kfListe.pop();
+    $('killfeed').innerHTML = kfListe.map(function(e){ var gegner = e[0].indexOf('Gegner')===0;
+      return '<div class="kf'+(e[2]?' ich':'')+'"><span class="'+(gegner?'o':'a')+'">'+e[0]+'</span>'+WAFFE+'<span class="'+(gegner?'a':'o')+'">'+e[1]+'</span></div>'; }).join('');
+  }
+  neuerKill(); neuerKill(); setInterval(neuerKill, 2600);
+  var runde = 102;
+  setInterval(function(){ runde = runde>0 ? runde-1 : 102; $('rundenUhr').textContent = Math.floor(runde/60)+':'+('0'+runde%60).slice(-2); }, 1000);
   setInterval(function(){
     t = (t+0.1) % LAENGE;
     $('clipFort').style.width = (t/LAENGE*100)+'%';
@@ -943,9 +1096,17 @@ select.ein option{background:#1b1e24}
   });
 
   /* ---------- (c) Medienverwaltung + YouTube-Upload ---------- */
-  var GP = ['linear-gradient(180deg,#3b2a6b,#a2407a 55%,#f59e0b)','linear-gradient(180deg,#0f3b2e,#10B981 60%,#064e3b)','linear-gradient(180deg,#1e1b4b,#9146FF 60%,#2e1065)','linear-gradient(180deg,#3f1d0b,#E11D48 55%,#FBBF24)'];
-  var CLIPS = [['clip_01_letzte_kurve','LETZTE KURVE …','0:30'],['clip_02_erster_platz','LET’S GO!','0:28'],['clip_03_danke_raid','DANKE FÜR DEN RAID!','0:30'],['clip_04_nein_nein','NEIN NEIN NEIN','0:24']];
-  var VIDEOS = [['youtube_2026-12-13_Ranked_bis_Diamant','13.12.2026','3:12:40','2 140 MB',GP[0]],['youtube_2026-12-11_Community-Games','11.12.2026','2:41:05','1 780 MB',GP[2]]];
+  var ARENA = '<svg class="szene" aria-hidden="true"><use href="#sArena" width="100%" height="100%"/></svg>';
+  var STUDIO = '<svg class="szene" aria-hidden="true"><use href="#sStudio" width="100%" height="100%"/></svg>';
+  function welle(seed){
+    var r='', x=seed;
+    for(var i=0;i<34;i++){ x=(x*9301+49297)%233280; var h=3+Math.abs(Math.sin(i*.55+seed))*11+(x/233280)*5; r+='<rect x="'+(i*3)+'" y="'+(10-h/2).toFixed(1)+'" width="1.8" height="'+h.toFixed(1)+'" rx=".9"/>'; }
+    return '<svg class="wave" viewBox="0 0 102 20" preserveAspectRatio="none" fill="#34D399">'+r+'</svg>';
+  }
+  var FARBEN = [['#22d3ee','#a855f7'],['#10B981','#FBBF24'],['#9146FF','#FF4FD8'],['#E11D48','#FBBF24']];
+  var CLIPS = [['clip_01_clutch_1v4','WAS FÜR EIN','CLUTCH!','0:30'],['clip_02_letzter_headshot','LETZTER','HEADSHOT!','0:28'],['clip_03_danke_raid','DANKE FÜR','DEN RAID!','0:30'],['clip_04_das_ace','DAS IST','EIN ACE!','0:24']];
+  var VIDEOS = [['youtube_2026-12-13_Ranked_bis_Diamant','13.12.2026','3:12:40','2 140 MB','DIAMANT III','RANKED BIS','DIAMANT',FARBEN[0],''],
+                ['youtube_2026-12-11_Community-Games','11.12.2026','2:41:05','1 780 MB','HIGHLIGHTS','COMMUNITY','GAMES',FARBEN[2],'hl']];
   var gewaehlt = {}, ansicht = 'clips', aktVideo = null;
   function papierkorb(btn, karte, liste, idx, neu){
     var t=null;
@@ -959,7 +1120,7 @@ select.ein option{background:#1b1e24}
     var r=$('rasterClips'); $('zClips').textContent = CLIPS.length;
     if(!CLIPS.length){ r.innerHTML='<div class="m-leer">Keine Clips mehr. In der App entstehen sie bei jedem Durchlauf in Buffer_Ready.</div>'; return; }
     r.innerHTML = CLIPS.map(function(c,i){
-      return '<article class="mk glas'+(gewaehlt[c[0]]?' gewaehlt':'')+'" data-n="'+c[0]+'"><div class="th"><div class="fc"></div><div class="gp" style="background:'+GP[i%4]+'"></div><div class="ut">'+c[1]+'</div><span class="check">'+(gewaehlt[c[0]]?'✓':'')+'</span><span class="dauer">'+c[2]+'</span></div>'+
+      return '<article class="mk glas'+(gewaehlt[c[0]]?' gewaehlt':'')+'" data-n="'+c[0]+'"><div class="th"><div class="fc2">'+STUDIO+'<span class="rgb-mini"></span><span class="tr-mini"></span>'+welle(i+1)+'<span class="rec">● REC</span></div><div class="gp2" style="--n1:'+FARBEN[i%4][0]+';--n2:'+FARBEN[i%4][1]+'">'+ARENA+'<span class="fk-mini"></span></div><div class="ut2"><span>'+c[1]+'</span><b>'+c[2]+'</b></div><span class="check">'+(gewaehlt[c[0]]?'✓':'')+'</span><span class="dauer">'+c[3]+'</span></div>'+
         '<div class="nm">'+c[0]+'.mp4</div><div class="sub">#gaming #twitch #highlights</div><div class="reihe"><button class="mbtn">▶ Abspielen</button><button class="mbtn ic loesch">🗑</button></div></article>';
     }).join('');
     r.querySelectorAll('.mk').forEach(function(k,i){
@@ -983,11 +1144,11 @@ select.ein option{background:#1b1e24}
     var r=$('rasterVideos'); $('zVideos').textContent = VIDEOS.length;
     if(!VIDEOS.length){ r.innerHTML='<div class="m-leer">Noch keine fertigen YouTube-Videos. Sie entstehen bei jedem Durchlauf in YouTube_Ready.</div>'; return; }
     r.innerHTML = VIDEOS.map(function(v){
-      return '<article class="mk glas"><div class="th" style="background:'+v[4]+'"><span class="sonne169"></span><span class="berg169"></span><span class="cam169"></span><span class="play">▶</span><span class="dauer">'+v[2]+' · '+v[3]+'</span></div>'+
+      return '<article class="mk glas"><div class="th" style="--n1:'+v[7][0]+';--n2:'+v[7][1]+'">'+ARENA+'<span class="vign"></span><span class="rang '+v[8]+'"><i></i>'+v[4]+'</span><div class="th-titel">'+v[5]+'<b>'+v[6]+'</b></div><span class="cam-ov"><span>'+STUDIO+'<span class="tr-mini"></span></span></span><span class="play">▶</span><span class="dauer links">'+v[2]+' · '+v[3]+'</span></div>'+
         '<div class="nm">'+v[0]+'</div><div class="sub">Erstellt am '+v[1]+'</div>'+
         '<div class="reihe"><button class="mbtn">▶ Abspielen</button><button class="mbtn ic loesch">🗑</button></div>'+
-        '<div class="reihe"><button class="mbtn yt hoch">'+(v[5]?'Erneut hochladen':'⬆ Auf YouTube hochladen')+'</button><button class="mbtn ic" title="Im YouTube Studio öffnen + Datei markieren">↗</button></div>'+
-        '<div class="st">'+(v[5]||'')+'</div></article>';
+        '<div class="reihe"><button class="mbtn yt hoch">'+(v[9]?'Erneut hochladen':'⬆ Auf YouTube hochladen')+'</button><button class="mbtn ic" title="Im YouTube Studio öffnen + Datei markieren">↗</button></div>'+
+        '<div class="st">'+(v[9]||'')+'</div></article>';
     }).join('');
     r.querySelectorAll('.mk').forEach(function(k,i){
       var v = VIDEOS[i];
@@ -1042,7 +1203,7 @@ select.ein option{background:#1b1e24}
           $('ytFort').classList.remove('an');
           $('ytFertig').innerHTML = '✓ Hochgeladen ('+sicht+')'+(pl?' · in „'+pl.replace(/</g,'&lt;')+'“':'')+' <span class="hinweis">(Demo)</span>';
           $('ytFertig').classList.add('an');
-          v[5] = '✓ Auf YouTube ('+sicht+')'; zeichneVideos();
+          v[9] = '✓ Auf YouTube ('+sicht+')'; zeichneVideos();
         },600);
       }
     },90);
