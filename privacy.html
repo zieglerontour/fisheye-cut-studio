@@ -1,1 +1,78 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Datenschutzerklärung – Fisheye Cut Studio</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0b0f14;color:#f3f6fa;padding:32px 20px;line-height:1.65}.wrap{max-width:740px;margin:0 auto;background:#131a22;border:1px solid #24303d;border-radius:18px;padding:32px}h1,h2{color:#fff}p,li{color:#b4c2d1}a{color:#10b981}</style></head><body><div class="wrap"><h1>Datenschutzerklärung – Fisheye Cut Studio</h1><p><strong>Stand:</strong> Dezember 2026 · <strong>Verantwortlich:</strong> ZieglerOnTour (zieglerontour@gmail.com)</p><h2>1. Grundsatz der lokalen Verarbeitung</h2><p>Fisheye Cut Studio ist eine reine Desktop-Anwendung, die lokal auf dem Computer des jeweiligen Nutzers ausgeführt wird. Es werden keine Videodateien, Zugangsdaten oder Nutzungsdaten an Server des Entwicklers übertragen.</p><h2>2. Nutzung von YouTube API Services &amp; Twitch API</h2><p>Zur Verknüpfung des eigenen Streaming-Kanals nutzt die Anwendung die offiziellen OAuth-2.0-Schnittstellen von Google (YouTube Data API v3, Scope <code>youtube.readonly</code>) und Twitch. Dabei werden ausschließlich Kanalname, Kanal-ID und Profilbild des angemeldeten Nutzers lokal im Programmordner (<code>config.json</code>) gespeichert, um eigene öffentliche Livestreams abzurufen.</p><h2>3. Datenweitergabe &amp; Widerruf</h2><p>Es findet keinerlei Weitergabe von Nutzerdaten an Dritte statt. Nutzer können die Verknüpfung jederzeit in der App über „Abmelden“ / „Trennen“ löschen sowie den Zugriff über die <a href="https://google.com" target="_blank">Google-Kontoberechtigungen</a> widerrufen. Weitere Informationen: <a href="https://google.com" target="_blank">Google Datenschutzerklärung</a>.</p><p><a href="index.html">← Zurück zur Startseite</a></p></div></body></html>
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Datenschutzerklärung – Fisheye Cut Studio</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta name="theme-color" content="#0D0F12">
+<style>
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,sans-serif;background:#0D0F12;color:#f3f6fa;padding:32px 20px;line-height:1.65}
+.wrap{max-width:760px;margin:0 auto;background:#131a22;border:1px solid #24303d;border-radius:18px;padding:32px}
+.kopf{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.kopf img{width:44px;height:44px;object-fit:contain}
+h1{margin:0;font-size:clamp(24px,4vw,32px);line-height:1.2;color:#fff}
+h2{color:#fff;font-size:20px;margin:30px 0 8px}
+h3{color:#fff;font-size:16px;margin:18px 0 6px}
+p,li{color:#b4c2d1}
+ul{padding-left:22px}
+li{margin:4px 0}
+a{color:#10b981}
+code{background:#0b0f14;border:1px solid #24303d;border-radius:6px;padding:1px 6px;color:#f3f6fa;font-size:.92em}
+strong{color:#e6edf5}
+.linie{height:3px;border-radius:3px;background:linear-gradient(90deg,#10B981,#FBBF24 55%,#E11D48);margin:18px 0 6px}
+.box{background:#0f151c;border:1px solid #24303d;border-radius:12px;padding:14px 18px;margin:12px 0}
+.zurueck{display:inline-block;margin-top:24px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kopf"><img src="logo.png" alt="" onerror="this.style.display='none'"><h1>Datenschutzerklärung – Fisheye Cut Studio</h1></div>
+  <p><strong>Stand:</strong> Dezember 2026 · <strong>Verantwortlich:</strong> ZieglerOnTour (<a href="mailto:zieglerontour@gmail.com">zieglerontour@gmail.com</a>)</p>
+  <div class="linie"></div>
+
+  <h2>1. Grundsatz der lokalen Verarbeitung</h2>
+  <p>Fisheye Cut Studio ist eine reine Desktop-Anwendung für Windows, die lokal auf dem Computer des jeweiligen Nutzers ausgeführt wird. Die gesamte Videoverarbeitung (Highlight-Suche, Gesichtserkennung, Schnitt und KI-Untertitel) findet auf diesem PC statt.</p>
+  <p>Der Entwickler betreibt <strong>keine eigenen Server</strong> für die App. Es werden keine Videodateien, Zugangsdaten oder Nutzungsdaten an den Entwickler übertragen, und die App enthält keine Analyse- oder Tracking-Werkzeuge.</p>
+  <p>Daten verlassen den PC nur, wenn der Nutzer selbst eine Funktion auslöst, und gehen dann <strong>direkt vom PC des Nutzers</strong> an den jeweiligen Dienst (Google/YouTube, Twitch, Buffer). Für diese Übertragungen gelten zusätzlich die Datenschutzbestimmungen dieser Anbieter.</p>
+
+  <h2>2. Nutzung von YouTube API Services &amp; Twitch API</h2>
+  <h3>YouTube (Google)</h3>
+  <p>Fisheye Cut Studio nutzt die <strong>YouTube API Services</strong> (YouTube Data API v3) über die offizielle OAuth-2.0-Anmeldung von Google. Die App fragt dabei folgende Berechtigungen an:</p>
+  <ul>
+    <li><code>youtube.readonly</code>: Lesen des eigenen Kanals (Kanalname, Handle, Kanal-ID, Profilbild) und der eigenen beendeten Livestreams, damit diese als VOD ausgewählt werden können.</li>
+    <li><code>youtube.upload</code>: <strong>direktes Hochladen eigener Videos</strong> auf den eigenen Kanal, inklusive Titel, Beschreibung, Tags, Kategorie, Sichtbarkeit, optionalem Veröffentlichungstermin, Zielgruppen-Angabe und optionalem eigenen Thumbnail.</li>
+    <li><code>youtube.force-ssl</code>: <strong>Anzeigen, Erstellen und Verwalten eigener Playlists</strong>: Die App listet die Playlists des eigenen Kanals auf, legt auf Wunsch eine neue Playlist an und fügt das hochgeladene Video in die gewählte Playlist ein.</li>
+  </ul>
+  <div class="box">
+    <p style="margin:0">Uploads, das Setzen von Thumbnails sowie das Erstellen und Befüllen von Playlists erfolgen <strong>ausschließlich auf ausdrückliche Aktion des Nutzers</strong> (Klick auf „Hochladen“ im Upload-Fenster). Die App lädt nie selbstständig Videos hoch und ändert keine bestehenden Videos oder Playlists ohne Nutzeraktion. Die Übertragung läuft <strong>100&nbsp;% lokal vom PC des Nutzers direkt zu YouTube</strong>, ohne Server des Entwicklers.</p>
+  </div>
+  <p>Lokal im Programmordner (<code>config.json</code>) gespeichert werden: die OAuth-Tokens, Kanalname, Handle, Kanal-ID und Profilbild-Adresse, die eigene Beschreibungs-Vorlage sowie die zuletzt verwendete Playlist und Upload-Einstellungen. Diese Daten werden nur genutzt, um die beschriebenen Funktionen bereitzustellen, und an niemanden außer YouTube übermittelt.</p>
+  <p>Mit der Nutzung der YouTube-Funktionen stimmen Nutzer den <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener">Nutzungsbedingungen von YouTube</a> zu. Es gilt außerdem die <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.</p>
+
+  <h3>Twitch</h3>
+  <p>Für Twitch nutzt die App die offizielle OAuth-Anmeldung von Twitch ohne zusätzliche Berechtigungen. Gelesen werden Login-Name, Anzeigename und Profilbild des angemeldeten Kanals sowie die eigenen VODs. Auch diese Daten werden nur lokal in <code>config.json</code> gespeichert. Es gilt der <a href="https://www.twitch.tv/p/legal/privacy-notice/" target="_blank" rel="noopener">Datenschutzhinweis von Twitch</a>.</p>
+
+  <h2>3. Buffer und Webhook (optional)</h2>
+  <p>Wer die Buffer-Anbindung nutzt, hinterlegt dafür einen eigenen Buffer-API-Schlüssel, der lokal in <code>config.json</code> gespeichert wird. Nur die vom Nutzer ausgewählten Clips samt Titel, Beschreibung und Hashtags werden auf Klick („An Buffer senden“) direkt vom PC an Buffer übertragen und dort in die Warteschlange der gewählten Kanäle gelegt. Es gilt die <a href="https://buffer.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Buffer</a>.</p>
+  <p>Alternativ kann der Nutzer eine eigene Webhook-Adresse (z.&nbsp;B. Make, Zapier oder n8n) eintragen. Daten gehen dann nur an diese selbst gewählte Adresse.</p>
+
+  <h2>4. Handy-Fernsteuerung</h2>
+  <p>Die optionale Handy-Fernsteuerung läuft ausschließlich im eigenen WLAN zwischen dem PC und dem Smartphone des Nutzers (Zugang per QR-Code und PIN). Es werden dabei keine Daten über das Internet oder an den Entwickler übertragen. Die Verbindung ist im WLAN nicht verschlüsselt und sollte daher nur in einem eigenen, passwortgeschützten Netzwerk genutzt werden.</p>
+
+  <h2>5. Datenweitergabe, Speicherdauer &amp; Widerruf</h2>
+  <p>Eine Weitergabe von Nutzerdaten an den Entwickler oder an sonstige Dritte findet nicht statt. Daten gehen nur an die Dienste, die der Nutzer selbst verbindet und benutzt (YouTube, Twitch, Buffer bzw. den eigenen Webhook), und nur in dem oben beschriebenen Umfang.</p>
+  <p>Gespeicherte Daten bleiben auf dem PC, bis der Nutzer sie löscht. Über <strong>„Abmelden“</strong> bzw. <strong>„Trennen“</strong> in der App werden die Tokens bei Google und Twitch widerrufen und Kanal-Daten, Buffer-API-Schlüssel, Buffer-Kanäle und Webhook aus <code>config.json</code> gelöscht. Fertige Videos im Speicherordner bleiben erhalten, bis der Nutzer sie selbst löscht.</p>
+  <p>Den Zugriff der App auf das Google-Konto können Nutzer jederzeit auch direkt in den <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google-Kontoberechtigungen</a> widerrufen, den Twitch-Zugriff unter <a href="https://www.twitch.tv/settings/connections" target="_blank" rel="noopener">Twitch → Einstellungen → Verbindungen</a>.</p>
+
+  <h2>6. Diese Webseite</h2>
+  <p>Diese Webseite wird über GitHub Pages bereitgestellt. Beim Aufruf verarbeitet GitHub technisch notwendige Daten wie die IP-Adresse, siehe <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">Datenschutzerklärung von GitHub</a>. Die Webseite selbst setzt keine Cookies und verwendet keine Analyse- oder Tracking-Dienste.</p>
+
+  <h2>7. Kontakt</h2>
+  <p>Fragen zum Datenschutz oder zur App: <a href="mailto:zieglerontour@gmail.com">zieglerontour@gmail.com</a></p>
+
+  <a class="zurueck" href="index.html">← Zurück zur Startseite</a>
+</div>
+</body>
+</html>

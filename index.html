@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fisheye Cut Studio – Highlight-Clips aus deinem Stream, lokal auf deinem PC</title>
-<meta name="description" content="Fisheye Cut Studio macht aus deinem Twitch- oder YouTube-Stream automatisch 9:16-Highlight-Clips mit Facecam-Tracking und KI-Untertiteln. Für Windows 10/11, Verarbeitung lokal auf deinem PC.">
+<meta name="description" content="Fisheye Cut Studio macht aus deinem Twitch- oder YouTube-Stream automatisch 9:16-Highlight-Clips mit Facecam-Tracking und KI-Untertiteln, schickt sie per Buffer an TikTok, Shorts und Reels und lädt 16:9-Videos direkt auf YouTube hoch. Für Windows 10/11, Verarbeitung lokal auf deinem PC.">
 <meta name="theme-color" content="#0D0F12">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
@@ -30,6 +30,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
 img{max-width:100%}
+[hidden]{display:none!important}
 .verlauf-text{background:var(--rasta);-webkit-background-clip:text;background-clip:text;color:transparent}
 
 /* Carbon-Hintergrund + Glows */
@@ -56,7 +57,7 @@ header.kopf{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-
   background:rgba(13,15,18,.72);border-bottom:1px solid var(--kante)}
 .kopf .wrap{display:flex;align-items:center;gap:20px;height:64px}
 .marke{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px/1 var(--font-titel)}
-.marke img{width:34px;height:34px;border-radius:9px}
+.marke img{width:34px;height:34px;object-fit:contain}
 .kopf nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
 .kopf nav a{text-decoration:none;color:var(--text2);font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px;transition:.2s}
 .kopf nav a:hover{color:var(--text);background:rgba(255,255,255,.06)}
@@ -67,8 +68,8 @@ header.kopf{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-
 .logo-glow::before{content:"";position:absolute;inset:-34px;border-radius:50%;
   background:conic-gradient(from 0deg,rgba(16,185,129,.55),rgba(251,191,36,.5),rgba(225,29,72,.5),rgba(16,185,129,.55));
   filter:blur(40px);opacity:.6;animation:drehen 14s linear infinite}
-.logo-glow img,.logo-glow .ersatz{position:relative;width:100%;height:100%;border-radius:38px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.6),0 0 60px rgba(16,185,129,.25)}
+.logo-glow img,.logo-glow .ersatz{position:relative;width:100%;height:100%;object-fit:contain;
+  filter:drop-shadow(0 18px 40px rgba(0,0,0,.55)) drop-shadow(0 0 30px rgba(16,185,129,.35))}
 .logo-glow .ersatz{display:none}
 @keyframes drehen{to{transform:rotate(360deg)}}
 .hero h1{font:800 clamp(42px,7vw,82px)/1.02 var(--font-titel);letter-spacing:-.03em;margin:0 0 20px}
@@ -320,7 +321,7 @@ section{padding:70px 0}
 /* Footer */
 footer{margin-top:40px;border-top:1px solid var(--kante);background:rgba(10,12,15,.7);padding:46px 0 34px}
 .fuss{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}
-.fuss .marke img{width:40px;height:40px;border-radius:10px}
+.fuss .marke img{width:40px;height:40px;object-fit:contain}
 .fuss p{color:var(--text2);font-size:14px;margin:12px 0 0;max-width:420px}
 .fuss-links{display:grid;gap:12px;justify-items:start}
 .pflicht{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:14px;font-weight:700;text-decoration:none;
@@ -356,6 +357,89 @@ footer{margin-top:40px;border-top:1px solid var(--kante);background:rgba(10,12,1
 }
 .mock-theme-mobil{display:none;gap:8px;margin-bottom:12px;justify-content:center}
 .mock-theme-mobil .theme-btn{width:auto;margin:0}
+/* (c) Medienverwaltung + YouTube-Upload */
+.medien{position:relative;padding:16px;min-height:700px;overflow:hidden;font-size:14px;line-height:1.45}
+.medien::before{content:"";position:absolute;width:460px;height:460px;left:-160px;top:-180px;border-radius:50%;filter:blur(90px);background:#10B981;opacity:.22;pointer-events:none}
+.medien::after{content:"";position:absolute;width:420px;height:420px;right:-140px;bottom:-200px;border-radius:50%;filter:blur(90px);background:#E11D48;opacity:.14;pointer-events:none}
+.medien>*{position:relative;z-index:1}
+.m-leiste{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.segment{display:flex;gap:4px;padding:4px;border-radius:13px;background:rgba(0,0,0,.3);border:1px solid var(--kante)}
+.segment button{display:flex;align-items:center;gap:8px;padding:9px 16px;border:0;border-radius:10px;background:transparent;color:var(--text2);font:700 14px var(--font);cursor:pointer;transition:.3s var(--ease)}
+.segment button svg{width:17px;height:17px}
+.segment button em{font-style:normal;font-size:11px;padding:1px 7px;border-radius:99px;background:rgba(255,255,255,.1)}
+.segment button.aktiv{background:rgba(16,185,129,.16);color:#fff;box-shadow:inset 0 0 0 1px rgba(16,185,129,.45)}
+.segment button.aktiv[data-ansicht="youtube"]{background:rgba(255,0,0,.14);box-shadow:inset 0 0 0 1px rgba(255,60,60,.45)}
+.m-leiste .mbtn{margin-left:auto}
+.m-aktion{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 16px;margin-bottom:14px}
+.mbtn.rasta{border:0;color:#fff;background:var(--rasta);text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:0 8px 24px rgba(16,185,129,.25)}
+.mbtn.yt{border:0;color:#fff;background:linear-gradient(135deg,#CC0000,#FF0000 60%,#FF4D4D);box-shadow:0 8px 22px rgba(255,0,0,.25)}
+.ziele{display:flex;gap:6px;flex-wrap:wrap}
+.ziel{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--kante)}
+.m-hinweis{font-size:12.5px;color:var(--text2)}
+.m-hinweis b{display:block;color:var(--text);font-size:14px}
+.m-raster{display:grid;gap:12px}
+.m-raster.hoch{grid-template-columns:repeat(4,minmax(0,1fr))}
+.m-raster.quer{grid-template-columns:repeat(2,minmax(0,1fr))}
+.mk{min-width:0;padding:10px;border-radius:15px;transition:.3s var(--ease)}
+.mk.gewaehlt{box-shadow:0 0 0 2px rgba(16,185,129,.7),var(--schatten)}
+.mk .th{position:relative;border-radius:11px;overflow:hidden;background:#000}
+.m-raster.hoch .th{aspect-ratio:9/16}
+.m-raster.quer .th{aspect-ratio:16/9}
+.th .fc{position:absolute;left:0;right:0;top:0;height:37.5%;background:radial-gradient(60% 80% at 50% 110%,#3a4152,#151820)}
+.th .fc::after{content:"";position:absolute;left:50%;bottom:0;width:34%;height:70%;transform:translateX(-50%);border-radius:50% 50% 0 0;background:#2a2f3a}
+.th .gp{position:absolute;left:0;right:0;bottom:0;top:37.5%}
+.th .ut{position:absolute;left:6%;right:6%;top:37.5%;transform:translateY(-50%);text-align:center;font:900 13px/1.1 Arial,sans-serif;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill}
+.th .dauer{position:absolute;right:6px;bottom:6px;font:700 10.5px/1 var(--mono);padding:4px 6px;border-radius:6px;background:rgba(0,0,0,.7);color:#fff}
+.th .check{position:absolute;left:7px;top:7px;width:22px;height:22px;border-radius:7px;border:2px solid rgba(255,255,255,.7);background:rgba(0,0,0,.4);display:grid;place-items:center;font-size:13px;font-weight:900;color:#fff;cursor:pointer}
+.mk.gewaehlt .check{background:#10B981;border-color:#10B981}
+.th .cam169{position:absolute;right:4%;top:6%;width:24%;aspect-ratio:16/9;border-radius:6px;border:2px solid rgba(255,255,255,.5);background:radial-gradient(40% 70% at 50% 110%,#3a4152 0 60%,transparent 61%),radial-gradient(18% 30% at 50% 45%,#4a5263 0 90%,transparent 92%),#151820}
+.th .sonne169{position:absolute;left:18%;top:22%;width:22%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#FDE68A,#FBBF24 55%,transparent 72%)}
+.th .berg169{position:absolute;left:0;right:0;bottom:0;height:38%;background:linear-gradient(135deg,transparent 33%,rgba(20,14,30,.85) 33.5%) 0 0/90px 100% repeat-x,linear-gradient(225deg,transparent 33%,rgba(20,14,30,.85) 33.5%) 45px 0/90px 100% repeat-x}
+.th .play{position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border-radius:50%;background:rgba(0,0,0,.55);display:grid;place-items:center;color:#fff;font-size:16px;border:1px solid rgba(255,255,255,.25)}
+.mk .nm{margin:9px 2px 2px;font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk .sub{margin:0 2px 8px;font-size:11.5px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk .reihe{display:flex;gap:6px;margin-top:6px}
+.mk .reihe .mbtn{padding:8px 10px;font-size:12.5px;flex:1}
+.mk .reihe .mbtn.ic{flex:none;width:38px;padding:8px 0}
+.mbtn.loesch.frage{flex:2!important;width:auto!important;padding:8px 10px!important;color:#fff;background:rgba(225,29,72,.25);border-color:rgba(225,29,72,.6)}
+.mk .st{min-height:18px;margin:8px 2px 0;font-size:12px;font-weight:600;color:#34D399}
+.mk.weg{animation:wegfliegen .4s forwards}
+@keyframes wegfliegen{to{opacity:0;transform:scale(.85)}}
+.m-leer{grid-column:1/-1;text-align:center;padding:40px;color:var(--text3)}
+.dlg-overlay{position:absolute;inset:0;z-index:10;background:rgba(5,6,8,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;opacity:0;pointer-events:none;transition:opacity .3s}
+.dlg-overlay.offen{opacity:1;pointer-events:auto}
+.dlg{width:min(640px,100%);max-height:100%;overflow:auto;padding:20px 22px;background:linear-gradient(180deg,#1b1e24,#14161b);transform:translateY(14px) scale(.98);transition:transform .35s var(--ease)}
+.dlg-overlay.offen .dlg{transform:none}
+.dlg-kopf{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.yt-logo{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#CC0000,#FF0000);flex:none}
+.yt-logo svg{width:22px;height:22px;color:#fff}
+.dlg-kopf h5{margin:0;font:700 18px/1.2 var(--font-titel)}
+.dlg-kopf .x{margin-left:auto;width:34px;height:34px;padding:0}
+.f{display:block;margin-bottom:11px}
+.f>span{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:5px}
+.f>span b{font-weight:600;color:var(--text3)}
+.ein{width:100%;padding:9px 12px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--kante);color:var(--text);font:13px/1.45 var(--font);outline:none}
+.ein:focus{border-color:rgba(255,60,60,.6)}
+textarea.ein{resize:none;height:96px}
+select.ein{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#A3A8B4 50%),linear-gradient(135deg,#A3A8B4 50%,transparent 50%);background-position:calc(100% - 16px) 55%,calc(100% - 11px) 55%;background-size:5px 5px;background-repeat:no-repeat;padding-right:30px}
+select.ein option{background:#1b1e24}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kl{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.kl .mbtn{padding:6px 10px;font-size:12px}
+.pl-neu{display:none;grid-template-columns:1fr 150px;gap:10px;margin-top:8px}
+.pl-neu.an{display:grid}
+.thumb-wahl{display:flex;align-items:center;gap:10px}
+.mini-thumb{width:96px;aspect-ratio:16/9;border-radius:8px;background:linear-gradient(135deg,#10B981,#FBBF24 55%,#E11D48);position:relative;overflow:hidden;flex:none}
+.mini-thumb::after{content:"1. PLATZ!";position:absolute;inset:0;display:grid;place-items:center;font:900 13px Arial,sans-serif;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill}
+.dlg-fuss{display:flex;align-items:center;gap:8px;margin-top:6px;flex-wrap:wrap}
+.dlg-fuss .flex1{flex:1}
+.yt-fort{display:none;margin-top:12px}
+.yt-fort.an{display:block}
+.yt-fort .balken-f{background:linear-gradient(90deg,#CC0000,#FF4D4D)}
+.yt-fort span{font-size:12.5px;color:var(--text2)}
+.yt-fertig{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);font-weight:600;font-size:13.5px}
+.yt-fertig.an{display:block}
+@media (max-width:860px){.medien{padding:10px}.m-raster{gap:8px}.mk{padding:7px}.mk .reihe .mbtn{padding:7px 6px;font-size:11.5px}.m-raster.hoch{grid-template-columns:repeat(2,minmax(0,1fr))}.m-raster.quer{grid-template-columns:minmax(0,1fr)}.zwei,.pl-neu.an{grid-template-columns:1fr}.m-leiste .mbtn{margin-left:0}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -380,15 +464,18 @@ footer{margin-top:40px;border-top:1px solid var(--kante);background:rgba(10,12,1
   <div class="wrap">
     <div class="logo-glow">
       <img src="logo.png" alt="Fisheye Cut Studio Logo" width="168" height="168" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
-      <svg class="ersatz" viewBox="0 0 168 168" aria-hidden="true"><rect width="168" height="168" rx="38" fill="#16181c"/><circle cx="84" cy="84" r="46" fill="none" stroke="#10B981" stroke-width="10"/><circle cx="84" cy="84" r="18" fill="#FBBF24"/></svg>
+      <svg class="ersatz" viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="46" fill="none" stroke="#10B981" stroke-width="10"/><circle cx="84" cy="84" r="18" fill="#FBBF24"/></svg>
     </div>
     <h1><span class="verlauf-text">Fisheye Cut Studio</span></h1>
-    <p class="lead">Nach dem Stream: ein Klick, fertig ist dein Content. Fisheye Cut Studio findet die besten Momente in deinem Twitch- oder YouTube-VOD, schneidet sie ins 9:16-Hochformat mit Facecam oben und Gameplay unten und brennt KI-Untertitel ein, direkt auf deinem Windows-PC.</p>
+    <p class="lead">Nach dem Stream: ein Klick, fertig ist dein Content. Fisheye Cut Studio findet die besten Momente in deinem Twitch- oder YouTube-VOD, schneidet sie ins 9:16-Hochformat mit Facecam oben und Gameplay unten und brennt KI-Untertitel ein, direkt auf deinem Windows-PC. Die Clips schickst du mit einem Klick über Buffer an TikTok, Shorts und Reels, den 16:9-Schnitt lädst du im eingebauten Upload-Studio direkt auf YouTube hoch.</p>
     <div class="badges">
       <span class="badge"><i style="background:#9146FF"></i>Twitch &amp; YouTube OAuth</span>
       <span class="badge"><i style="background:#10B981"></i>2K 9:16 Facecam-Tracking</span>
       <span class="badge"><i style="background:#FBBF24"></i>Schweizerdeutsch &amp; DE KI-Untertitel</span>
+      <span class="badge"><i style="background:#FF0000"></i>YouTube-Upload-Studio</span>
+      <span class="badge"><i style="background:#10B981"></i>1-Klick-Buffer-Export</span>
       <span class="badge"><i style="background:#E11D48"></i>Handy-Fernsteuerung</span>
+      <span class="badge"><i style="background:conic-gradient(#10B981 0 33%,#FBBF24 0 66%,#E11D48 0)"></i>Rasta Studio &amp; Twitch Neon</span>
     </div>
     <div class="knoepfe">
       <a class="btn btn-rasta" href="#vorschau">App ansehen ↓</a>
@@ -504,14 +591,85 @@ footer{margin-top:40px;border-top:1px solid var(--kante);background:rgba(10,12,1
           <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></div>
             <div><h4>Highlights automatisch finden</h4><p>Lautheit und Sprache werden analysiert, der lauteste Moment landet nach ein paar Sekunden im Clip. Anzahl (1–12) und Länge (10–90 s) stellst du selbst ein.</p></div></div>
           <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9146FF" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div>
-            <div><h4>Ab zu Buffer, wenn du willst</h4><p>In „Fertige Clips &amp; Buffer“ prüfst du jeden Clip im Player, passt Titel und Hashtags an und schickst ihn erst dann an deine Buffer-Kanäle.</p></div></div>
+            <div><h4>1-Klick-Export zu Buffer</h4><p>In „Fertige Clips &amp; Buffer“ prüfst du jeden Clip im Player, passt Titel und Hashtags an, hakst die besten an und schickst sie gesammelt an deine Buffer-Kanäle für TikTok, YouTube Shorts und Instagram Reels.</p></div></div>
         </div>
       </div>
     </div>
 
-    <!-- (c) Handy -->
+    <!-- (c) Medienverwaltung + YouTube-Upload-Studio -->
+    <div class="vorschau" id="medien">
+      <div class="vorschau-titel"><span class="nr">03</span><h3>Medienverwaltung &amp; YouTube-Upload-Studio</h3>
+        <p>9:16-Clips und 16:9-YouTube-Videos liegen getrennt. Clips gehen mit einem Klick an Buffer, Videos lädst du direkt aus der App auf YouTube hoch. Probier den Papierkorb und „Auf YouTube hochladen“ aus.</p></div>
+      <div class="fenster">
+        <div class="fenster-leiste"><span class="titel">Fisheye Cut Studio · Fertige Clips &amp; Buffer</span><span class="ctl"><span>—</span><span>▢</span><span>✕</span></span></div>
+        <div class="medien" id="medienApp">
+          <div class="m-leiste">
+            <div class="segment" id="ansichtWahl">
+              <button class="aktiv" data-ansicht="clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>9:16 Clips<em id="zClips">4</em></button>
+              <button data-ansicht="youtube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg>YouTube-Videos<em id="zVideos">2</em></button>
+            </div>
+            <button class="mbtn" id="ordnerBtn" title="Ordner im Windows-Explorer öffnen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5h4l2 2.5h9A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg><span id="ordnerText">Ordner öffnen</span></button>
+          </div>
+
+          <div class="glas m-aktion" id="aktionClips">
+            <button class="mbtn rasta" id="bufferBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></svg><span id="bufferText">Ausgewählte Clips an Buffer senden</span></button>
+            <div class="ziele"><span class="ziel">TikTok</span><span class="ziel">YouTube Shorts</span><span class="ziel">Instagram Reels</span></div>
+            <button class="mbtn" id="alleBtn" style="margin-left:auto">✓ Alle</button>
+            <button class="mbtn" id="keineBtn">Keine</button>
+          </div>
+          <div class="glas m-aktion" id="aktionVideos" hidden>
+            <div class="m-hinweis"><b>Fertige YouTube-Videos (16:9)</b>„Auf YouTube hochladen“ lädt direkt über die YouTube-API hoch. Alternativ „Ordner öffnen“ und die Datei selbst in YouTube Studio ziehen.</div>
+          </div>
+
+          <div class="m-raster hoch" id="rasterClips"></div>
+          <div class="m-raster quer" id="rasterVideos" hidden></div>
+
+          <div class="dlg-overlay" id="ytDlg" aria-hidden="true">
+            <div class="dlg glas" role="dialog" aria-labelledby="ytKopf">
+              <div class="dlg-kopf">
+                <div class="yt-logo"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg></div>
+                <div><h5 id="ytKopf">Auf YouTube hochladen</h5><span class="hinweis" id="ytDatei">youtube_2026-12-13_Ranked.mp4</span></div>
+                <button class="mbtn x" id="ytZu" aria-label="Schließen">✕</button>
+              </div>
+              <label class="f"><span>Titel <b id="ytTitelZahl">0 / 100</b></span><input class="ein" id="ytTitel" maxlength="100"></label>
+              <div class="f"><span>Beschreibung</span>
+                <textarea class="ein" id="ytBeschr" placeholder="Worum geht es im Video? Links und #Hashtags kommen auch hier hinein."></textarea>
+                <div class="kl"><button class="mbtn" id="ytVorlage">🔗 Standard-Vorlage einfügen</button><button class="mbtn">Als Vorlage speichern</button></div>
+              </div>
+              <label class="f"><span>Tags / Keywords (kommagetrennt)</span><input class="ein" value="Gaming, Livestream, Twitch, Highlights"></label>
+              <div class="zwei">
+                <label class="f"><span>Kategorie</span><select class="ein"><option>Gaming</option><option>Unterhaltung</option><option>Musik</option><option>Sport</option><option>Technik</option><option>Bildung</option><option>Vlog</option></select></label>
+                <label class="f"><span>Sichtbarkeit</span><select class="ein" id="ytSicht"><option value="Privat">Privat</option><option value="Nicht gelistet">Nicht gelistet</option><option value="Öffentlich" selected>Öffentlich</option></select></label>
+              </div>
+              <div class="f"><span>Playlist (optional) <b>3 Playlists geladen</b></span>
+                <select class="ein" id="ytPlaylist"><option value="">Keine Playlist</option><option>Ranked-Highlights</option><option>Ganze Streams</option><option>Community-Abende</option><option value="neu">+ Neue Playlist erstellen …</option></select>
+                <div class="pl-neu" id="ytPlNeu">
+                  <input class="ein" id="ytPlName" maxlength="150" placeholder="Name der neuen Playlist">
+                  <select class="ein"><option>Öffentlich</option><option>Nicht gelistet</option><option>Privat</option></select>
+                </div>
+              </div>
+              <div class="zwei">
+                <label class="f"><span>Geplant veröffentlichen (optional)</span><input class="ein" id="ytTermin" type="datetime-local"></label>
+                <div class="f"><span>Eigenes Thumbnail (optional)</span><div class="thumb-wahl"><span class="mini-thumb"></span><button class="mbtn" style="padding:7px 10px;font-size:12px">Bild auswählen</button></div></div>
+              </div>
+              <div class="yt-fort" id="ytFort"><div class="balken"><div class="balken-f" id="ytBalken"></div></div><span id="ytText"></span></div>
+              <div class="yt-fertig" id="ytFertig"></div>
+              <div class="dlg-fuss">
+                <button class="mbtn" title="YouTube Studio öffnen und Datei im Explorer markieren">Studio + Datei markieren</button>
+                <span class="flex1"></span>
+                <button class="mbtn" id="ytAbbr">Abbrechen</button>
+                <button class="mbtn yt" id="ytLos">⬆ Hochladen</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hinweis-klein">Demo: Hier wird nichts hochgeladen oder gelöscht. In der App landet Gelöschtes im Windows-Papierkorb.</p>
+    </div>
+
+    <!-- (d) Handy -->
     <div class="vorschau">
-      <div class="vorschau-titel"><span class="nr">03</span><h3>Handy-Fernsteuerung</h3>
+      <div class="vorschau-titel"><span class="nr">04</span><h3>Handy-Fernsteuerung</h3>
         <p>QR-Code scannen, PIN eingeben, vom Sofa aus starten. Probier es aus: die Demo-PIN ist <b>4711</b>.</p></div>
       <div class="handy-raster">
         <div class="qr-karte glas">
@@ -591,7 +749,7 @@ footer{margin-top:40px;border-top:1px solid var(--kante);background:rgba(10,12,1
       <div class="schritt glas"><div class="zahl">2</div><h3>Start drücken</h3>
         <p>Die App lädt dein neuestes VOD (oder eins aus der Liste), findet die Highlights, setzt Facecam und Gameplay ins 9:16-Format und brennt die KI-Untertitel ein. Am PC oder per Handy.</p></div>
       <div class="schritt glas"><div class="zahl">3</div><h3>Prüfen &amp; posten</h3>
-        <p>Schau dir die fertigen Clips im Player an, bearbeite Titel und Hashtags und schick sie mit einem Klick an Buffer, oder lade sie selbst hoch.</p></div>
+        <p>Schau dir Clips und Videos im Player an. Die 9:16-Clips schickst du mit einem Klick an Buffer, das 16:9-Video lädst du mit Titel, Beschreibung, Tags, Thumbnail, Zeitplan und Playlist direkt auf YouTube hoch.</p></div>
     </div>
   </div>
 </section>
@@ -610,7 +768,7 @@ footer{margin-top:40px;border-top:1px solid var(--kante);background:rgba(10,12,1
           <li><span class="haken">✓</span><div><b>Windows 10 oder 11</b><span>Natives Desktop-Fenster über Microsoft Edge WebView2 (in Windows 11 schon dabei, unter Windows 10 ggf. nachinstallieren).</span></div></li>
           <li><span class="haken">✓</span><div><b>Python 3.12 &amp; FFmpeg</b><span>Einmalig per <span class="mono">winget</span> installiert. Geschnitten wird direkt mit FFmpeg, schnell und stabil auch bei stundenlangen VODs.</span></div></li>
           <li><span class="haken">✓</span><div><b>Nvidia-Grafikkarte (optional)</b><span>Macht die Untertitel-Erkennung 5–20× schneller. Ohne GPU läuft alles auf der CPU.</span></div></li>
-          <li><span class="haken">✓</span><div><b>Internet für Login &amp; VOD-Download</b><span>Twitch- oder YouTube-Konto. Für den Versand an Social Media optional ein Buffer-Konto.</span></div></li>
+          <li><span class="haken">✓</span><div><b>Internet für Login &amp; VOD-Download</b><span>Twitch- oder YouTube-Konto. Optional ein Buffer-Konto für den Clip-Versand. Für den direkten YouTube-Upload gibst du einmalig die Google-Freigabe „Videos hochladen“.</span></div></li>
           <li><span class="haken">✓</span><div><b>Handy im selben WLAN</b><span>Nur für die Fernsteuerung: iPhone, Android oder Tablet mit Browser.</span></div></li>
         </ul>
       </div>
@@ -619,7 +777,7 @@ footer{margin-top:40px;border-top:1px solid var(--kante);background:rgba(10,12,1
         <div class="gross verlauf-text">100 % lokal</div>
         <p><b style="color:var(--text)">Die komplette Videoverarbeitung läuft auf deinem eigenen PC:</b> Highlight-Suche, Gesichtserkennung, Schnitt und KI-Untertitel. Keine Cloud-Verarbeitung, kein Rendering auf fremden Servern.</p>
         <p>Logins, API-Schlüssel und Einstellungen bleiben in einer Datei auf deinem Rechner. „Abmelden“ widerruft die Tokens und löscht sie.</p>
-        <p class="klein">Ins Internet gehen nur der Login bei Twitch/Google, der Download deines VODs und, wenn du das willst, die Clips, die du selbst an Buffer schickst.</p>
+        <p class="klein">Ins Internet geht nur, was du selbst auslöst: der Login bei Twitch/Google, der Download deines VODs, Clips, die du an Buffer schickst, und Videos, die du auf YouTube hochlädst. Alles geht direkt von deinem PC an den jeweiligen Dienst, nie über einen Server des Entwicklers.</p>
       </div>
     </div>
   </div>
@@ -783,6 +941,113 @@ footer{margin-top:40px;border-top:1px solid var(--kante);background:rgba(10,12,1
       if(p>=100){ clearInterval(hLauf); hLauf=null; $('hPhase').textContent='Fertig: 6 Clips'; $('hStatus').textContent='● Fertig'; }
     }, 90);
   });
+
+  /* ---------- (c) Medienverwaltung + YouTube-Upload ---------- */
+  var GP = ['linear-gradient(180deg,#3b2a6b,#a2407a 55%,#f59e0b)','linear-gradient(180deg,#0f3b2e,#10B981 60%,#064e3b)','linear-gradient(180deg,#1e1b4b,#9146FF 60%,#2e1065)','linear-gradient(180deg,#3f1d0b,#E11D48 55%,#FBBF24)'];
+  var CLIPS = [['clip_01_letzte_kurve','LETZTE KURVE …','0:30'],['clip_02_erster_platz','LET’S GO!','0:28'],['clip_03_danke_raid','DANKE FÜR DEN RAID!','0:30'],['clip_04_nein_nein','NEIN NEIN NEIN','0:24']];
+  var VIDEOS = [['youtube_2026-12-13_Ranked_bis_Diamant','13.12.2026','3:12:40','2 140 MB',GP[0]],['youtube_2026-12-11_Community-Games','11.12.2026','2:41:05','1 780 MB',GP[2]]];
+  var gewaehlt = {}, ansicht = 'clips', aktVideo = null;
+  function papierkorb(btn, karte, liste, idx, neu){
+    var t=null;
+    btn.addEventListener('click', function(){
+      if(!btn.classList.contains('frage')){ btn.classList.add('frage'); btn.textContent='Wirklich löschen?'; t=setTimeout(function(){btn.classList.remove('frage');btn.textContent='🗑';},4000); return; }
+      clearTimeout(t); karte.classList.add('weg');
+      setTimeout(function(){ liste.splice(liste.indexOf(idx),1); neu(); }, 400);
+    });
+  }
+  function zeichneClips(){
+    var r=$('rasterClips'); $('zClips').textContent = CLIPS.length;
+    if(!CLIPS.length){ r.innerHTML='<div class="m-leer">Keine Clips mehr. In der App entstehen sie bei jedem Durchlauf in Buffer_Ready.</div>'; return; }
+    r.innerHTML = CLIPS.map(function(c,i){
+      return '<article class="mk glas'+(gewaehlt[c[0]]?' gewaehlt':'')+'" data-n="'+c[0]+'"><div class="th"><div class="fc"></div><div class="gp" style="background:'+GP[i%4]+'"></div><div class="ut">'+c[1]+'</div><span class="check">'+(gewaehlt[c[0]]?'✓':'')+'</span><span class="dauer">'+c[2]+'</span></div>'+
+        '<div class="nm">'+c[0]+'.mp4</div><div class="sub">#gaming #twitch #highlights</div><div class="reihe"><button class="mbtn">▶ Abspielen</button><button class="mbtn ic loesch">🗑</button></div></article>';
+    }).join('');
+    r.querySelectorAll('.mk').forEach(function(k,i){
+      var c = CLIPS[i];
+      k.querySelector('.check').addEventListener('click', function(){ gewaehlt[c[0]]=!gewaehlt[c[0]]; zeichneClips(); bufferText(); });
+      papierkorb(k.querySelector('.loesch'), k, CLIPS, c, function(){ delete gewaehlt[c[0]]; zeichneClips(); bufferText(); });
+    });
+  }
+  function bufferText(){
+    var n = CLIPS.filter(function(c){return gewaehlt[c[0]]}).length;
+    $('bufferText').textContent = n ? n+' '+(n===1?'Clip':'Clips')+' an Buffer senden' : 'Ausgewählte Clips an Buffer senden';
+  }
+  $('alleBtn').addEventListener('click', function(){ CLIPS.forEach(function(c){gewaehlt[c[0]]=true}); zeichneClips(); bufferText(); });
+  $('keineBtn').addEventListener('click', function(){ gewaehlt={}; zeichneClips(); bufferText(); });
+  $('bufferBtn').addEventListener('click', function(){
+    var n = CLIPS.filter(function(c){return gewaehlt[c[0]]}).length, t=$('bufferText');
+    if(!n){ t.textContent='Erst Clips anhaken ✓'; setTimeout(bufferText,1500); return; }
+    t.textContent='Sende '+n+' an Buffer …'; setTimeout(function(){ t.textContent='✓ '+n+' in der Buffer-Warteschlange'; setTimeout(bufferText,2200); },1400);
+  });
+  function zeichneVideos(){
+    var r=$('rasterVideos'); $('zVideos').textContent = VIDEOS.length;
+    if(!VIDEOS.length){ r.innerHTML='<div class="m-leer">Noch keine fertigen YouTube-Videos. Sie entstehen bei jedem Durchlauf in YouTube_Ready.</div>'; return; }
+    r.innerHTML = VIDEOS.map(function(v){
+      return '<article class="mk glas"><div class="th" style="background:'+v[4]+'"><span class="sonne169"></span><span class="berg169"></span><span class="cam169"></span><span class="play">▶</span><span class="dauer">'+v[2]+' · '+v[3]+'</span></div>'+
+        '<div class="nm">'+v[0]+'</div><div class="sub">Erstellt am '+v[1]+'</div>'+
+        '<div class="reihe"><button class="mbtn">▶ Abspielen</button><button class="mbtn ic loesch">🗑</button></div>'+
+        '<div class="reihe"><button class="mbtn yt hoch">'+(v[5]?'Erneut hochladen':'⬆ Auf YouTube hochladen')+'</button><button class="mbtn ic" title="Im YouTube Studio öffnen + Datei markieren">↗</button></div>'+
+        '<div class="st">'+(v[5]||'')+'</div></article>';
+    }).join('');
+    r.querySelectorAll('.mk').forEach(function(k,i){
+      var v = VIDEOS[i];
+      k.querySelector('.hoch').addEventListener('click', function(){ oeffneYt(v); });
+      papierkorb(k.querySelector('.loesch'), k, VIDEOS, v, zeichneVideos);
+    });
+  }
+  function zeigeAnsicht(a){
+    ansicht=a;
+    document.querySelectorAll('#ansichtWahl button').forEach(function(b){b.classList.toggle('aktiv', b.getAttribute('data-ansicht')===a)});
+    $('rasterClips').hidden = $('aktionClips').hidden = a!=='clips';
+    $('rasterVideos').hidden = $('aktionVideos').hidden = a==='clips';
+    $('ordnerBtn').title = a==='clips' ? 'Buffer_Ready im Windows-Explorer öffnen' : 'YouTube_Ready im Windows-Explorer öffnen';
+  }
+  document.querySelectorAll('#ansichtWahl button').forEach(function(b){ b.addEventListener('click', function(){ zeigeAnsicht(b.getAttribute('data-ansicht')) }) });
+  $('ordnerBtn').addEventListener('click', function(){
+    $('ordnerText').textContent = '📂 '+(ansicht==='clips'?'Buffer_Ready':'YouTube_Ready')+' geöffnet';
+    setTimeout(function(){ $('ordnerText').textContent='Ordner öffnen' },1800);
+  });
+
+  var VORLAGE = '\n\n▶ Live auf Twitch: twitch.tv/StreamCreator\n📸 Instagram: @StreamCreator\n\n#gaming #livestream #highlights';
+  var ytLauf=null;
+  function titelZahl(){ $('ytTitelZahl').textContent = $('ytTitel').value.length+' / 100'; }
+  function oeffneYt(v){
+    aktVideo=v; $('ytDatei').textContent=v[0]+'.mp4';
+    $('ytTitel').value = v[0].indexOf('Ranked')>-1 ? 'Ranked bis Diamant – der ganze Stream' : 'Community-Games mit euch – der ganze Stream';
+    titelZahl(); $('ytBeschr').value=''; $('ytFort').classList.remove('an'); $('ytFertig').classList.remove('an');
+    $('ytLos').disabled=false; $('ytLos').style.opacity='';
+    $('ytDlg').classList.add('offen'); $('ytDlg').setAttribute('aria-hidden','false');
+  }
+  function schliesseYt(){ $('ytDlg').classList.remove('offen'); $('ytDlg').setAttribute('aria-hidden','true'); }
+  $('ytZu').addEventListener('click', schliesseYt);
+  $('ytAbbr').addEventListener('click', function(){ if(ytLauf){ clearInterval(ytLauf); ytLauf=null; $('ytText').textContent='Upload abgebrochen.'; $('ytLos').disabled=false; $('ytLos').style.opacity=''; } else schliesseYt(); });
+  $('ytDlg').addEventListener('click', function(e){ if(e.target===$('ytDlg')) schliesseYt(); });
+  $('ytTitel').addEventListener('input', titelZahl);
+  $('ytVorlage').addEventListener('click', function(){ $('ytBeschr').value = ($('ytBeschr').value.trim()||'Der komplette Stream zum Nachschauen.') + VORLAGE; });
+  $('ytPlaylist').addEventListener('change', function(){ $('ytPlNeu').classList.toggle('an', this.value==='neu'); if(this.value==='neu') $('ytPlName').focus(); });
+  $('ytLos').addEventListener('click', function(){
+    if(ytLauf) return;
+    var p=0, gesamt=parseInt(aktVideo[3].replace(/\D/g,''),10), v=aktVideo;
+    $('ytLos').disabled=true; $('ytLos').style.opacity='.55';
+    $('ytFertig').classList.remove('an'); $('ytFort').classList.add('an');
+    ytLauf = setInterval(function(){
+      p = Math.min(100, p+2.5);
+      $('ytBalken').style.width=p+'%';
+      $('ytText').textContent = p<100 ? 'Lade hoch … '+Math.round(p)+' % ('+Math.round(gesamt*p/100)+' / '+gesamt+' MB, 4-MB-Stücke)' : 'Setze Thumbnail und Playlist …';
+      if(p>=100){
+        clearInterval(ytLauf); ytLauf=null;
+        setTimeout(function(){
+          var sel=$('ytPlaylist'), pl = sel.value==='neu' ? ($('ytPlName').value.trim()||'Neue Playlist') : sel.value;
+          var termin = $('ytTermin').value, sicht = termin ? 'geplant, bis dahin privat' : $('ytSicht').value;
+          $('ytFort').classList.remove('an');
+          $('ytFertig').innerHTML = '✓ Hochgeladen ('+sicht+')'+(pl?' · in „'+pl.replace(/</g,'&lt;')+'“':'')+' <span class="hinweis">(Demo)</span>';
+          $('ytFertig').classList.add('an');
+          v[5] = '✓ Auf YouTube ('+sicht+')'; zeichneVideos();
+        },600);
+      }
+    },90);
+  });
+  zeichneClips(); zeichneVideos();
 
   /* ---------- Dekorativer Rasta-QR ---------- */
   var c = $('qr'), g = c.getContext('2d'), N = 29, M = c.width/ (N+4), o = M*2;
