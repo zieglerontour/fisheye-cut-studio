@@ -1,1 +1,813 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fisheye Cut Studio</title><style>body{margin:0;font-family:system-ui,-apple-system,sans-serif;background:#0b0f14;color:#f3f6fa;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px}.card{max-width:680px;background:#131a22;border:1px solid #24303d;border-radius:20px;padding:36px;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.5)}img{width:96px;height:96px;border-radius:22px;margin-bottom:16px}h1{margin:0 0 12px;font-size:2rem;background:linear-gradient(90deg,#10b981,#f59e0b,#ef4444);-webkit-background-clip:text;-webkit-text-fill-color:transparent}p{color:#9fb0c3;line-height:1.6}a{color:#10b981;text-decoration:none;font-weight:600}.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:20px 0}.b{background:#1b2530;padding:8px 14px;border-radius:999px;font-size:.9rem}</style></head><body><div class="card"><img src="logo.png" alt="Logo"><h1>Fisheye Cut Studio</h1><p>Lokale Desktop-Automatisierung für Twitch- &amp; YouTube-Streamer: Automatische 9:16-Highlight-Clips mit Facecam-Erkennung, KI-Untertiteln und Buffer-Export.</p><div class="badges"><span class="b">Twitch &amp; YouTube OAuth</span><span class="b">9:16 Auto-Framing</span><span class="b">Lokale Verarbeitung</span></div><p style="margin-top:28px;font-size:.9rem"><a href="privacy.html">Datenschutzerklärung (Privacy Policy)</a> · Kontakt: zieglerontour@gmail.com</p></div></body></html>
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fisheye Cut Studio – Highlight-Clips aus deinem Stream, lokal auf deinem PC</title>
+<meta name="description" content="Fisheye Cut Studio macht aus deinem Twitch- oder YouTube-Stream automatisch 9:16-Highlight-Clips mit Facecam-Tracking und KI-Untertiteln. Für Windows 10/11, Verarbeitung lokal auf deinem PC.">
+<meta name="theme-color" content="#0D0F12">
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="logo.png">
+<meta property="og:title" content="Fisheye Cut Studio">
+<meta property="og:description" content="Nach dem Stream: ein Klick, fertig ist dein Content.">
+<meta property="og:image" content="logo.png">
+<style>
+:root{
+  --bg:#0D0F12; --bg2:#12151A;
+  --kante:rgba(255,255,255,.085); --kante-hell:rgba(255,255,255,.16);
+  --text:#EEF0F4; --text2:#A3A8B4; --text3:#6B7180;
+  --gruen:#10B981; --gold:#FBBF24; --rot:#E11D48;
+  --rasta:linear-gradient(90deg,#10B981,#FBBF24 55%,#E11D48);
+  --radius:18px;
+  --schatten:0 18px 50px rgba(0,0,0,.45),0 2px 8px rgba(0,0,0,.25);
+  --ease:cubic-bezier(.2,.8,.2,1);
+  --font:"Segoe UI Variable Text","Segoe UI","Inter",system-ui,-apple-system,sans-serif;
+  --font-titel:"Segoe UI Variable Display","Segoe UI","Inter",system-ui,-apple-system,sans-serif;
+  --mono:"Cascadia Mono","Consolas","JetBrains Mono",ui-monospace,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 var(--font);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+img{max-width:100%}
+.verlauf-text{background:var(--rasta);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Carbon-Hintergrund + Glows */
+.hintergrund{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;
+  background:
+   radial-gradient(1200px 700px at 70% -10%,rgba(255,255,255,.035),transparent 60%),
+   repeating-linear-gradient(45deg,rgba(255,255,255,.018) 0 2px,transparent 2px 6px),
+   repeating-linear-gradient(-45deg,rgba(0,0,0,.25) 0 2px,transparent 2px 6px),
+   var(--bg)}
+.glow{position:absolute;border-radius:50%;filter:blur(100px);opacity:.22}
+.g1{width:600px;height:600px;left:-180px;top:-200px;background:var(--gruen);animation:schweben 26s ease-in-out infinite}
+.g2{width:520px;height:520px;right:-160px;top:30%;background:var(--gold);opacity:.12;animation:schweben 32s ease-in-out infinite reverse}
+.g3{width:560px;height:560px;left:30%;bottom:-300px;background:var(--rot);opacity:.13;animation:schweben 38s ease-in-out infinite}
+@keyframes schweben{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,30px) scale(1.08)}}
+
+.glas{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--kante);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07),var(--schatten);backdrop-filter:blur(22px) saturate(150%);
+  -webkit-backdrop-filter:blur(22px) saturate(150%);border-radius:var(--radius)}
+
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* Kopfzeile */
+header.kopf{position:sticky;top:0;z-index:50;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  background:rgba(13,15,18,.72);border-bottom:1px solid var(--kante)}
+.kopf .wrap{display:flex;align-items:center;gap:20px;height:64px}
+.marke{display:flex;align-items:center;gap:10px;text-decoration:none;font:700 17px/1 var(--font-titel)}
+.marke img{width:34px;height:34px;border-radius:9px}
+.kopf nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+.kopf nav a{text-decoration:none;color:var(--text2);font-weight:600;font-size:14px;padding:8px 12px;border-radius:10px;transition:.2s}
+.kopf nav a:hover{color:var(--text);background:rgba(255,255,255,.06)}
+
+/* Hero */
+.hero{padding:90px 0 70px;text-align:center}
+.logo-glow{position:relative;width:168px;height:168px;margin:0 auto 34px}
+.logo-glow::before{content:"";position:absolute;inset:-34px;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(16,185,129,.55),rgba(251,191,36,.5),rgba(225,29,72,.5),rgba(16,185,129,.55));
+  filter:blur(40px);opacity:.6;animation:drehen 14s linear infinite}
+.logo-glow img,.logo-glow .ersatz{position:relative;width:100%;height:100%;border-radius:38px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.08),0 24px 60px rgba(0,0,0,.6),0 0 60px rgba(16,185,129,.25)}
+.logo-glow .ersatz{display:none}
+@keyframes drehen{to{transform:rotate(360deg)}}
+.hero h1{font:800 clamp(42px,7vw,82px)/1.02 var(--font-titel);letter-spacing:-.03em;margin:0 0 20px}
+.hero p.lead{max-width:680px;margin:0 auto 32px;color:var(--text2);font-size:clamp(17px,2vw,20px)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:38px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:9px 15px;border-radius:999px;font-weight:600;font-size:14px;
+  background:rgba(255,255,255,.05);border:1px solid var(--kante);color:var(--text)}
+.badge i{width:8px;height:8px;border-radius:50%;flex:none}
+.knoepfe{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:14px 24px;border-radius:14px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:16px;font-family:inherit;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn-rasta{background:var(--rasta);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35);box-shadow:0 10px 30px rgba(16,185,129,.25)}
+.btn-glas{background:rgba(255,255,255,.06);border:1px solid var(--kante-hell);color:var(--text)}
+
+section{padding:70px 0}
+.sektion-kopf{text-align:center;max-width:720px;margin:0 auto 46px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--text3)}
+.sektion-kopf h2{font:800 clamp(30px,4.2vw,46px)/1.1 var(--font-titel);letter-spacing:-.02em;margin:10px 0 14px}
+.sektion-kopf p{color:var(--text2);margin:0}
+
+/* ---------- Mockups allgemein ---------- */
+.vorschau{margin-bottom:80px}
+.vorschau-titel{display:flex;align-items:baseline;gap:14px;margin:0 0 18px;flex-wrap:wrap}
+.vorschau-titel span.nr{font:800 14px/1 var(--mono);color:var(--gold)}
+.vorschau-titel h3{margin:0;font:700 24px/1.2 var(--font-titel)}
+.vorschau-titel p{margin:0;color:var(--text2);font-size:15px;flex-basis:100%}
+.hinweis-klein{font-size:13px;color:var(--text3);margin-top:12px;text-align:center}
+
+/* Mockup-Theme-Variablen */
+.mock[data-theme="rasta"]{--a1:#10B981;--a2:#FBBF24;--a3:#E11D48;--a1-rgb:16,185,129;--a2-rgb:251,191,36;--a3-rgb:225,29,72;
+  --verlauf:linear-gradient(90deg,#10B981,#FBBF24 55%,#E11D48);--verlauf2:linear-gradient(135deg,#FCD34D,#F59E0B);--auf2:#1A1203}
+.mock[data-theme="twitch"]{--a1:#9146FF;--a2:#E040FB;--a3:#FF4FD8;--a1-rgb:145,70,255;--a2-rgb:224,64,251;--a3-rgb:255,79,216;
+  --verlauf:linear-gradient(135deg,#7C3AED,#9146FF 40%,#D946EF);--verlauf2:linear-gradient(135deg,#F0ABFC,#C084FC);--auf2:#1E0B2E}
+
+/* (a) Dashboard */
+.fenster{border-radius:16px;overflow:hidden;border:1px solid var(--kante-hell);box-shadow:0 40px 100px rgba(0,0,0,.6);background:#0D0F12}
+.fenster-leiste{height:34px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#17191E;border-bottom:1px solid var(--kante);font-size:12px;color:var(--text3)}
+.fenster-leiste .titel{margin:0 auto}
+.fenster-leiste .ctl{display:flex;gap:16px;color:var(--text3);font-size:13px}
+.app{position:relative;display:grid;grid-template-columns:230px 1fr;gap:16px;padding:16px;min-height:600px;overflow:hidden;font-size:14px;line-height:1.45}
+.app::before,.app::after{content:"";position:absolute;border-radius:50%;filter:blur(90px);pointer-events:none;transition:background 1s var(--ease)}
+.app::before{width:460px;height:460px;left:-140px;top:-160px;background:rgb(var(--a1-rgb));opacity:.28}
+.app::after{width:420px;height:420px;right:-120px;bottom:-200px;background:rgb(var(--a3-rgb));opacity:.16}
+.app>*{position:relative;z-index:1}
+.sb{display:flex;flex-direction:column;padding:20px 12px 14px}
+.sb-marke{display:flex;align-items:center;gap:10px;padding:0 6px 22px}
+.sb-marke svg{width:38px;height:38px;filter:drop-shadow(0 6px 16px rgba(var(--a1-rgb),.45))}
+.sb-name{font:700 16px/1.1 var(--font-titel)}
+.sb-name b{color:var(--a2);font-weight:700;transition:color .6s}
+.sb-sub{font-size:10px;font-weight:600;letter-spacing:.28em;color:var(--text3);margin-top:3px}
+.nav-i{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:11px;color:var(--text2);font-weight:600;font-size:13.5px}
+.nav-i svg{width:17px;height:17px;flex:none}
+.nav-i.aktiv{color:#fff;background:rgba(var(--a1-rgb),.14);box-shadow:inset 0 0 0 1px rgba(var(--a1-rgb),.35)}
+.nav-i em{margin-left:auto;font-style:normal;font-size:11px;font-weight:700;padding:1px 7px;border-radius:99px;background:rgba(var(--a1-rgb),.25);color:#fff}
+.sb-unten{margin-top:auto}
+.label-k{font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin:0 4px 8px}
+.theme-btn{display:flex;width:100%;align-items:center;gap:10px;padding:9px 11px;margin-top:6px;border-radius:11px;cursor:pointer;
+  background:rgba(255,255,255,.03);border:1px solid var(--kante);color:var(--text2);font:600 13.5px var(--font);transition:.25s var(--ease)}
+.theme-btn:hover{color:var(--text);border-color:var(--kante-hell)}
+.theme-btn.aktiv{color:#fff;border-color:rgba(var(--a1-rgb),.55);background:rgba(var(--a1-rgb),.12);box-shadow:0 0 0 3px rgba(var(--a1-rgb),.12)}
+.punkt{width:15px;height:15px;border-radius:50%;flex:none}
+.punkt.rasta{background:conic-gradient(#10B981 0 33%,#FBBF24 0 66%,#E11D48 0)}
+.punkt.twitch{background:linear-gradient(135deg,#9146FF,#E040FB)}
+.haupt{display:flex;flex-direction:column;gap:14px;min-width:0}
+.haupt-kopf{display:flex;align-items:flex-start;gap:12px;padding:4px 4px 0}
+.haupt-kopf h4{margin:0;font:700 26px/1.1 var(--font-titel)}
+.haupt-kopf p{margin:4px 0 0;color:var(--text2);font-size:13px}
+.konto{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 5px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--kante);font-weight:600;font-size:13px;white-space:nowrap}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--verlauf);display:grid;place-items:center;font:800 11px var(--font);color:#fff}
+.status-chip{margin-left:auto;display:flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--kante);font-size:12.5px;color:var(--text2);white-space:nowrap}
+.status-chip i{width:7px;height:7px;border-radius:50%;background:var(--text3)}
+.status-chip.laeuft i{background:var(--a1);box-shadow:0 0 0 4px rgba(var(--a1-rgb),.2);animation:puls 1.2s infinite}
+@keyframes puls{50%{opacity:.4}}
+.karte{padding:18px 20px}
+.karte h5{margin:0;font:700 15px/1.2 var(--font)}
+.karte-kopf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.hinweis{font-size:12px;color:var(--text2)}
+.zeile{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 16px;border-radius:12px;border:1px solid var(--kante);background:rgba(255,255,255,.05);color:var(--text);font:600 13.5px var(--font);cursor:pointer;transition:.25s var(--ease);white-space:nowrap}
+.mbtn svg{width:16px;height:16px}
+.mbtn:hover{border-color:var(--kante-hell)}
+.mbtn.start{padding:13px 36px;font-size:18px;font-weight:700;border:0;color:#fff;background:var(--verlauf);box-shadow:0 10px 28px rgba(var(--a1-rgb),.35);text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.mbtn.start:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(var(--a1-rgb),.45)}
+.mbtn.gold{border:0;background:var(--verlauf2);color:var(--auf2);font-weight:700}
+.mbtn.aus{opacity:.45;cursor:default}
+.schalter{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--text);cursor:pointer;margin-top:14px;margin-right:22px}
+.spur{width:40px;height:22px;border-radius:99px;background:rgba(255,255,255,.12);position:relative;flex:none;transition:.3s}
+.spur::after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.3s var(--ease)}
+.schalter.an .spur{background:var(--verlauf)}
+.schalter.an .spur::after{left:21px}
+.pf-wahl{display:flex;gap:4px;padding:4px;border-radius:13px;background:rgba(0,0,0,.25);border:1px solid var(--kante);margin-bottom:10px}
+.pf-wahl button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border:0;border-radius:10px;background:transparent;color:var(--text2);font:700 14px var(--font);cursor:pointer;transition:.3s var(--ease)}
+.pf-wahl button svg{width:17px;height:17px}
+.pf-wahl button.aktiv[data-pf="twitch"]{background:linear-gradient(135deg,#7C3AED,#9146FF);color:#fff;box-shadow:0 6px 18px rgba(145,70,255,.35)}
+.pf-wahl button.aktiv[data-pf="youtube"]{background:linear-gradient(135deg,#DC2626,#FF0033);color:#fff;box-shadow:0 6px 18px rgba(255,0,51,.3)}
+.auswahl{flex:1;min-width:180px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--kante);font-size:13.5px}
+.vod-liste{margin-top:10px;display:grid;gap:6px}
+.vod{display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.03);border:1px solid var(--kante);font-size:12.5px;color:var(--text2)}
+.vod b{color:var(--text);font-weight:600}
+.vod .dauer{margin-left:auto;font-family:var(--mono);font-size:11.5px}
+.vod .ok{color:#34D399;font-weight:700}
+.balken{height:8px;border-radius:99px;background:rgba(255,255,255,.07);overflow:hidden;margin:4px 0 12px}
+.balken-f{height:100%;width:0;background:var(--verlauf);border-radius:99px;transition:width .4s linear}
+.prozent{font:800 22px/1 var(--font-titel);background:var(--verlauf);-webkit-background-clip:text;background-clip:text;color:transparent}
+.phase{display:inline-block;padding:4px 11px;border-radius:99px;border:1px solid var(--kante);font-size:11.5px;font-weight:600;color:var(--text3);transition:.3s}
+.phase.akt{color:#fff;border-color:rgba(var(--a1-rgb),.6);background:rgba(var(--a1-rgb),.18)}
+.phase.fertig{color:var(--a1);border-color:rgba(var(--a1-rgb),.35)}
+.protokoll{margin-top:12px;height:92px;overflow:hidden;padding:10px 12px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid var(--kante);font:12px/1.6 var(--mono);color:var(--text2)}
+.protokoll div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* (b) Clip 9:16 */
+.clip-raster{display:grid;grid-template-columns:auto 1fr;gap:48px;align-items:center}
+.clip{position:relative;width:min(340px,82vw);aspect-ratio:9/16;border-radius:26px;overflow:hidden;background:#000;
+  box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 100px rgba(0,0,0,.6),0 0 80px rgba(16,185,129,.15)}
+.cam{position:absolute;left:0;right:0;top:0;height:37.5%;overflow:hidden;
+  background:radial-gradient(120% 90% at 50% 120%,#2b3242,#12151c 70%)}
+.cam .raum{position:absolute;inset:0;background:
+  radial-gradient(60px 120px at 14% 30%,rgba(145,70,255,.45),transparent 70%),
+  radial-gradient(80px 140px at 88% 25%,rgba(16,185,129,.4),transparent 70%),
+  linear-gradient(180deg,transparent 60%,rgba(0,0,0,.4))}
+.person{position:absolute;left:50%;bottom:-6%;width:46%;height:96%;transform:translateX(-50%);animation:wippen 4s ease-in-out infinite}
+.person .kopf{position:absolute;left:50%;top:8%;width:46%;aspect-ratio:1/1.15;transform:translateX(-50%);border-radius:48%;
+  background:radial-gradient(circle at 40% 35%,#5a6274,#363c4a 70%)}
+.person .hs{position:absolute;left:50%;top:4%;width:62%;height:26%;transform:translateX(-50%);border:6px solid #1a1d24;border-bottom:0;border-radius:60% 60% 0 0}
+.person .hs::before,.person .hs::after{content:"";position:absolute;bottom:-22px;width:16px;height:26px;border-radius:7px;background:var(--rasta)}
+.person .hs::before{left:-12px}.person .hs::after{right:-12px}
+.person .koerper{position:absolute;left:50%;bottom:0;width:100%;height:44%;transform:translateX(-50%);border-radius:48% 48% 0 0;
+  background:linear-gradient(180deg,#2a2f3a,#1b1f27)}
+@keyframes wippen{50%{transform:translateX(-50%) translateY(-3px) rotate(-1.5deg)}}
+.track{position:absolute;left:30%;top:7%;width:40%;height:56%;border:2px solid #FBBF24;border-radius:6px;animation:tracken 4s ease-in-out infinite;opacity:.85}
+.track::after{content:"FACE";position:absolute;top:-1px;left:-1px;transform:translateY(-100%);font:700 9px/1 var(--mono);background:#FBBF24;color:#1A1203;padding:3px 5px;border-radius:4px 4px 0 0}
+@keyframes tracken{50%{transform:translate(-1px,-3px) rotate(-1.5deg)}}
+.live{position:absolute;left:10px;top:10px;display:flex;align-items:center;gap:6px;font:700 10px/1 var(--font);letter-spacing:.06em;padding:5px 8px;border-radius:6px;background:rgba(0,0,0,.55);color:#fff}
+.live i{width:6px;height:6px;border-radius:50%;background:#E11D48;animation:puls 1s infinite}
+.game{position:absolute;left:0;right:0;bottom:0;top:37.5%;overflow:hidden;
+  background:linear-gradient(180deg,#3b2a6b 0%,#a2407a 38%,#f59e0b 62%,#2b1d12 62.5%,#140d08 100%)}
+.game .sonne{position:absolute;left:50%;top:32%;width:120px;height:120px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,#FDE68A,#FBBF24 55%,transparent 72%);filter:blur(1px)}
+.game .berge{position:absolute;left:-10%;right:-10%;top:42%;height:22%;
+  background:linear-gradient(135deg,transparent 33%,#1d1431 33.5%) 0 0/120px 100% repeat-x,
+             linear-gradient(225deg,transparent 33%,#1d1431 33.5%) 60px 0/120px 100% repeat-x;opacity:.9;animation:scroll 9s linear infinite}
+.game .boden{position:absolute;left:-50%;right:-50%;top:62.5%;bottom:0;transform:perspective(220px) rotateX(58deg);transform-origin:top;
+  background:
+   repeating-linear-gradient(90deg,rgba(251,191,36,.55) 0 2px,transparent 2px 40px),
+   repeating-linear-gradient(0deg,rgba(225,29,72,.5) 0 2px,transparent 2px 30px);animation:boden 1s linear infinite}
+@keyframes boden{to{background-position:0 0,0 30px}}
+@keyframes scroll{to{background-position:-120px 0,-60px 0}}
+.game .auto{position:absolute;left:50%;bottom:12%;width:84px;height:34px;transform:translateX(-50%);border-radius:12px 12px 6px 6px;
+  background:linear-gradient(180deg,#10B981,#047857);box-shadow:0 0 24px rgba(16,185,129,.6);animation:fahren 2.4s ease-in-out infinite}
+.game .auto::before{content:"";position:absolute;left:14px;right:14px;top:-14px;height:16px;border-radius:10px 10px 0 0;background:#065f46}
+.game .auto::after{content:"";position:absolute;left:6px;right:6px;bottom:4px;height:5px;background:linear-gradient(90deg,#E11D48 0 18%,transparent 18% 82%,#E11D48 82%);border-radius:2px}
+@keyframes fahren{0%,100%{transform:translateX(-80%)}50%{transform:translateX(-20%)}}
+.hud{position:absolute;right:10px;top:18%;font:800 11px/1.2 var(--mono);color:#fff;text-align:right;text-shadow:0 1px 3px #000}
+.hud b{display:block;font-size:18px;color:#FBBF24}
+.trenn{position:absolute;left:0;right:0;top:37.5%;height:2px;background:var(--rasta);z-index:2}
+.untertitel{position:absolute;left:6%;right:6%;top:37.5%;transform:translateY(-50%);z-index:3;text-align:center;
+  font:900 clamp(22px,6.6vw,29px)/1.15 Arial,Helvetica,sans-serif;color:#fff;letter-spacing:.01em;
+  -webkit-text-stroke:5px #000;paint-order:stroke fill;text-shadow:0 3px 0 #000,0 4px 12px rgba(0,0,0,.6)}
+.untertitel span{display:inline-block;opacity:0;transform:scale(.6) translateY(6px);transition:opacity .15s,transform .25s cubic-bezier(.3,1.6,.5,1)}
+.untertitel span.da{opacity:1;transform:none}
+.untertitel span.jetzt{color:#FBBF24}
+.clip-meta{position:absolute;left:12px;right:12px;bottom:12px;z-index:3;display:flex;align-items:center;gap:8px;font:600 12px/1.2 var(--font);color:#fff;text-shadow:0 1px 3px #000}
+.clip-meta .av{width:26px;height:26px;border-radius:50%;background:var(--rasta);flex:none;box-shadow:0 0 0 2px #fff}
+.clip-meta .zeit{margin-left:auto;font-family:var(--mono);opacity:.85}
+.clip-fort{position:absolute;left:0;bottom:0;height:3px;background:var(--rasta);z-index:4;width:0}
+.feature-liste{display:grid;gap:14px}
+.feature{display:flex;gap:14px;padding:18px}
+.feature .ic{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--kante)}
+.feature .ic svg{width:21px;height:21px}
+.feature h4{margin:0 0 4px;font:700 16px/1.3 var(--font)}
+.feature p{margin:0;color:var(--text2);font-size:14.5px}
+.mono{font-family:var(--mono);font-size:.92em;color:var(--text)}
+
+/* (c) Handy */
+.handy-raster{display:grid;grid-template-columns:1fr auto;gap:56px;align-items:center}
+.handy{position:relative;width:300px;height:620px;border-radius:48px;padding:12px;background:linear-gradient(145deg,#2a2d33,#111317);
+  box-shadow:0 0 0 2px #3a3e46,0 40px 100px rgba(0,0,0,.65),0 0 90px rgba(16,185,129,.18)}
+.handy::before{content:"";position:absolute;right:-4px;top:150px;width:4px;height:70px;border-radius:0 3px 3px 0;background:#2a2d33}
+.screen{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;
+  background:radial-gradient(120% 60% at 50% 0%,#0f2a20,#0c0f12 60%);font-size:13px}
+.notch{position:absolute;left:50%;top:9px;width:96px;height:26px;border-radius:20px;background:#000;transform:translateX(-50%);z-index:5}
+.sbar{display:flex;justify-content:space-between;padding:13px 26px 0;font:600 12px/1 var(--font);color:#fff;height:40px}
+.ansicht{position:absolute;inset:40px 0 0;padding:16px 18px;display:flex;flex-direction:column;transition:opacity .4s,transform .4s var(--ease)}
+.ansicht.weg{opacity:0;transform:translateY(16px);pointer-events:none}
+.pin-karte{margin-top:6px;padding:20px 16px;border-radius:24px;background:rgba(255,255,255,.035);border:1px solid var(--kante);text-align:center}
+.app-ic{width:62px;height:62px;margin:0 auto 12px;border-radius:17px;display:grid;place-items:center;background:#16181c;border:1px solid var(--kante)}
+.app-ic svg{width:40px;height:40px}
+.pin-karte h5{margin:0;font:800 19px/1.2 var(--font-titel)}
+.pin-karte p{margin:6px 0 14px;color:var(--text2);font-size:12px;line-height:1.4}
+.pin-punkte{display:flex;justify-content:center;gap:12px;margin-bottom:6px}
+.pin-punkte i{width:14px;height:14px;border-radius:50%;border:2px solid rgba(255,255,255,.25);transition:.2s}
+.pin-punkte i.voll{border-color:transparent;background:var(--rasta);box-shadow:0 0 12px rgba(16,185,129,.5)}
+.pin-punkte.falsch{animation:wackeln .35s}
+@keyframes wackeln{25%{transform:translateX(-7px)}75%{transform:translateX(7px)}}
+.tasten{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-top:14px}
+.tasten button{height:46px;border-radius:14px;border:1px solid var(--kante);background:rgba(255,255,255,.05);color:#fff;font:600 19px var(--font);cursor:pointer;transition:.15s}
+.tasten button:active{transform:scale(.94);background:rgba(16,185,129,.2)}
+.tasten button.leer{visibility:hidden}
+.tasten button.klein{font-size:12px;color:var(--text2)}
+.pin-tipp{margin-top:auto;text-align:center;color:var(--text3);font-size:11px}
+.h-kopf{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.h-kopf h5{margin:0;font:800 22px/1 var(--font-titel);margin-right:auto}
+.h-chip{font-size:11px;padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.06);border:1px solid var(--kante);color:var(--text2);font-weight:600;white-space:nowrap}
+.h-karte{padding:14px;border-radius:18px;background:rgba(255,255,255,.045);border:1px solid var(--kante);margin-bottom:10px}
+.h-start{width:100%;padding:13px;border:0;border-radius:15px;background:var(--rasta);color:#fff;font:800 18px var(--font);text-shadow:0 1px 2px rgba(0,0,0,.35);cursor:pointer;box-shadow:0 8px 24px rgba(16,185,129,.3)}
+.h-karte .mbtn{width:100%;margin-top:8px;padding:9px;font-size:12.5px}
+.h-pf{display:flex;gap:4px;padding:3px;border-radius:11px;background:rgba(0,0,0,.3);margin-bottom:8px}
+.h-pf span{flex:1;text-align:center;padding:7px;border-radius:9px;font-weight:700;font-size:12px;color:var(--text2)}
+.h-pf span.aktiv{background:linear-gradient(135deg,#7C3AED,#9146FF);color:#fff}
+.h-gold{width:100%;padding:9px;border:0;border-radius:11px;background:linear-gradient(135deg,#FCD34D,#F59E0B);color:#1A1203;font:700 12.5px var(--font)}
+.h-fort{display:flex;justify-content:space-between;font-weight:700;font-size:12px;margin-bottom:6px}
+.h-nav{position:absolute;left:10px;right:10px;bottom:10px;display:flex;justify-content:space-around;padding:8px 4px;border-radius:20px;background:rgba(10,12,15,.85);border:1px solid var(--kante)}
+.h-nav span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:var(--text2);font-weight:600;padding:5px 8px;border-radius:11px}
+.h-nav span svg{width:17px;height:17px}
+.h-nav span.aktiv{color:#fff;background:rgba(16,185,129,.18);box-shadow:inset 0 0 0 1px rgba(16,185,129,.45)}
+.qr-karte{padding:24px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center}
+.qr-karte h4{margin:0 0 12px;font:700 18px/1.2 var(--font)}
+.pin-anzeige{display:inline-block;padding:10px 18px;border-radius:12px;background:rgba(0,0,0,.35);border:1px solid rgba(16,185,129,.4);font:700 22px/1 var(--mono);letter-spacing:.45em;margin:4px 0 12px}
+.qr-karte ol{margin:0;padding-left:20px;color:var(--text2);font-size:14px}
+.qr-karte ol li{margin:4px 0}
+.qr-rahmen{width:200px;height:200px;border-radius:22px;padding:6px;background:var(--rasta);box-shadow:0 10px 40px rgba(16,185,129,.2)}
+.qr-rahmen canvas{display:block;width:100%;height:100%;border-radius:17px;background:#101215}
+.url{display:inline-block;font:600 13px var(--mono);padding:6px 10px;border-radius:9px;background:rgba(0,0,0,.35);border:1px solid var(--kante);margin-top:12px}
+
+/* Schritte */
+.schritte{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.schritt{padding:28px 24px;position:relative;overflow:hidden}
+.schritt .zahl{font:900 64px/1 var(--font-titel);background:var(--rasta);-webkit-background-clip:text;background-clip:text;color:transparent;opacity:.9}
+.schritt h3{margin:12px 0 8px;font:700 20px/1.25 var(--font-titel)}
+.schritt p{margin:0;color:var(--text2);font-size:15px}
+.schritt::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--rasta);opacity:.7}
+
+/* System */
+.system{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}
+.system .glas{padding:28px}
+.system h3{margin:0 0 16px;font:700 20px/1.25 var(--font-titel)}
+.anf{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.anf li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.anf li b{display:block}
+.anf li span{color:var(--text2);font-size:14px}
+.haken{width:24px;height:24px;border-radius:8px;flex:none;display:grid;place-items:center;background:rgba(16,185,129,.15);color:#34D399;font-weight:800;font-size:14px;margin-top:2px}
+.lokal{position:relative;overflow:hidden}
+.lokal .gross{font:900 54px/1 var(--font-titel);margin:4px 0 10px}
+.lokal p{color:var(--text2);font-size:15px;margin:0 0 12px}
+.lokal p.klein{font-size:13px;color:var(--text3)}
+.schild{width:52px;height:52px;border-radius:15px;display:grid;place-items:center;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.35)}
+.schild svg{width:26px;height:26px}
+
+/* Footer */
+footer{margin-top:40px;border-top:1px solid var(--kante);background:rgba(10,12,15,.7);padding:46px 0 34px}
+.fuss{display:grid;grid-template-columns:1.2fr 1fr;gap:30px;align-items:start}
+.fuss .marke img{width:40px;height:40px;border-radius:10px}
+.fuss p{color:var(--text2);font-size:14px;margin:12px 0 0;max-width:420px}
+.fuss-links{display:grid;gap:12px;justify-items:start}
+.pflicht{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:14px;font-weight:700;text-decoration:none;
+  background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.45);color:#fff;transition:.25s}
+.pflicht:hover{background:rgba(16,185,129,.2);transform:translateY(-1px)}
+.pflicht svg,.kontakt svg{width:18px;height:18px;flex:none}
+.kontakt{display:inline-flex;align-items:center;gap:10px;padding:13px 18px;border-radius:14px;text-decoration:none;background:rgba(255,255,255,.05);border:1px solid var(--kante-hell);font-weight:600}
+.kontakt:hover{border-color:var(--gold)}
+.copy{margin-top:34px;padding-top:20px;border-top:1px solid var(--kante);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--text3);font-size:13px}
+.copy a{color:var(--text2)}
+.rasta-linie{height:3px;background:var(--rasta)}
+
+/* Responsiv */
+@media (max-width:980px){
+  .clip-raster,.handy-raster,.system,.fuss{grid-template-columns:1fr}
+  .clip-raster .clip,.handy-raster .handy{margin:0 auto}
+  .handy-raster .handy{order:-1}
+  .schritte{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  .app{grid-template-columns:1fr}
+  .sb{display:none}
+  .mock-theme-mobil{display:flex!important}
+  .kopf nav a:not(.wichtig){display:none}
+}
+@media (max-width:560px){
+  .qr-karte{grid-template-columns:1fr;justify-items:center}
+  .haupt-kopf{flex-wrap:wrap}
+  .status-chip{margin-left:0}
+  .vod{flex-wrap:wrap;row-gap:2px}
+  .vod b{flex-basis:100%}
+  .hero{padding-top:60px}
+}
+.mock-theme-mobil{display:none;gap:8px;margin-bottom:12px;justify-content:center}
+.mock-theme-mobil .theme-btn{width:auto;margin:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hintergrund" aria-hidden="true"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div></div>
+
+<header class="kopf">
+  <div class="wrap">
+    <a class="marke" href="#top"><img src="logo.png" alt="" width="34" height="34" onerror="this.style.display='none'">Fisheye Cut Studio</a>
+    <nav aria-label="Hauptnavigation">
+      <a href="#vorschau">Vorschau</a>
+      <a href="#so-gehts">So funktioniert's</a>
+      <a href="#system">Systemvoraussetzungen</a>
+      <a class="wichtig" href="privacy.html">Datenschutz</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap">
+    <div class="logo-glow">
+      <img src="logo.png" alt="Fisheye Cut Studio Logo" width="168" height="168" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+      <svg class="ersatz" viewBox="0 0 168 168" aria-hidden="true"><rect width="168" height="168" rx="38" fill="#16181c"/><circle cx="84" cy="84" r="46" fill="none" stroke="#10B981" stroke-width="10"/><circle cx="84" cy="84" r="18" fill="#FBBF24"/></svg>
+    </div>
+    <h1><span class="verlauf-text">Fisheye Cut Studio</span></h1>
+    <p class="lead">Nach dem Stream: ein Klick, fertig ist dein Content. Fisheye Cut Studio findet die besten Momente in deinem Twitch- oder YouTube-VOD, schneidet sie ins 9:16-Hochformat mit Facecam oben und Gameplay unten und brennt KI-Untertitel ein, direkt auf deinem Windows-PC.</p>
+    <div class="badges">
+      <span class="badge"><i style="background:#9146FF"></i>Twitch &amp; YouTube OAuth</span>
+      <span class="badge"><i style="background:#10B981"></i>2K 9:16 Facecam-Tracking</span>
+      <span class="badge"><i style="background:#FBBF24"></i>Schweizerdeutsch &amp; DE KI-Untertitel</span>
+      <span class="badge"><i style="background:#E11D48"></i>Handy-Fernsteuerung</span>
+    </div>
+    <div class="knoepfe">
+      <a class="btn btn-rasta" href="#vorschau">App ansehen ↓</a>
+      <a class="btn btn-glas" href="#so-gehts">So funktioniert's</a>
+    </div>
+  </div>
+</section>
+
+<!-- VORSCHAU -->
+<section id="vorschau">
+  <div class="wrap">
+    <div class="sektion-kopf">
+      <div class="eyebrow">App-Vorschau</div>
+      <h2>So sieht dein <span class="verlauf-text">Studio</span> aus</h2>
+      <p>Interaktive Nachbauten der echten Oberfläche, mit dem Demo-Kanal <b>@StreamCreator</b>. Klick dich ruhig durch.</p>
+    </div>
+
+    <!-- (a) Dashboard -->
+    <div class="vorschau">
+      <div class="vorschau-titel"><span class="nr">01</span><h3>Studio-Dashboard</h3>
+        <p>Wechsle das Farb-Theme unten links, schalte zwischen Twitch und YouTube um und drück auf Start.</p></div>
+      <div class="fenster">
+        <div class="fenster-leiste"><span class="titel">Fisheye Cut Studio</span><span class="ctl"><span>—</span><span>▢</span><span>✕</span></span></div>
+        <div class="mock app" id="mockApp" data-theme="rasta">
+          <aside class="sb glas">
+            <div class="sb-marke">
+              <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a1)"/><stop offset=".55" stop-color="var(--a2)"/><stop offset="1" stop-color="var(--a3)"/></linearGradient></defs><circle cx="24" cy="24" r="20" fill="none" stroke="url(#lg)" stroke-width="4"/><circle cx="24" cy="24" r="12" fill="#16181c"/><circle cx="24" cy="24" r="6" fill="var(--a2)"/></svg>
+              <div><div class="sb-name">Fisheye <b>Cut</b></div><div class="sb-sub">STUDIO</div></div>
+            </div>
+            <div class="nav-i aktiv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</div>
+            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</div>
+            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg>Facecam-Vorschau</div>
+            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Fertige Clips &amp; Buffer<em>8</em></div>
+            <div class="sb-unten">
+              <div class="label-k">Farb-Theme</div>
+              <button class="theme-btn aktiv" data-theme-wahl="rasta"><span class="punkt rasta"></span>Rasta Studio</button>
+              <button class="theme-btn" data-theme-wahl="twitch"><span class="punkt twitch"></span>Twitch Neon</button>
+            </div>
+          </aside>
+
+          <div class="haupt">
+            <div class="mock-theme-mobil">
+              <button class="theme-btn aktiv" data-theme-wahl="rasta"><span class="punkt rasta"></span>Rasta Studio</button>
+              <button class="theme-btn" data-theme-wahl="twitch"><span class="punkt twitch"></span>Twitch Neon</button>
+            </div>
+            <div class="haupt-kopf">
+              <div><h4>Dashboard</h4><p>Nach dem Stream: ein Klick, fertig ist dein Content.</p></div>
+              <div class="status-chip" id="mStatus"><i></i><span>Bereit</span></div>
+              <div class="konto"><span class="avatar">SC</span>@StreamCreator</div>
+            </div>
+
+            <div class="karte glas">
+              <div class="zeile">
+                <button class="mbtn start" id="mStart"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z"/></svg>Start</button>
+                <button class="mbtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3M7 21v-7h10v7"/></svg>Einstellungen speichern</button>
+                <button class="mbtn aus" id="mAbbr"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>Abbrechen</button>
+              </div>
+              <div class="zeile">
+                <label class="schalter" data-toggle><span class="spur"></span>Vorhandenes VOD nutzen (kein Download)</label>
+                <label class="schalter an" data-toggle><span class="spur"></span>vod.mp4 am Ende behalten</label>
+              </div>
+            </div>
+
+            <div class="karte glas">
+              <div class="karte-kopf"><h5>VOD</h5><span class="hinweis" id="mVodHinweis">Ohne Auswahl wird automatisch das neueste VOD genommen.</span></div>
+              <div class="pf-wahl" role="tablist" aria-label="Plattform">
+                <button class="aktiv" data-pf="twitch" role="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.3 3 3 6.4v13.2h4.5V22h2.6l2.4-2.4h3.6L21 14.8V3zm15.1 11-2.8 2.8h-4.5l-2.4 2.4v-2.4H5.9V4.6h13.5z"/><path d="M15.5 7.4h1.6v4.8h-1.6zM11.1 7.4h1.6v4.8h-1.6z"/></svg>Twitch</button>
+                <button data-pf="youtube" role="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg>YouTube</button>
+              </div>
+              <div class="zeile">
+                <button class="mbtn gold" id="mLaden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>VODs laden</button>
+                <div class="auswahl"><span id="mAuswahl">Neuestes VOD (automatisch)</span><span>⌄</span></div>
+              </div>
+              <div class="vod-liste" id="mVods"></div>
+            </div>
+
+            <div class="karte glas">
+              <div class="karte-kopf"><h5 id="mPhaseText">Bereit</h5><span class="prozent" id="mProzent">0 %</span></div>
+              <div class="balken"><div class="balken-f" id="mBalken"></div></div>
+              <div class="zeile" id="mPhasen">
+                <span class="phase">1 · Download</span><span class="phase">2 · Clips</span><span class="phase">3 · YouTube</span><span class="phase">4 · Aufräumen</span>
+              </div>
+              <div class="protokoll" id="mLog"><div>Bereit. Kanal: @StreamCreator (Twitch)</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- (b) Clip -->
+    <div class="vorschau">
+      <div class="vorschau-titel"><span class="nr">02</span><h3>9:16-Highlight-Clip</h3>
+        <p>So kommt ein fertiger Clip aus der App: Facecam oben, Gameplay unten, Untertitel Wort für Wort mittig auf der Naht.</p></div>
+      <div class="clip-raster">
+        <div class="clip" aria-label="Animierte Vorschau eines 9:16-Clips">
+          <div class="cam"><div class="raum"></div>
+            <div class="person"><div class="koerper"></div><div class="kopf"></div><div class="hs"></div></div>
+            <div class="track"></div>
+            <div class="live"><i></i>FACECAM</div>
+          </div>
+          <div class="game"><div class="sonne"></div><div class="berge"></div><div class="boden"></div><div class="auto"></div>
+            <div class="hud">LAP 3/3<b>1. PLATZ</b></div></div>
+          <div class="trenn"></div>
+          <div class="untertitel" id="untertitel"></div>
+          <div class="clip-meta"><span class="av"></span>@StreamCreator<span class="zeit" id="clipZeit">0:00 / 0:30</span></div>
+          <div class="clip-fort" id="clipFort"></div>
+        </div>
+        <div class="feature-liste">
+          <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="11" r="3.5"/></svg></div>
+            <div><h4>Facecam-Tracking</h4><p>OpenCV sucht zu Beginn jedes Clips dein Gesicht und schneidet den Ausschnitt passend zu. Wird nichts gefunden, nimmt die App deine gespeicherte Standard-Position.</p></div></div>
+          <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h4M13 15h4M7 11h10"/></svg></div>
+            <div><h4>KI-Untertitel mit Whisper</h4><p>Wortgenaue Untertitel, höchstens vier Wörter pro Einblendung, gut lesbar mit schwarzer Kontur. Schweizerdeutsch wird automatisch als hochdeutscher Text geschrieben.</p></div></div>
+          <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></div>
+            <div><h4>Highlights automatisch finden</h4><p>Lautheit und Sprache werden analysiert, der lauteste Moment landet nach ein paar Sekunden im Clip. Anzahl (1–12) und Länge (10–90 s) stellst du selbst ein.</p></div></div>
+          <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9146FF" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div>
+            <div><h4>Ab zu Buffer, wenn du willst</h4><p>In „Fertige Clips &amp; Buffer“ prüfst du jeden Clip im Player, passt Titel und Hashtags an und schickst ihn erst dann an deine Buffer-Kanäle.</p></div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- (c) Handy -->
+    <div class="vorschau">
+      <div class="vorschau-titel"><span class="nr">03</span><h3>Handy-Fernsteuerung</h3>
+        <p>QR-Code scannen, PIN eingeben, vom Sofa aus starten. Probier es aus: die Demo-PIN ist <b>4711</b>.</p></div>
+      <div class="handy-raster">
+        <div class="qr-karte glas">
+          <div>
+            <h4>Am PC: Einstellungen → Handy-Fernsteuerung</h4>
+            <div class="hinweis" style="margin-bottom:4px">PIN (4 Ziffern)</div>
+            <div class="pin-anzeige">4711</div>
+            <ol>
+              <li>Handy ins selbe WLAN wie den PC.</li>
+              <li>QR-Code mit der Kamera scannen und die PIN eingeben.</li>
+              <li>Optional „Zum Home-Bildschirm“, dann startet Fisheye wie eine App.</li>
+            </ol>
+            <span class="url">http://192.168.1.20:8765</span>
+          </div>
+          <div class="qr-rahmen"><canvas id="qr" width="400" height="400" aria-label="Dekorativer QR-Code im Rasta-Look (Demo)"></canvas></div>
+        </div>
+
+        <div class="handy" aria-label="Smartphone mit Fisheye-Fernsteuerung">
+          <div class="screen">
+            <div class="notch"></div>
+            <div class="sbar"><span>20:15</span><span>WLAN ▮▮▮</span></div>
+
+            <div class="ansicht" id="hPin">
+              <div class="pin-karte">
+                <div class="app-ic"><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="13" fill="none" stroke="#10B981" stroke-width="3.5"/><circle cx="20" cy="20" r="5.5" fill="#FBBF24"/></svg></div>
+                <h5 class="verlauf-text">Fisheye Cut Studio</h5>
+                <p>Handy-Fernsteuerung · PIN vom PC eingeben</p>
+                <div class="pin-punkte" id="pinPunkte"><i></i><i></i><i></i><i></i></div>
+                <div class="tasten" id="tasten"></div>
+              </div>
+              <div class="pin-tipp">Tipp: Im Browser-Menü „Zum Home-Bildschirm“ wählen.</div>
+            </div>
+
+            <div class="ansicht weg" id="hDash">
+              <div class="h-kopf"><h5>Dashboard</h5><span class="h-chip" id="hStatus">● Bereit</span></div>
+              <div class="h-chip" style="align-self:flex-start;margin-bottom:12px">@StreamCreator</div>
+              <div class="h-karte">
+                <button class="h-start" id="hStart">▷ Start</button>
+                <button class="mbtn">Einstellungen speichern</button>
+              </div>
+              <div class="h-karte">
+                <div style="font-weight:700;margin-bottom:8px">VOD</div>
+                <div class="h-pf"><span class="aktiv">Twitch</span><span>YouTube</span></div>
+                <button class="h-gold">↻ VODs laden</button>
+              </div>
+              <div class="h-karte">
+                <div class="h-fort"><span id="hPhase">Bereit</span><span id="hProz">0 %</span></div>
+                <div class="balken" style="margin:0"><div class="balken-f" id="hBalken" style="background:var(--rasta)"></div></div>
+              </div>
+              <button class="mbtn" id="hTrennen" style="font-size:12px;padding:8px;align-self:center">Handy trennen</button>
+              <div class="h-nav">
+                <span class="aktiv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>Einstellungen</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg>Facecam</span>
+                <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16"/></svg>Clips</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="hinweis-klein">Der QR-Code auf dieser Seite ist nur Deko. Den echten Code mit deiner WLAN-Adresse zeigt die App.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SO FUNKTIONIERT'S -->
+<section id="so-gehts">
+  <div class="wrap">
+    <div class="sektion-kopf">
+      <div class="eyebrow">In 3 Schritten</div>
+      <h2>So funktioniert's</h2>
+      <p>Einmal einrichten, danach reicht nach jedem Stream ein Klick.</p>
+    </div>
+    <div class="schritte">
+      <div class="schritt glas"><div class="zahl">1</div><h3>Kanal verbinden</h3>
+        <p>Melde dich mit Twitch oder Google/YouTube an. Das Passwort gibst du nur auf der echten Anmeldeseite ein, die App bekommt nur ein Token. Multistreamer verknüpfen einfach beide.</p></div>
+      <div class="schritt glas"><div class="zahl">2</div><h3>Start drücken</h3>
+        <p>Die App lädt dein neuestes VOD (oder eins aus der Liste), findet die Highlights, setzt Facecam und Gameplay ins 9:16-Format und brennt die KI-Untertitel ein. Am PC oder per Handy.</p></div>
+      <div class="schritt glas"><div class="zahl">3</div><h3>Prüfen &amp; posten</h3>
+        <p>Schau dir die fertigen Clips im Player an, bearbeite Titel und Hashtags und schick sie mit einem Klick an Buffer, oder lade sie selbst hoch.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SYSTEM -->
+<section id="system">
+  <div class="wrap">
+    <div class="sektion-kopf">
+      <div class="eyebrow">Technik</div>
+      <h2>Systemvoraussetzungen</h2>
+    </div>
+    <div class="system">
+      <div class="glas">
+        <h3>Das brauchst du</h3>
+        <ul class="anf">
+          <li><span class="haken">✓</span><div><b>Windows 10 oder 11</b><span>Natives Desktop-Fenster über Microsoft Edge WebView2 (in Windows 11 schon dabei, unter Windows 10 ggf. nachinstallieren).</span></div></li>
+          <li><span class="haken">✓</span><div><b>Python 3.12 &amp; FFmpeg</b><span>Einmalig per <span class="mono">winget</span> installiert. Geschnitten wird direkt mit FFmpeg, schnell und stabil auch bei stundenlangen VODs.</span></div></li>
+          <li><span class="haken">✓</span><div><b>Nvidia-Grafikkarte (optional)</b><span>Macht die Untertitel-Erkennung 5–20× schneller. Ohne GPU läuft alles auf der CPU.</span></div></li>
+          <li><span class="haken">✓</span><div><b>Internet für Login &amp; VOD-Download</b><span>Twitch- oder YouTube-Konto. Für den Versand an Social Media optional ein Buffer-Konto.</span></div></li>
+          <li><span class="haken">✓</span><div><b>Handy im selben WLAN</b><span>Nur für die Fernsteuerung: iPhone, Android oder Tablet mit Browser.</span></div></li>
+        </ul>
+      </div>
+      <div class="glas lokal">
+        <div class="schild"><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></div>
+        <div class="gross verlauf-text">100 % lokal</div>
+        <p><b style="color:var(--text)">Die komplette Videoverarbeitung läuft auf deinem eigenen PC:</b> Highlight-Suche, Gesichtserkennung, Schnitt und KI-Untertitel. Keine Cloud-Verarbeitung, kein Rendering auf fremden Servern.</p>
+        <p>Logins, API-Schlüssel und Einstellungen bleiben in einer Datei auf deinem Rechner. „Abmelden“ widerruft die Tokens und löscht sie.</p>
+        <p class="klein">Ins Internet gehen nur der Login bei Twitch/Google, der Download deines VODs und, wenn du das willst, die Clips, die du selbst an Buffer schickst.</p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fuss">
+      <div>
+        <a class="marke" href="#top"><img src="logo.png" alt="" width="40" height="40" onerror="this.style.display='none'"><span class="verlauf-text">Fisheye Cut Studio</span></a>
+        <p>Highlight-Clips aus deinem Stream, geschnitten auf deinem PC. Fisheye Cut Studio ist ein unabhängiges Projekt und steht in keiner Verbindung zu Twitch, YouTube/Google oder Buffer.</p>
+      </div>
+      <div class="fuss-links">
+        <a class="pflicht" href="privacy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6z"/></svg>Datenschutzerklärung / Privacy Policy</a>
+        <a class="kontakt" href="mailto:zieglerontour@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Kontakt: zieglerontour@gmail.com</a>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© <span id="jahr">2026</span> Fisheye Cut Studio</span>
+      <span><a href="privacy.html">Datenschutzerklärung / Privacy Policy</a> · <a href="mailto:zieglerontour@gmail.com">zieglerontour@gmail.com</a></span>
+    </div>
+  </div>
+</footer>
+<div class="rasta-linie"></div>
+
+<script>
+(function(){
+  document.getElementById('jahr').textContent = new Date().getFullYear();
+  var $ = function(id){return document.getElementById(id)};
+
+  /* ---------- (a) Dashboard ---------- */
+  var app = $('mockApp');
+  document.querySelectorAll('[data-theme-wahl]').forEach(function(b){
+    b.addEventListener('click', function(){
+      var t = b.getAttribute('data-theme-wahl');
+      app.setAttribute('data-theme', t);
+      document.querySelectorAll('[data-theme-wahl]').forEach(function(x){x.classList.toggle('aktiv', x.getAttribute('data-theme-wahl')===t)});
+    });
+  });
+  document.querySelectorAll('[data-toggle]').forEach(function(s){s.addEventListener('click',function(){s.classList.toggle('an')})});
+
+  var VODS = {
+    twitch:[['Ranked bis Diamant 💎','vor 1 Tag','4:12:08',false],['Just Chatting & Community-Games','vor 3 Tagen','3:05:41',true],['Neues Spiel – Blind-Run','vor 5 Tagen','5:48:20',true]],
+    youtube:[['Live: Speedrun-Versuche','vor 2 Tagen','2:44:10',false],['Sonntags-Stream mit Zuschauern','vor 6 Tagen','3:31:55',true],['Livestream: Bau-Projekt Teil 4','vor 9 Tagen','4:02:37',true]]
+  };
+  var pf = 'twitch';
+  function zeigeVods(){
+    $('mVods').innerHTML = VODS[pf].map(function(v){
+      return '<div class="vod"><b>'+v[0]+'</b><span>'+v[1]+'</span>'+(v[3]?'<span class="ok">✓ Erledigt</span>':'')+'<span class="dauer">'+v[2]+'</span></div>';
+    }).join('');
+    $('mVodHinweis').textContent = pf==='twitch' ? 'Ohne Auswahl wird automatisch das neueste VOD genommen.' : 'Ohne Auswahl wird der neueste beendete Livestream genommen.';
+    $('mAuswahl').textContent = pf==='twitch' ? 'Neuestes VOD (automatisch)' : 'Neuester Livestream (automatisch)';
+  }
+  document.querySelectorAll('.pf-wahl button').forEach(function(b){
+    b.addEventListener('click', function(){
+      pf = b.getAttribute('data-pf');
+      document.querySelectorAll('.pf-wahl button').forEach(function(x){x.classList.toggle('aktiv', x===b)});
+      zeigeVods();
+      log('Plattform: '+(pf==='twitch'?'Twitch':'YouTube')+' · '+VODS[pf].length+' '+(pf==='twitch'?'VODs':'Livestreams')+' geladen');
+    });
+  });
+  $('mLaden').addEventListener('click', function(){zeigeVods(); log((pf==='twitch'?'Twitch':'YouTube')+': letzte Streams geladen.')});
+  zeigeVods();
+
+  function log(t){
+    var d = document.createElement('div'); d.textContent = t; var l = $('mLog'); l.appendChild(d);
+    while(l.children.length>4) l.removeChild(l.firstChild);
+  }
+  var SCHRITTE = [
+    [0,'Download','Lade VOD herunter …'],[18,'Download','Download fertig (2K, 60 fps)'],
+    [26,'Clips','Analysiere Tonspur (Lautheit + Sprache) …'],[40,'Clips','6 Highlights gefunden'],
+    [52,'Clips','Clip 1/6: Gesicht erkannt, Facecam-Ausschnitt gesetzt'],[64,'Clips','Clip 3/6: Untertitel (Whisper) …'],
+    [78,'Clips','Clip 6/6 fertig → Buffer_Ready'],[86,'YouTube','YouTube-Schnitt: Sprechpausen entfernt'],
+    [96,'Aufräumen','Aufräumen …'],[100,'Fertig','Fertig! 6 Clips bereit.']
+  ];
+  var PH = ['Download','Clips','YouTube','Aufräumen'];
+  var lauf = null;
+  function setze(p, phase){
+    $('mBalken').style.width = p+'%'; $('mProzent').textContent = p+' %';
+    $('mPhaseText').textContent = phase==='Fertig' ? 'Fertig' : phase+' läuft …';
+    var idx = PH.indexOf(phase); if(phase==='Fertig') idx = 4;
+    document.querySelectorAll('#mPhasen .phase').forEach(function(e,i){
+      e.classList.toggle('fertig', i<idx); e.classList.toggle('akt', i===idx);
+    });
+  }
+  function stoppe(text){
+    clearInterval(lauf); lauf=null;
+    $('mStatus').classList.remove('laeuft'); $('mStatus').querySelector('span').textContent = text;
+    $('mAbbr').classList.add('aus');
+  }
+  $('mStart').addEventListener('click', function(){
+    if(lauf) return;
+    var i=0, p=0; $('mStatus').classList.add('laeuft'); $('mStatus').querySelector('span').textContent='Läuft';
+    $('mAbbr').classList.remove('aus');
+    log('Start: '+(pf==='twitch'?'Twitch':'YouTube')+' · '+VODS[pf][0][0]);
+    lauf = setInterval(function(){
+      if(p < 100) p++;
+      while(i < SCHRITTE.length && SCHRITTE[i][0] <= p){ log(SCHRITTE[i][2]); setze(p, SCHRITTE[i][1]); i++; }
+      setze(p, SCHRITTE[Math.max(0,i-1)][1]);
+      if(p>=100) stoppe('Fertig');
+    }, 70);
+  });
+  $('mAbbr').addEventListener('click', function(){ if(lauf){ log('Abgebrochen.'); stoppe('Abgebrochen'); $('mPhaseText').textContent='Abgebrochen'; } });
+
+  /* ---------- (b) Untertitel ---------- */
+  var SAETZE = [
+    ['NEIN','NEIN','NEIN,','BITTE'],['DAS','IST','JETZT','NICHT'],['EUER','ERNST','LEUTE!'],
+    ['LETZTE','KURVE','UND …'],['ERSTER','PLATZ!','LET’S','GO!'],['DANKE','FÜR','DEN','RAID!']
+  ];
+  var ut = $('untertitel'), s=0, w=0, t=0, LAENGE=30;
+  function satz(){
+    ut.innerHTML = SAETZE[s].map(function(x){return '<span>'+x+'</span>'}).join(' ');
+    w = 0;
+  }
+  satz();
+  setInterval(function(){
+    var spans = ut.querySelectorAll('span');
+    if(w < spans.length){
+      spans.forEach(function(e){e.classList.remove('jetzt')});
+      spans[w].classList.add('da','jetzt'); w++;
+    } else if (w === spans.length) { w++; }
+    else { s = (s+1)%SAETZE.length; satz(); }
+  }, 380);
+  setInterval(function(){
+    t = (t+0.1) % LAENGE;
+    $('clipFort').style.width = (t/LAENGE*100)+'%';
+    var sek = Math.floor(t); $('clipZeit').textContent = '0:'+(sek<10?'0':'')+sek+' / 0:30';
+  }, 100);
+
+  /* ---------- (c) Handy: PIN ---------- */
+  var DEMO_PIN = '4711', eingabe = '';
+  var tasten = $('tasten');
+  ['1','2','3','4','5','6','7','8','9','','0','⌫'].forEach(function(k){
+    var b = document.createElement('button'); b.type='button'; b.textContent = k;
+    if(k==='') b.className='leer'; if(k==='⌫') b.className='klein';
+    b.setAttribute('aria-label', k==='⌫'?'Löschen':'Ziffer '+k);
+    b.addEventListener('click', function(){ taste(k) });
+    tasten.appendChild(b);
+  });
+  function punkte(){ $('pinPunkte').querySelectorAll('i').forEach(function(e,i){e.classList.toggle('voll', i<eingabe.length)}) }
+  function taste(k){
+    if(k==='⌫'){ eingabe = eingabe.slice(0,-1); punkte(); return; }
+    if(!k || eingabe.length>=4) return;
+    eingabe += k; punkte();
+    if(eingabe.length===4){
+      setTimeout(function(){
+        if(eingabe===DEMO_PIN){ $('hPin').classList.add('weg'); $('hDash').classList.remove('weg'); }
+        else { var pp=$('pinPunkte'); pp.classList.remove('falsch'); void pp.offsetWidth; pp.classList.add('falsch'); }
+        eingabe=''; punkte();
+      }, 250);
+    }
+  }
+  $('hTrennen').addEventListener('click', function(){ $('hDash').classList.add('weg'); $('hPin').classList.remove('weg'); });
+  var hLauf=null;
+  $('hStart').addEventListener('click', function(){
+    if(hLauf) return; var p=0; $('hStatus').textContent='● Läuft';
+    hLauf = setInterval(function(){
+      p+=2; $('hBalken').style.width=p+'%'; $('hProz').textContent=p+' %';
+      $('hPhase').textContent = p<25?'1 · Download':p<80?'2 · Clips':p<95?'3 · YouTube':'4 · Aufräumen';
+      if(p>=100){ clearInterval(hLauf); hLauf=null; $('hPhase').textContent='Fertig: 6 Clips'; $('hStatus').textContent='● Fertig'; }
+    }, 90);
+  });
+
+  /* ---------- Dekorativer Rasta-QR ---------- */
+  var c = $('qr'), g = c.getContext('2d'), N = 29, M = c.width/ (N+4), o = M*2;
+  var seed = 1337; function rnd(){ seed = (seed*16807)%2147483647; return seed/2147483647; }
+  function mischen(x,y){ var f=(x+y)/(2*N);
+    var A=[16,185,129],B=[251,191,36],C=[225,29,72],a,b,u;
+    if(f<.5){a=A;b=B;u=f/.5}else{a=B;b=C;u=(f-.5)/.5}
+    return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*u)}).join(',')+')'; }
+  function finder(x,y){
+    var px=o+x*M, py=o+y*M, col=mischen(x+3,y+3);
+    g.strokeStyle=col; g.lineWidth=M*0.9; rr(px+M*.45,py+M*.45,M*6.1,M*6.1,M*1.6); g.stroke();
+    g.fillStyle=col; rr(px+M*2,py+M*2,M*3,M*3,M*.9); g.fill();
+  }
+  function rr(x,y,w,h,r){ g.beginPath(); g.moveTo(x+r,y); g.arcTo(x+w,y,x+w,y+h,r); g.arcTo(x+w,y+h,x,y+h,r); g.arcTo(x,y+h,x,y,r); g.arcTo(x,y,x+w,y,r); g.closePath(); }
+  function inFinder(x,y){ return (x<8&&y<8)||(x>N-9&&y<8)||(x<8&&y>N-9); }
+  function inMitte(x,y){ var m=(N-1)/2; return Math.abs(x-m)<=3.5&&Math.abs(y-m)<=3.5; }
+  for(var y=0;y<N;y++) for(var x=0;x<N;x++){
+    if(inFinder(x,y)||inMitte(x,y)) continue;
+    if(rnd()<.5){ g.fillStyle=mischen(x,y); g.beginPath(); g.arc(o+x*M+M/2,o+y*M+M/2,M*.38,0,Math.PI*2); g.fill(); }
+  }
+  finder(0,0); finder(N-7,0); finder(0,N-7);
+  var m=c.width/2; g.fillStyle='#1c1f24'; rr(m-M*3.2,m-M*3.2,M*6.4,M*6.4,M*1.4); g.fill();
+  g.strokeStyle='#10B981'; g.lineWidth=M*.55; g.beginPath(); g.arc(m,m,M*1.9,0,Math.PI*2); g.stroke();
+  g.fillStyle='#FBBF24'; g.beginPath(); g.arc(m,m,M*.85,0,Math.PI*2); g.fill();
+})();
+</script>
+</body>
+</html>
