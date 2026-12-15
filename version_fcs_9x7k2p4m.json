@@ -1,4 +1,4 @@
 {
-  "version": "1.0.3",
-  "notes": "Leuchtend gruener Bereit-Status, sichtbarer Hilfe-Button mit 5-Schritte-Tutorial, Smart-Untertitel, Episoden-Modus & Intro/Outro"
+  "version": "1.0.4",
+  "notes": "Nachtraegliches Intro & Outro bei fertigen 16:9-YouTube-Videos anfuegen"
 }
