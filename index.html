@@ -478,6 +478,116 @@ select.ein option{background:#1b1e24}
 .yt-fertig{display:none;margin-top:12px;padding:12px 14px;border-radius:12px;background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.4);font-weight:600;font-size:13.5px}
 .yt-fertig.an{display:block}
 @media (max-width:860px){.medien{padding:10px}.m-raster{gap:8px}.mk{padding:7px}.mk .reihe .mbtn{padding:7px 6px;font-size:11.5px}.m-raster.hoch{grid-template-columns:repeat(2,minmax(0,1fr))}.m-raster.quer{grid-template-columns:minmax(0,1fr)}.zwei,.pl-neu.an{grid-template-columns:1fr}.m-leiste .mbtn{margin-left:0}}
+/* ===== v1.0.3: Marke, Hilfe, Status, Seiten, Tutorial, Untertitel-Player ===== */
+.sb-marke{gap:11px}
+.sb-logo{width:40px;height:40px;object-fit:contain;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.55)) drop-shadow(0 0 12px rgba(16,185,129,.22))}
+.sb-name1{font:800 14.5px/1.1 var(--font-titel);letter-spacing:-.01em;white-space:nowrap;background:linear-gradient(90deg,#10b981 0%,#facc15 50%,#ef4444 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+button.nav-i{width:100%;border:0;background:transparent;cursor:pointer;text-align:left;font-family:var(--font);transition:background .25s,color .25s}
+button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.kopf-rechts{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.hilfe-pille{display:inline-flex;align-items:center;gap:8px;padding:5px 13px 5px 5px;border-radius:30px;cursor:pointer;border:1px solid var(--kante);background:rgba(255,255,255,.05);color:var(--text);font:700 13px/1 var(--font);transition:border-color .2s,background .2s,transform .2s}
+.hilfe-pille:hover{border-color:rgba(250,204,21,.6);background:rgba(250,204,21,.08);transform:translateY(-1px)}
+.hilfe-zeichen{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#111;background:linear-gradient(135deg,#10b981 0%,#facc15 50%,#ef4444 100%);flex:none}
+.hilfe-zeichen.gross{width:44px;height:44px;font-size:22px;border-radius:14px}
+.status-chip{margin-left:0}
+.status-chip.bereit{color:#34d399;font-weight:700;border-color:rgba(34,197,94,.45);background:rgba(34,197,94,.08);text-shadow:0 0 8px rgba(52,211,153,.55)}
+.status-chip.bereit i{background:#22c55e;box-shadow:0 0 8px rgba(34,197,94,.8)}
+.status-chip.laeuft{color:#fde68a;font-weight:700;border-color:rgba(250,204,21,.55);background:rgba(250,204,21,.08)}
+.status-chip.laeuft i{background:#facc15;animation:pulsGelb 1.6s infinite;box-shadow:none}
+@keyframes pulsGelb{0%{box-shadow:0 0 0 0 rgba(250,204,21,.75)}70%{box-shadow:0 0 0 9px rgba(250,204,21,0)}100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}}
+.m-seite{display:none;flex-direction:column;gap:14px}
+.m-seite.aktiv{display:flex;animation:seiteRein .35s var(--ease)}
+@keyframes seiteRein{from{opacity:0;transform:translateY(8px)}}
+.m-zwei{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.m-feld{display:block;margin-bottom:10px}
+.m-feld>span{display:flex;justify-content:space-between;font-size:12px;font-weight:600;color:var(--text2);margin-bottom:6px}
+.m-feld>span b{color:var(--text)}
+.m-range{width:100%;accent-color:#10b981}
+.m-zeile2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.karte .hinweis.block{display:block;margin:-4px 0 12px}
+.m-tipp{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;color:#34d399;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.35);padding:3px 9px;border-radius:99px;margin:-2px 0 12px}
+.intro-zeile{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.035);border:1px dashed var(--kante);margin-bottom:8px;transition:.25s}
+.intro-zeile.gesetzt{border-style:solid;border-color:rgba(16,185,129,.45);background:rgba(16,185,129,.06)}
+.intro-symbol{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;font-size:12px;background:linear-gradient(135deg,#10b981,#facc15 55%,#ef4444);color:#111;font-weight:800;flex:none}
+.intro-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.intro-info b{font-size:13px}
+.intro-info span{font-size:12px;color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.intro-zeile .mbtn{padding:7px 11px;font-size:12px}
+.fc-zeile{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.fc-zeile .schalter{margin:0}
+.fc-wert{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--text3)}
+.fc-wert b{display:inline-block;min-width:44px;text-align:center;padding:6px 8px;border-radius:9px;background:rgba(0,0,0,.35);border:1px solid var(--kante);color:var(--text);font:700 12.5px var(--mono)}
+.fc-raster{display:grid;grid-template-columns:1fr 150px;gap:16px;align-items:start}
+.fc-orig{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;border:2px solid #22c55e;background:#03050a}
+.fc-orig .cam-box{position:absolute;left:78%;top:8%;width:20%;height:30%;overflow:hidden;border-radius:4px}
+.fc-box{position:absolute;border:2px solid;border-radius:3px;transition:opacity .4s}
+.fc-box.rot{left:80%;top:41%;width:19%;height:25%;border-color:#ef4444}
+.fc-box.tuerkis{left:84.5%;top:14%;width:9%;height:16%;border-color:#22d3ee;box-shadow:0 0 8px rgba(34,211,238,.6)}
+.fc-box.gelb{left:78.6%;top:9%;width:20.8%;height:28%;border-color:#facc15}
+.fc-orig.laedt .fc-box{opacity:0}
+.fc-orig .laden{position:absolute;inset:0;display:none;place-items:center;background:rgba(0,0,0,.55);font-weight:700;font-size:13px}
+.fc-orig.laedt .laden{display:grid}
+.fc-hoch{position:relative;aspect-ratio:9/16;border-radius:10px;overflow:hidden;background:#03050a;border:1px solid var(--kante)}
+.fc-hoch .oben{position:absolute;left:0;right:0;top:0;height:35%;overflow:hidden}
+.fc-hoch .unten{position:absolute;left:0;right:0;bottom:0;top:35%;overflow:hidden}
+.fc-hoch .oben .tr-mini,.fc-orig .tr-mini{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);
+  background:linear-gradient(#34D399,#34D399) 0 0/8px 2px,linear-gradient(#34D399,#34D399) 0 0/2px 8px,linear-gradient(#34D399,#34D399) 100% 0/8px 2px,linear-gradient(#34D399,#34D399) 100% 0/2px 8px,linear-gradient(#34D399,#34D399) 0 100%/8px 2px,linear-gradient(#34D399,#34D399) 0 100%/2px 8px,linear-gradient(#34D399,#34D399) 100% 100%/8px 2px,linear-gradient(#34D399,#34D399) 100% 100%/2px 8px;background-repeat:no-repeat}
+.fc-hoch .naht{position:absolute;left:0;right:0;top:35%;height:2px;background:var(--rasta)}
+/* Tutorial */
+.tut-ov{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(5,6,8,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.tut-ov.offen{opacity:1;pointer-events:auto}
+.tut-dlg{width:min(560px,100%);padding:22px;background:linear-gradient(180deg,#1b1e24,#14161b)}
+.tut-kopf{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.tut-kopf h5{margin:0;font:700 17px/1.2 var(--font-titel)}
+.tut-kopf .hinweis{display:block;margin-top:2px}
+.tut-kopf .x{margin-left:auto;width:34px;height:34px;padding:0}
+.tut-schritt{display:flex;gap:14px;padding:14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--kante);min-height:132px}
+.tut-nr{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;font:800 16px var(--font-titel);background:var(--rasta);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.35)}
+.tut-schritt h6{margin:0 0 6px;font:700 15px/1.3 var(--font)}
+.tut-schritt p{margin:0;font-size:13px;color:var(--text2);line-height:1.55}
+.tut-schritt p b{color:var(--text)}
+.tut-fuss{display:flex;align-items:center;gap:10px;margin-top:14px}
+.tut-punkte{display:flex;gap:7px;margin:0 auto}
+.tut-punkte i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.18);transition:.25s}
+.tut-punkte i.akt{width:22px;border-radius:99px;background:var(--rasta)}
+/* Medien mit Seitenleiste */
+.medien.mit-sb{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px}
+.medien .haupt-kopf{margin-bottom:12px}
+.medien .sb .nav-i{font-size:13.5px}
+/* Untertitel-Player */
+.ut-ov{position:absolute;inset:0;z-index:12;display:grid;place-items:center;padding:16px;background:rgba(5,6,8,.62);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.ut-ov.offen{opacity:1;pointer-events:auto}
+.ut-dlg{width:min(620px,100%);max-height:100%;overflow:auto;padding:18px 20px;background:linear-gradient(180deg,#1b1e24,#14161b)}
+.ut-buehne{display:grid;place-items:center;padding:6px 0 12px}
+.ut-bild{position:relative;overflow:hidden;border-radius:12px;background:#03050a;box-shadow:0 0 0 1px var(--kante-hell),0 18px 40px rgba(0,0,0,.5)}
+.ut-bild.hoch{height:330px;aspect-ratio:9/16}
+.ut-bild.quer{width:100%;aspect-ratio:16/9}
+.ut-bild .oben{position:absolute;left:0;right:0;top:0;height:35%;overflow:hidden}
+.ut-bild .unten{position:absolute;left:0;right:0;bottom:0;top:35%;overflow:hidden}
+.ut-bild.quer .unten{top:0}
+.ut-bild .naht{position:absolute;left:0;right:0;top:35%;height:2px;background:var(--rasta)}
+.ut-bild .ut3{position:absolute;left:4%;right:4%;transform:translateY(-50%);text-align:center;z-index:2;font-family:"Arial Black",Arial,sans-serif;font-weight:900;line-height:1;-webkit-text-stroke:4px #000;paint-order:stroke fill;text-shadow:0 3px 0 rgba(0,0,0,.85);transition:top .5s var(--ease),opacity .3s}
+.ut-bild .ut3 span{display:block;color:#fff;font-size:15px}
+.ut-bild .ut3 b{display:block;color:#FFE600;font-size:23px;margin-top:2px}
+.ut-bild.quer .ut3 span{font-size:16px}.ut-bild.quer .ut3 b{font-size:22px}
+.ut-linie2{position:absolute;left:0;right:0;height:0;border-top:2px dashed #facc15;z-index:3;filter:drop-shadow(0 0 3px rgba(0,0,0,.8))}
+.ut-linie2 span{position:absolute;right:8px;top:-21px;font-size:10.5px;font-weight:800;color:#111;background:#facc15;padding:2px 6px;border-radius:6px}
+.ut-leiste2{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--kante);font-size:13px;color:var(--text2)}
+.ut-leiste2 b{color:var(--text);display:inline-block;min-width:38px}
+.ut-leiste2 input[type=range]{flex:1;min-width:110px;accent-color:#facc15}
+.ut-leiste2 label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;white-space:nowrap}
+.ut-leiste2 input[type=checkbox]{accent-color:#10b981}
+.ut-leiste2 .mbtn{padding:8px 13px;font-size:12.5px}
+#utRender2.puls{animation:utPuls 1.6s infinite}
+@keyframes utPuls{0%{box-shadow:0 0 0 0 rgba(250,204,21,.6)}70%{box-shadow:0 0 0 10px rgba(250,204,21,0)}100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}}
+.ut-fort2{display:none;align-items:center;gap:10px;margin-top:10px;font-size:12.5px;color:var(--text2)}
+.ut-fort2.an{display:flex}
+.ut-fort2 .balken{flex:1;margin:0}
+.mk .ut2{transition:top .5s var(--ease)}
+.mbtn.aa{font-weight:800;letter-spacing:-.02em}
+@media (max-width:860px){.m-zwei,.m-zeile2{grid-template-columns:1fr}.fc-raster{grid-template-columns:1fr 110px}.medien.mit-sb{grid-template-columns:minmax(0,1fr)}.kopf-rechts{margin-left:0;justify-content:flex-start}.ut-bild.hoch{height:280px}}
+@media (max-width:860px){.mock .sb{display:flex!important;flex-direction:row;flex-wrap:wrap;align-items:center;gap:6px;padding:12px}.mock .sb .sb-marke{flex-basis:100%;padding:0 4px 8px}.mock .sb .sb-unten{display:none}.mock .sb .nav-i{width:auto;padding:7px 10px;font-size:12px;gap:6px}.mock .sb .nav-i svg{width:15px;height:15px}.mock .sb .nav-i em{display:none}}
+@media (max-width:560px){.hilfe-pille span:last-child{display:none}.hilfe-pille{padding:5px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -586,14 +696,18 @@ select.ein option{background:#1b1e24}
       <svg class="ersatz" viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="46" fill="none" stroke="#10B981" stroke-width="10"/><circle cx="84" cy="84" r="18" fill="#FBBF24"/></svg>
     </div>
     <h1><span class="verlauf-text">Fisheye Cut Studio</span></h1>
-    <p class="lead">Nach dem Stream: ein Klick, fertig ist dein Content. Fisheye Cut Studio findet die besten Momente in deinem Twitch- oder YouTube-VOD, schneidet sie ins 9:16-Hochformat mit Facecam oben und Gameplay unten und brennt KI-Untertitel ein, direkt auf deinem Windows-PC. Die Clips schickst du mit einem Klick über Buffer an TikTok, Instagram und YouTube, den 16:9-Schnitt lädst du im eingebauten Upload-Studio direkt auf YouTube hoch.</p>
+    <p class="lead">Nach dem Stream: ein Klick, fertig ist dein Content. Fisheye Cut Studio findet die besten Momente in deinem Twitch- oder YouTube-VOD, schneidet sie ins 9:16-Hochformat mit Facecam oben und Gameplay unten und brennt Smart-Untertitel ein, die Spiel-HUDs automatisch ausweichen, direkt auf deinem Windows-PC oder Mac. Bis zu 30 Clips pro Stream, auch bei 6–8-Stunden-Marathons. Die Clips schickst du mit einem Klick über Buffer an TikTok, Instagram und YouTube, den 16:9-Schnitt mit automatischem Intro &amp; Outro lädst du im eingebauten Upload-Studio direkt auf YouTube hoch.</p>
     <div class="badges">
       <span class="badge"><i style="background:#9146FF"></i>Twitch &amp; YouTube OAuth</span>
       <span class="badge"><i style="background:#10B981"></i>2K 9:16 Facecam-Tracking</span>
       <span class="badge"><i style="background:#FBBF24"></i>Schweizerdeutsch &amp; DE KI-Untertitel</span>
+      <span class="badge"><i style="background:#22d3ee"></i>Smart-Untertitel (OpenCV)</span>
+      <span class="badge"><i style="background:#FBBF24"></i>Bis zu 30 Clips pro Stream</span>
       <span class="badge"><i style="background:#FF0000"></i>YouTube-Upload-Studio</span>
+      <span class="badge"><i style="background:#a855f7"></i>Intro &amp; Outro (16:9)</span>
       <span class="badge"><i style="background:#10B981"></i>1-Klick-Buffer-Export</span>
       <span class="badge"><i style="background:#E11D48"></i>Handy-Fernsteuerung</span>
+      <span class="badge"><i style="background:linear-gradient(135deg,#10b981,#facc15,#ef4444)"></i>5-Schritte-Tutorial</span>
       <span class="badge"><i style="background:conic-gradient(#10B981 0 33%,#FBBF24 0 66%,#E11D48 0)"></i>Rasta Studio &amp; Twitch Neon</span>
     </div>
     <div class="knoepfe">
@@ -614,20 +728,14 @@ select.ein option{background:#1b1e24}
 
     <!-- (a) Dashboard -->
     <div class="vorschau">
-      <div class="vorschau-titel"><span class="nr">01</span><h3>Studio-Dashboard</h3>
-        <p>Wechsle das Farb-Theme unten links, schalte zwischen Twitch und YouTube um und drück auf Start.</p></div>
+      <div class="vorschau-titel"><span class="nr">01</span><h3>Studio-Dashboard, Einstellungen &amp; Facecam</h3>
+        <p>Klick dich links durch Dashboard, Einstellungen und Facecam-Vorschau, wechsle das Farb-Theme, drück auf Start oder öffne oben rechts das 5-Schritte-Tutorial unter „? Hilfe“.</p></div>
       <div class="fenster">
         <div class="fenster-leiste"><span class="titel">Fisheye Cut Studio</span><span class="ctl"><span>—</span><span>▢</span><span>✕</span></span></div>
         <div class="mock app" id="mockApp" data-theme="rasta">
           <aside class="sb glas">
-            <div class="sb-marke">
-              <svg viewBox="0 0 48 48" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="var(--a1)"/><stop offset=".55" stop-color="var(--a2)"/><stop offset="1" stop-color="var(--a3)"/></linearGradient></defs><circle cx="24" cy="24" r="20" fill="none" stroke="url(#lg)" stroke-width="4"/><circle cx="24" cy="24" r="12" fill="#16181c"/><circle cx="24" cy="24" r="6" fill="var(--a2)"/></svg>
-              <div><div class="sb-name">Fisheye <b>Cut</b></div><div class="sb-sub">STUDIO</div></div>
-            </div>
-            <div class="nav-i aktiv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</div>
-            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</div>
-            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg>Facecam-Vorschau</div>
-            <div class="nav-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Fertige Clips &amp; Buffer<em>8</em></div>
+            <div class="sb-marke"><img class="sb-logo" src="logo.png" alt="Fisheye Cut Studio" width="40" height="40" onerror="this.style.visibility='hidden'"><span class="sb-name1">Fisheye Cut Studio</span></div>
+            <button class="nav-i aktiv" data-seite="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</button><button class="nav-i" data-seite="einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</button><button class="nav-i" data-seite="facecam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg>Facecam-Vorschau</button><button class="nav-i" data-seite="clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Fertige Clips &amp; Buffer<em>12</em></button>
             <div class="sb-unten">
               <div class="label-k">Farb-Theme</div>
               <button class="theme-btn aktiv" data-theme-wahl="rasta"><span class="punkt rasta"></span>Rasta Studio</button>
@@ -641,10 +749,11 @@ select.ein option{background:#1b1e24}
               <button class="theme-btn" data-theme-wahl="twitch"><span class="punkt twitch"></span>Twitch Neon</button>
             </div>
             <div class="haupt-kopf">
-              <div><h4>Dashboard</h4><p>Nach dem Stream: ein Klick, fertig ist dein Content.</p></div>
-              <div class="status-chip" id="mStatus"><i></i><span>Bereit</span></div>
-              <div class="konto"><span class="avatar">SC</span>@StreamCreator</div>
+              <div><h4 id="mSeiteTitel">Dashboard</h4><p id="mSeiteUnter">Nach dem Stream: ein Klick, fertig ist dein Content.</p></div>
+              <div class="kopf-rechts"><button class="hilfe-pille" data-hilfe title="5-Schritte-Kurzanleitung öffnen"><span class="hilfe-zeichen">?</span><span>Hilfe</span></button><div class="status-chip bereit" id="mStatus"><i></i><span>Bereit</span></div><div class="konto"><span class="avatar">SC</span>@StreamCreator</div></div>
             </div>
+
+            <div class="m-seite aktiv" data-seite="dashboard">
 
             <div class="karte glas">
               <div class="zeile">
@@ -679,6 +788,63 @@ select.ein option{background:#1b1e24}
               </div>
               <div class="protokoll" id="mLog"><div>Bereit. Kanal: @StreamCreator (Twitch)</div></div>
             </div>
+            </div>
+
+            <div class="m-seite" data-seite="einstellungen">
+              <div class="m-zwei">
+                <div class="karte glas">
+                  <div class="karte-kopf"><h5>Clips &amp; Speicherort</h5></div>
+                  <label class="m-feld"><span>Anzahl Clips <b id="mAnzahlW">12</b></span><input class="m-range" type="range" id="mAnzahl" min="1" max="30" step="1" value="12"></label>
+                  <span class="m-tipp">✓ Bis zu 30 Clips pro Durchlauf, ideal für 6–8-Stunden-Streams</span>
+                  <label class="m-feld"><span>Clip-Länge <b id="mLaengeW">30 s</b></span><input class="m-range" type="range" id="mLaenge" min="10" max="90" step="5" value="30"></label>
+                  <div class="m-zeile2">
+                    <label class="m-feld"><span>Whisper-Modell (Untertitel)</span><select class="ein"><option>medium</option><option>small</option><option>turbo</option><option>large-v3</option></select></label>
+                    <label class="m-feld"><span>Video-Encoder</span><select class="ein"><option>Nvidia (NVENC)</option><option>AMD (AMF)</option><option>Apple (VideoToolbox)</option><option>CPU (libx264)</option></select></label>
+                  </div>
+                  <label class="m-feld"><span>Untertitel-Position</span><select class="ein"><option>Automatisch (Bild-Erkennung)</option><option>Trennlinie / Oben</option><option>Untere Mitte</option><option>Unten</option></select></label>
+                  <span class="hinweis block">„Automatisch“ prüft mit OpenCV drei Zonen und nimmt die ruhigste ohne HUD, Minimap oder Lebensleisten. Verschieben geht später im Player.</span>
+                </div>
+                <div class="karte glas">
+                  <div class="karte-kopf"><h5>16:9-YouTube-Video</h5></div>
+                  <span class="hinweis block">Intro &amp; Outro kommen nur an das 16:9-Video, nie an die 9:16-Clips.</span>
+                  <label class="schalter an" data-toggle style="margin:0 0 12px"><span class="spur"></span>Untertitel auch im 16:9-YouTube-Video</label>
+                  <div class="intro-zeile gesetzt" data-io="intro"><div class="intro-symbol">▶</div><div class="intro-info"><b>Intro-Video (optional)</b><span>intro_streamcreator.mp4</span></div><button class="mbtn">Entfernen</button></div>
+                  <div class="intro-zeile" data-io="outro"><div class="intro-symbol">■</div><div class="intro-info"><b>Outro-Video (optional)</b><span>Kein Outro gewählt</span></div><button class="mbtn">Datei wählen</button></div>
+                  <span class="hinweis block" style="margin-top:6px">.mp4, .mov oder .mkv. Auflösung, Bildrate und Ton (48 kHz, Stereo) gleicht die App automatisch an.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="m-seite" data-seite="facecam">
+              <div class="karte glas">
+                <div class="fc-zeile">
+                  <label class="schalter an" data-toggle><span class="spur"></span>Gesicht automatisch erkennen (OpenCV)</label>
+                  <span class="fc-wert">x <b>0.80</b></span><span class="fc-wert">y <b>0.41</b></span><span class="fc-wert">w <b>0.19</b></span><span class="fc-wert">h <b>0.25</b></span>
+                  <button class="mbtn rasta" id="mFcBtn" style="margin-left:auto">Vorschau erstellen</button>
+                </div>
+              </div>
+              <div class="karte glas">
+                <div class="fc-raster">
+                  <div>
+                    <div class="label-k">Original · <span style="color:#f87171">rot</span> Standard · <span style="color:#22d3ee">türkis</span> Gesicht · <span style="color:#facc15">gelb</span> Ausschnitt</div>
+                    <div class="fc-orig" id="mFcOrig" style="--n1:#22d3ee;--n2:#a855f7">
+                      <svg class="szene" aria-hidden="true"><use href="#sArena" width="100%" height="100%"/></svg>
+                      <div class="cam-box"><svg class="szene" aria-hidden="true"><use href="#sStudio" width="100%" height="100%"/></svg></div>
+                      <span class="fc-box rot"></span><span class="fc-box gelb"></span><span class="fc-box tuerkis"></span>
+                      <span class="laden">Erzeuge Vorschau …</span>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="label-k">9:16-Ergebnis</div>
+                    <div class="fc-hoch" style="--n1:#22d3ee;--n2:#a855f7">
+                      <div class="oben"><svg class="szene" aria-hidden="true"><use href="#sStudio" width="100%" height="100%"/></svg><span class="tr-mini"></span></div>
+                      <div class="unten"><svg class="szene" aria-hidden="true"><use href="#sArena" width="100%" height="100%"/></svg></div>
+                      <div class="naht"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -687,7 +853,7 @@ select.ein option{background:#1b1e24}
     <!-- (b) Clip -->
     <div class="vorschau">
       <div class="vorschau-titel"><span class="nr">02</span><h3>9:16-Highlight-Clip</h3>
-        <p>So kommt ein fertiger Clip aus der App: Facecam oben, Gameplay unten, Untertitel Wort für Wort mittig auf der Naht.</p></div>
+        <p>So kommt ein fertiger Clip aus der App: Facecam oben, Gameplay unten, Smart-Untertitel auf der ruhigsten Stelle, hier direkt auf der Naht.</p></div>
       <div class="clip-raster">
         <div class="clip" aria-label="Animierte Vorschau eines 9:16-Clips">
           <div class="cam2">
@@ -723,9 +889,9 @@ select.ein option{background:#1b1e24}
           <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="11" r="3.5"/></svg></div>
             <div><h4>Facecam-Tracking</h4><p>OpenCV sucht zu Beginn jedes Clips dein Gesicht und schneidet den Ausschnitt passend zu. Wird nichts gefunden, nimmt die App deine gespeicherte Standard-Position.</p></div></div>
           <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 15h4M13 15h4M7 11h10"/></svg></div>
-            <div><h4>KI-Untertitel mit Whisper</h4><p>Wortgenaue Untertitel, höchstens vier Wörter pro Einblendung, gut lesbar mit schwarzer Kontur. Schweizerdeutsch wird automatisch als hochdeutscher Text geschrieben.</p></div></div>
+            <div><h4>Smart-Untertitel mit Bilderkennung</h4><p>Whisper schreibt wortgenaue Untertitel, Schweizerdeutsch automatisch als hochdeutschen Text. OpenCV prüft drei Zonen und legt sie an die ruhigste Stelle, weg von HUD, Minimap und Lebensleisten. Passt es nicht, verschiebst du sie mit dem Höhen-Regler und klickst „Neu rendern“, bei 9:16-Clips und 16:9-Videos.</p></div></div>
           <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round"><path d="M3 12h3l3-7 4 14 3-7h5"/></svg></div>
-            <div><h4>Highlights automatisch finden</h4><p>Lautheit und Sprache werden analysiert, der lauteste Moment landet nach ein paar Sekunden im Clip. Anzahl (1–12) und Länge (10–90 s) stellst du selbst ein.</p></div></div>
+            <div><h4>Highlights automatisch finden</h4><p>Lautheit und Sprache werden analysiert, der lauteste Moment landet nach ein paar Sekunden im Clip. Bis zu 30 Clips pro Durchlauf, ideal für lange 6–8-Stunden-Streams. Anzahl (1–30) und Länge (10–90 s) stellst du selbst ein.</p></div></div>
           <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9146FF" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div>
             <div><h4>1-Klick-Export zu Buffer</h4><p>In „Fertige Clips &amp; Buffer“ prüfst du jeden Clip im Player, passt Titel und Hashtags an, hakst die besten an und schickst sie gesammelt an deine Buffer-Kanäle für TikTok, Instagram und YouTube.</p></div></div>
         </div>
@@ -735,10 +901,24 @@ select.ein option{background:#1b1e24}
     <!-- (c) Medienverwaltung + YouTube-Upload-Studio -->
     <div class="vorschau" id="medien">
       <div class="vorschau-titel"><span class="nr">03</span><h3>Medienverwaltung &amp; YouTube-Upload-Studio</h3>
-        <p>9:16-Clips und 16:9-YouTube-Videos liegen getrennt. Clips gehen mit einem Klick an Buffer, Videos lädst du direkt aus der App auf YouTube hoch. Probier den Papierkorb und „Auf YouTube hochladen“ aus.</p></div>
+        <p>9:16-Clips und 16:9-YouTube-Videos liegen getrennt. Clips gehen mit einem Klick an Buffer, Videos lädst du mit automatischem Intro &amp; Outro direkt aus der App auf YouTube hoch. Probier „Aa“ (Untertitel-Höhe + Neu rendern), den Papierkorb und „Auf YouTube hochladen“ aus.</p></div>
       <div class="fenster">
         <div class="fenster-leiste"><span class="titel">Fisheye Cut Studio · Fertige Clips &amp; Buffer</span><span class="ctl"><span>—</span><span>▢</span><span>✕</span></span></div>
-        <div class="medien" id="medienApp">
+        <div class="mock medien mit-sb" id="medienApp" data-theme="rasta">
+          <aside class="sb glas">
+            <div class="sb-marke"><img class="sb-logo" src="logo.png" alt="Fisheye Cut Studio" width="40" height="40" onerror="this.style.visibility='hidden'"><span class="sb-name1">Fisheye Cut Studio</span></div>
+            <button class="nav-i" data-seite="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</button><button class="nav-i" data-seite="einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</button><button class="nav-i" data-seite="facecam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg>Facecam-Vorschau</button><button class="nav-i aktiv" data-seite="clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Fertige Clips &amp; Buffer<em>12</em></button>
+            <div class="sb-unten">
+              <div class="label-k">Farb-Theme</div>
+              <button class="theme-btn aktiv" data-theme-wahl="rasta"><span class="punkt rasta"></span>Rasta Studio</button>
+              <button class="theme-btn" data-theme-wahl="twitch"><span class="punkt twitch"></span>Twitch Neon</button>
+            </div>
+          </aside>
+          <div class="haupt m-haupt">
+          <div class="haupt-kopf">
+            <div><h4>Fertige Clips &amp; Buffer</h4><p>9:16-Clips einplanen, fertige YouTube-Videos ansehen und hochladen.</p></div>
+            <div class="kopf-rechts"><button class="hilfe-pille" data-hilfe title="5-Schritte-Kurzanleitung öffnen"><span class="hilfe-zeichen">?</span><span>Hilfe</span></button><div class="status-chip bereit"><i></i><span>Bereit</span></div></div>
+          </div>
           <div class="m-leiste">
             <div class="segment" id="ansichtWahl">
               <button class="aktiv" data-ansicht="clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg>9:16 Clips<em id="zClips">4</em></button>
@@ -759,6 +939,25 @@ select.ein option{background:#1b1e24}
 
           <div class="m-raster hoch" id="rasterClips"></div>
           <div class="m-raster quer" id="rasterVideos" hidden></div>
+
+          </div>
+          <div class="ut-ov" id="utOv" aria-hidden="true">
+            <div class="ut-dlg glas" role="dialog" aria-labelledby="utName">
+              <div class="dlg-kopf">
+                <div class="yt-logo" style="background:var(--rasta)"><span style="font:800 15px var(--font);color:#fff">Aa</span></div>
+                <div><h5 id="utName">clip</h5><span class="hinweis">Untertitel verschieben · gelbe Linie = neue Position</span></div>
+                <button class="mbtn x" id="utZu" aria-label="Schließen">✕</button>
+              </div>
+              <div class="ut-buehne"><div class="ut-bild" id="utBild"></div></div>
+              <div class="ut-leiste2">
+                <span>Untertitel-Höhe <b id="utW">60 %</b></span>
+                <input type="range" id="utH" min="10" max="90" step="1" value="60" aria-label="Untertitel-Höhe in Prozent von oben">
+                <label><input type="checkbox" id="utOhne2">Ohne Untertitel</label>
+                <button class="mbtn rasta" id="utRender2">↻ Neu rendern</button>
+              </div>
+              <div class="ut-fort2" id="utFort2"><div class="balken"><div class="balken-f" id="utBalken2"></div></div><span id="utFortText"></span></div>
+            </div>
+          </div>
 
           <div class="dlg-overlay" id="ytDlg" aria-hidden="true">
             <div class="dlg glas" role="dialog" aria-labelledby="ytKopf">
@@ -877,7 +1076,7 @@ select.ein option{background:#1b1e24}
     <div class="sektion-kopf">
       <div class="eyebrow">In 3 Schritten</div>
       <h2>So funktioniert's</h2>
-      <p>Einmal einrichten, danach reicht nach jedem Stream ein Klick.</p>
+      <p>Einmal einrichten, danach reicht nach jedem Stream ein Klick. Dieselben Schritte zeigt dir die App jederzeit im integrierten 5-Schritte-Tutorial unter „? Hilfe“.</p>
     </div>
     <div class="schritte">
       <div class="schritt glas"><div class="zahl">1</div><h3>Kanal verbinden</h3>
@@ -885,7 +1084,7 @@ select.ein option{background:#1b1e24}
       <div class="schritt glas"><div class="zahl">2</div><h3>Start drücken</h3>
         <p>Die App lädt dein neuestes VOD (oder eins aus der Liste), findet die Highlights, setzt Facecam und Gameplay ins 9:16-Format und brennt die KI-Untertitel ein. Am PC oder per Handy.</p></div>
       <div class="schritt glas"><div class="zahl">3</div><h3>Prüfen &amp; posten</h3>
-        <p>Schau dir Clips und Videos im Player an. Die 9:16-Clips schickst du mit einem Klick an Buffer, das 16:9-Video lädst du mit Titel, Beschreibung, Tags, Thumbnail, Zeitplan und Playlist direkt auf YouTube hoch.</p></div>
+        <p>Schau dir Clips und Videos im Player an. Die 9:16-Clips schickst du mit einem Klick an Buffer, das 16:9-Video bekommt automatisch dein Intro &amp; Outro und geht mit Titel, Beschreibung, Tags, Thumbnail, Zeitplan und Playlist direkt auf YouTube.</p></div>
     </div>
   </div>
 </section>
@@ -950,7 +1149,7 @@ select.ein option{background:#1b1e24}
   document.querySelectorAll('[data-theme-wahl]').forEach(function(b){
     b.addEventListener('click', function(){
       var t = b.getAttribute('data-theme-wahl');
-      app.setAttribute('data-theme', t);
+      document.querySelectorAll('.mock').forEach(function(m){ m.setAttribute('data-theme', t); });
       document.querySelectorAll('[data-theme-wahl]').forEach(function(x){x.classList.toggle('aktiv', x.getAttribute('data-theme-wahl')===t)});
     });
   });
@@ -1002,12 +1201,12 @@ select.ein option{background:#1b1e24}
   }
   function stoppe(text){
     clearInterval(lauf); lauf=null;
-    $('mStatus').classList.remove('laeuft'); $('mStatus').querySelector('span').textContent = text;
+    $('mStatus').classList.remove('laeuft'); $('mStatus').classList.add('bereit'); $('mStatus').querySelector('span').textContent = text;
     $('mAbbr').classList.add('aus');
   }
   $('mStart').addEventListener('click', function(){
     if(lauf) return;
-    var i=0, p=0; $('mStatus').classList.add('laeuft'); $('mStatus').querySelector('span').textContent='Läuft';
+    var i=0, p=0; $('mStatus').classList.remove('bereit'); $('mStatus').classList.add('laeuft'); $('mStatus').querySelector('span').textContent='Läuft';
     $('mAbbr').classList.remove('aus');
     log('Start: '+(pf==='twitch'?'Twitch':'YouTube')+' · '+VODS[pf][0][0]);
     lauf = setInterval(function(){
@@ -1104,9 +1303,10 @@ select.ein option{background:#1b1e24}
     return '<svg class="wave" viewBox="0 0 102 20" preserveAspectRatio="none" fill="#34D399">'+r+'</svg>';
   }
   var FARBEN = [['#22d3ee','#a855f7'],['#10B981','#FBBF24'],['#9146FF','#FF4FD8'],['#E11D48','#FBBF24']];
-  var CLIPS = [['clip_01_clutch_1v4','WAS FÜR EIN','CLUTCH!','0:30'],['clip_02_letzter_headshot','LETZTER','HEADSHOT!','0:28'],['clip_03_danke_raid','DANKE FÜR','DEN RAID!','0:30'],['clip_04_das_ace','DAS IST','EIN ACE!','0:24']];
-  var VIDEOS = [['youtube_2026-12-13_Ranked_bis_Diamant','13.12.2026','3:12:40','2 140 MB','DIAMANT III','RANKED BIS','DIAMANT',FARBEN[0],''],
-                ['youtube_2026-12-11_Community-Games','11.12.2026','2:41:05','1 780 MB','HIGHLIGHTS','COMMUNITY','GAMES',FARBEN[2],'hl']];
+  /* [Name, Zeile 1, Zeile 2, Dauer, Untertitel-Höhe %, ohne Untertitel, Farben] – Höhen wie die Smart-Zonen der App (Trennlinie 39.5, Mitte 60, Unten 75) */
+  var CLIPS = [['clip_01_clutch_1v4','WAS FÜR EIN','CLUTCH!','0:30',39.5,false,FARBEN[0]],['clip_02_letzter_headshot','LETZTER','HEADSHOT!','0:28',60,false,FARBEN[1]],['clip_03_danke_raid','DANKE FÜR','DEN RAID!','0:30',39.5,false,FARBEN[2]],['clip_04_das_ace','DAS IST','EIN ACE!','0:24',75,false,FARBEN[3]]];
+  var VIDEOS = [['youtube_2026-12-13_Ranked_bis_Diamant','13.12.2026','3:12:40','2 140 MB','DIAMANT III','RANKED BIS','DIAMANT',FARBEN[0],'','',76,['UND DAS WAR','DIAMANT!'],false],
+                ['youtube_2026-12-11_Community-Games','11.12.2026','2:41:05','1 780 MB','HIGHLIGHTS','COMMUNITY','GAMES',FARBEN[2],'hl','',88,['DANKE FÜRS','ZUSCHAUEN!'],false]];
   var gewaehlt = {}, ansicht = 'clips', aktVideo = null;
   function papierkorb(btn, karte, liste, idx, neu){
     var t=null;
@@ -1120,12 +1320,13 @@ select.ein option{background:#1b1e24}
     var r=$('rasterClips'); $('zClips').textContent = CLIPS.length;
     if(!CLIPS.length){ r.innerHTML='<div class="m-leer">Keine Clips mehr. In der App entstehen sie bei jedem Durchlauf in Buffer_Ready.</div>'; return; }
     r.innerHTML = CLIPS.map(function(c,i){
-      return '<article class="mk glas'+(gewaehlt[c[0]]?' gewaehlt':'')+'" data-n="'+c[0]+'"><div class="th"><div class="fc2">'+STUDIO+'<span class="rgb-mini"></span><span class="tr-mini"></span>'+welle(i+1)+'<span class="rec">● REC</span></div><div class="gp2" style="--n1:'+FARBEN[i%4][0]+';--n2:'+FARBEN[i%4][1]+'">'+ARENA+'<span class="fk-mini"></span></div><div class="ut2"><span>'+c[1]+'</span><b>'+c[2]+'</b></div><span class="check">'+(gewaehlt[c[0]]?'✓':'')+'</span><span class="dauer">'+c[3]+'</span></div>'+
-        '<div class="nm">'+c[0]+'.mp4</div><div class="sub">#gaming #twitch #highlights</div><div class="reihe"><button class="mbtn">▶ Abspielen</button><button class="mbtn ic loesch">🗑</button></div></article>';
+      return '<article class="mk glas'+(gewaehlt[c[0]]?' gewaehlt':'')+'" data-n="'+c[0]+'"><div class="th"><div class="fc2">'+STUDIO+'<span class="rgb-mini"></span><span class="tr-mini"></span>'+welle(i+1)+'<span class="rec">● REC</span></div><div class="gp2" style="--n1:'+c[6][0]+';--n2:'+c[6][1]+'">'+ARENA+'<span class="fk-mini"></span></div><div class="ut2" style="top:'+c[4]+'%'+(c[5]?';display:none':'')+'"><span>'+c[1]+'</span><b>'+c[2]+'</b></div><span class="check">'+(gewaehlt[c[0]]?'✓':'')+'</span><span class="dauer">'+c[3]+'</span></div>'+
+        '<div class="nm">'+c[0]+'.mp4</div><div class="sub">#gaming #twitch #highlights</div><div class="reihe"><button class="mbtn">▶ Abspielen</button><button class="mbtn ic aa" title="Untertitel verschieben (Höhe, ohne Untertitel, neu rendern)">Aa</button><button class="mbtn ic loesch">🗑</button></div></article>';
     }).join('');
     r.querySelectorAll('.mk').forEach(function(k,i){
       var c = CLIPS[i];
       k.querySelector('.check').addEventListener('click', function(){ gewaehlt[c[0]]=!gewaehlt[c[0]]; zeichneClips(); bufferText(); });
+      k.querySelector('.aa').addEventListener('click', function(){ oeffneUt(c, 'clip'); });
       papierkorb(k.querySelector('.loesch'), k, CLIPS, c, function(){ delete gewaehlt[c[0]]; zeichneClips(); bufferText(); });
     });
   }
@@ -1146,13 +1347,14 @@ select.ein option{background:#1b1e24}
     r.innerHTML = VIDEOS.map(function(v){
       return '<article class="mk glas"><div class="th" style="--n1:'+v[7][0]+';--n2:'+v[7][1]+'">'+ARENA+'<span class="vign"></span><span class="rang '+v[8]+'"><i></i>'+v[4]+'</span><div class="th-titel">'+v[5]+'<b>'+v[6]+'</b></div><span class="cam-ov"><span>'+STUDIO+'<span class="tr-mini"></span></span></span><span class="play">▶</span><span class="dauer links">'+v[2]+' · '+v[3]+'</span></div>'+
         '<div class="nm">'+v[0]+'</div><div class="sub">Erstellt am '+v[1]+'</div>'+
-        '<div class="reihe"><button class="mbtn">▶ Abspielen</button><button class="mbtn ic loesch">🗑</button></div>'+
+        '<div class="reihe"><button class="mbtn">▶ Abspielen</button><button class="mbtn ic aa" title="Untertitel verschieben (Höhe, ohne Untertitel, neu rendern)">Aa</button><button class="mbtn ic loesch">🗑</button></div>'+
         '<div class="reihe"><button class="mbtn yt hoch">'+(v[9]?'Erneut hochladen':'⬆ Auf YouTube hochladen')+'</button><button class="mbtn ic" title="Im YouTube Studio öffnen + Datei markieren">↗</button></div>'+
         '<div class="st">'+(v[9]||'')+'</div></article>';
     }).join('');
     r.querySelectorAll('.mk').forEach(function(k,i){
       var v = VIDEOS[i];
       k.querySelector('.hoch').addEventListener('click', function(){ oeffneYt(v); });
+      k.querySelector('.aa').addEventListener('click', function(){ oeffneUt(v, 'video'); });
       papierkorb(k.querySelector('.loesch'), k, VIDEOS, v, zeichneVideos);
     });
   }
@@ -1209,6 +1411,123 @@ select.ein option{background:#1b1e24}
     },90);
   });
   zeichneClips(); zeichneVideos();
+
+  /* ---------- v1.0.3: Seiten, Hilfe-Tutorial, Einstellungen, Facecam, Untertitel-Player ---------- */
+  var SEITEN = {
+    dashboard:['Dashboard','Nach dem Stream: ein Klick, fertig ist dein Content.'],
+    einstellungen:['Einstellungen','Wird in config.json gespeichert und beim Start automatisch genutzt.'],
+    facecam:['Facecam-Vorschau','Prüfe, ob Gesicht und Ausschnitt passen, bevor du die Clips erstellst.']
+  };
+  function zeigeSeite(k){
+    app.querySelectorAll('.m-seite').forEach(function(e){ e.classList.toggle('aktiv', e.getAttribute('data-seite')===k); });
+    app.querySelectorAll('.nav-i').forEach(function(e){ e.classList.toggle('aktiv', e.getAttribute('data-seite')===k); });
+    $('mSeiteTitel').textContent = SEITEN[k][0]; $('mSeiteUnter').textContent = SEITEN[k][1];
+  }
+  document.querySelectorAll('.mock .nav-i').forEach(function(b){
+    b.addEventListener('click', function(){
+      var k = b.getAttribute('data-seite'), imDash = app.contains(b);
+      if(k==='clips'){ if(imDash) $('medien').scrollIntoView({behavior:'smooth', block:'start'}); return; }
+      zeigeSeite(k);
+      if(!imDash) app.closest('.vorschau').scrollIntoView({behavior:'smooth', block:'start'});
+    });
+  });
+  $('mAnzahl').addEventListener('input', function(){ $('mAnzahlW').textContent = this.value; });
+  $('mLaenge').addEventListener('input', function(){ $('mLaengeW').textContent = this.value+' s'; });
+  document.querySelectorAll('.intro-zeile').forEach(function(z){
+    var btn = z.querySelector('.mbtn'), name = z.querySelector('.intro-info span'), welche = z.getAttribute('data-io');
+    btn.addEventListener('click', function(){
+      var an = !z.classList.contains('gesetzt');
+      z.classList.toggle('gesetzt', an);
+      name.textContent = an ? welche+'_streamcreator.mp4' : (welche==='intro' ? 'Kein Intro gewählt' : 'Kein Outro gewählt');
+      btn.textContent = an ? 'Entfernen' : 'Datei wählen';
+    });
+  });
+  $('mFcBtn').addEventListener('click', function(){
+    var o = $('mFcOrig'); o.classList.add('laedt');
+    setTimeout(function(){ o.classList.remove('laedt'); }, 1100);
+  });
+
+  var TUT = [
+    ['Twitch/YouTube &amp; Buffer verbinden','Melde dich mit Twitch und/oder YouTube an (<b>Einstellungen → Profil &amp; Plattformen</b>). Verarbeitet werden nur VODs deines eigenen Kanals. Optional den Buffer-API-Key eintragen, damit Clips direkt in deine Buffer-Warteschlange gehen.'],
+    ['Facecam-Vorschau prüfen','Unter <b>Facecam-Vorschau</b> erzeugt die App das Original mit erkanntem Gesicht und das fertige 9:16-Layout. Passt der Ausschnitt nicht, Werte anpassen oder die Erkennung ausschalten.'],
+    ['VOD wählen &amp; Start drücken','Im <b>Dashboard</b> Twitch oder YouTube wählen, ein VOD nehmen und <b>Start</b> drücken. Die App schneidet bis zu 30 Highlight-Clips mit KI-Untertiteln und baut das 16:9-YouTube-Video.'],
+    ['Smart-Untertitel prüfen &amp; verschieben','Untertitel landen automatisch in der ruhigsten Zone, ohne HUD, Minimap oder Lebensleisten. In <b>Fertige Clips &amp; Buffer</b> öffnet <b>Aa</b> den Höhen-Regler mit gelber Hilfslinie, danach <b>Neu rendern</b>.'],
+    ['Posten, hochladen &amp; vom Handy steuern','Clips an <b>Buffer</b> senden, das 16:9-Video mit Intro &amp; Outro <b>auf YouTube hochladen</b>. Mit der Handy-Fernsteuerung (QR-Code + PIN) geht alles auch vom Sofa.']
+  ];
+  function tutorial(box){
+    var ov = box.querySelector(':scope > .tut-ov');
+    if(!ov){
+      ov = document.createElement('div'); ov.className='tut-ov';
+      ov.innerHTML = '<div class="tut-dlg glas" role="dialog" aria-label="Kurzanleitung"><div class="tut-kopf"><div class="hilfe-zeichen gross">?</div><div><h5>In 5 Schritten zum fertigen Content</h5><span class="hinweis">Kurzanleitung · jederzeit über „? Hilfe“ oben rechts</span></div><button class="mbtn x" aria-label="Schließen">✕</button></div>'+
+        '<div class="tut-schritt"><div class="tut-nr"></div><div><h6></h6><p></p></div></div>'+
+        '<div class="tut-fuss"><button class="mbtn tut-zurueck">Zurück</button><div class="tut-punkte">'+TUT.map(function(){return '<i></i>'}).join('')+'</div><button class="mbtn rasta tut-weiter">Weiter</button></div></div>';
+      box.appendChild(ov);
+      var i = 0;
+      var zeige = function(n){
+        i = n; ov.querySelector('.tut-nr').textContent = n+1;
+        ov.querySelector('h6').innerHTML = TUT[n][0]; ov.querySelector('.tut-schritt p').innerHTML = TUT[n][1];
+        ov.querySelectorAll('.tut-punkte i').forEach(function(p,k){ p.classList.toggle('akt', k===n); });
+        ov.querySelector('.tut-zurueck').style.visibility = n ? 'visible' : 'hidden';
+        ov.querySelector('.tut-weiter').textContent = n===TUT.length-1 ? 'Verstanden' : 'Weiter';
+      };
+      ov.zeige = zeige;
+      ov.querySelector('.x').addEventListener('click', function(){ ov.classList.remove('offen'); });
+      ov.addEventListener('click', function(e){ if(e.target===ov) ov.classList.remove('offen'); });
+      ov.querySelector('.tut-zurueck').addEventListener('click', function(){ if(i>0) zeige(i-1); });
+      ov.querySelector('.tut-weiter').addEventListener('click', function(){ if(i<TUT.length-1) zeige(i+1); else ov.classList.remove('offen'); });
+    }
+    ov.zeige(0); ov.classList.add('offen');
+  }
+  document.querySelectorAll('[data-hilfe]').forEach(function(b){ b.addEventListener('click', function(){ tutorial(b.closest('.mock')); }); });
+
+  /* Untertitel-Player (Aa) */
+  var utItem = null, utArt = 'clip';
+  function utBildBauen(item, art){
+    var b = $('utBild'); b.className = 'ut-bild '+(art==='clip'?'hoch':'quer');
+    var farben = art==='clip' ? item[6] : item[7];
+    b.style.setProperty('--n1', farben[0]); b.style.setProperty('--n2', farben[1]);
+    var txt = art==='clip' ? [item[1], item[2]] : item[11];
+    b.innerHTML = (art==='clip' ? '<div class="oben">'+STUDIO+'</div><div class="unten">'+ARENA+'</div><div class="naht"></div>' : '<div class="unten">'+ARENA+'</div>')+
+      '<div class="ut3" id="utTxt"><span>'+txt[0]+'</span><b>'+txt[1]+'</b></div><div class="ut-linie2" id="utLinie2"><span>Untertitel</span></div>';
+  }
+  function utZeige(){
+    var pos = +$('utH').value, ohne = $('utOhne2').checked;
+    $('utW').textContent = pos+' %';
+    $('utLinie2').style.top = pos+'%'; $('utLinie2').style.display = ohne ? 'none' : '';
+    var geaendert = pos !== utItem[utArt==='clip'?4:10] || ohne !== !!utItem[utArt==='clip'?5:12];
+    $('utRender2').classList.toggle('puls', geaendert);
+  }
+  function oeffneUt(item, art){
+    utItem = item; utArt = art;
+    var pi = art==='clip'?4:10, oi = art==='clip'?5:12;
+    $('utName').textContent = item[0]+'.mp4';
+    utBildBauen(item, art);
+    $('utTxt').style.top = item[pi]+'%'; $('utTxt').style.opacity = item[oi] ? 0 : 1;
+    $('utH').value = item[pi]; $('utOhne2').checked = !!item[oi];
+    $('utFort2').classList.remove('an'); utZeige();
+    $('utOv').classList.add('offen'); $('utOv').setAttribute('aria-hidden','false');
+  }
+  $('utH').addEventListener('input', utZeige);
+  $('utOhne2').addEventListener('change', utZeige);
+  $('utZu').addEventListener('click', function(){ $('utOv').classList.remove('offen'); $('utOv').setAttribute('aria-hidden','true'); });
+  $('utOv').addEventListener('click', function(e){ if(e.target===$('utOv')) $('utZu').click(); });
+  var utLauf = null;
+  $('utRender2').addEventListener('click', function(){
+    if(utLauf) return;
+    var p = 0, pos = +$('utH').value, ohne = $('utOhne2').checked, item = utItem, art = utArt;
+    $('utFort2').classList.add('an'); $('utRender2').classList.remove('puls');
+    utLauf = setInterval(function(){
+      p = Math.min(100, p+5); $('utBalken2').style.width = p+'%';
+      $('utFortText').textContent = p<100 ? 'Brenne Untertitel neu ein … '+p+' %' : '✓ Neu gerendert ('+(ohne?'ohne Untertitel':pos+' % von oben')+')';
+      if(p>=100){
+        clearInterval(utLauf); utLauf = null;
+        item[art==='clip'?4:10] = pos; item[art==='clip'?5:12] = ohne;
+        $('utTxt').style.top = pos+'%'; $('utTxt').style.opacity = ohne ? 0 : 1;
+        if(art==='clip') zeichneClips();
+      }
+    }, 60);
+  });
+
 
   /* ---------- Dekorativer Rasta-QR ---------- */
   var c = $('qr'), g = c.getContext('2d'), N = 29, M = c.width/ (N+4), o = M*2;
