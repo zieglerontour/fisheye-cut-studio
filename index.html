@@ -700,7 +700,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
       <svg class="ersatz" viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="46" fill="none" stroke="#10B981" stroke-width="10"/><circle cx="84" cy="84" r="18" fill="#FBBF24"/></svg>
     </div>
     <h1><span class="verlauf-text">Fisheye Cut Studio</span></h1>
-    <p class="lead">Nach dem Stream: ein Klick, fertig ist dein Content. Fisheye Cut Studio findet die besten Momente in deinem Twitch- oder YouTube-VOD, schneidet sie ins 9:16-Hochformat mit Facecam oben und Gameplay unten und brennt Smart-Untertitel ein, die Spiel-HUDs automatisch ausweichen, direkt auf deinem Windows-PC oder Mac. Bis zu 30 Clips pro Stream, auch bei 6–8-Stunden-Marathons. Die Clips schickst du mit einem Klick über Buffer an TikTok, Instagram und YouTube, den 16:9-Schnitt mit automatischem Intro &amp; Outro lädst du im eingebauten Upload-Studio direkt auf YouTube hoch.</p>
+    <p class="lead">Nach dem Stream: ein Klick, fertig ist dein Content. Fisheye Cut Studio findet die besten Momente in deinem Twitch- oder YouTube-VOD, schneidet sie ins 9:16-Hochformat mit Facecam oben und Gameplay unten und brennt Smart-Untertitel ein, die Spiel-HUDs automatisch ausweichen, direkt auf deinem Windows-PC oder Mac. Bis zu 30 Clips pro Stream, auch bei 6–8-Stunden-Marathons. Die Clips schickst du mit einem Klick über Buffer an TikTok, Instagram und YouTube, den 16:9-Schnitt (wahlweise Story / Let's Play mit Spiel-Intros &amp; Cutscenes oder kompakte Sprach-Highlights) mit automatischem Intro &amp; Outro lädst du im eingebauten Upload-Studio direkt auf YouTube hoch.</p>
     <div class="badges">
       <span class="badge"><i style="background:#9146FF"></i>Twitch &amp; YouTube OAuth</span>
       <span class="badge"><i style="background:#10B981"></i>2K 9:16 Facecam-Tracking</span>
@@ -710,6 +710,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
       <span class="badge"><i style="background:#FF0000"></i>YouTube-Upload-Studio</span>
       <span class="badge"><i style="background:#a855f7"></i>Intro &amp; Outro (16:9)</span>
       <span class="badge"><i style="background:#22d3ee"></i>16:9-Episoden-Modus</span>
+      <span class="badge"><i style="background:#FBBF24"></i>Story / Let's Play-Schnitt</span>
       <span class="badge"><i style="background:#10B981"></i>1-Klick-Buffer-Export</span>
       <span class="badge"><i style="background:#E11D48"></i>Handy-Fernsteuerung</span>
       <span class="badge"><i style="background:linear-gradient(135deg,#10b981,#facc15,#ef4444)"></i>5-Schritte-Tutorial</span>
@@ -813,6 +814,8 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
                   <div class="karte-kopf"><h5>16:9-YouTube-Video</h5></div>
                   <span class="hinweis block">Intro &amp; Outro kommen nur an das 16:9-Video, nie an die 9:16-Clips.</span>
                   <label class="schalter an" data-toggle style="margin:0 0 12px"><span class="spur"></span>Untertitel auch im 16:9-YouTube-Video</label>
+                  <label class="m-feld"><span>16:9-Schnitt-Modus</span><select class="ein" id="mModus"><option value="story" selected>Story / Let's Play (inkl. Spiel-Intros &amp; Cutscenes)</option><option value="sprache">Nur Sprach-Highlights (kompakt)</option></select></label>
+                  <span class="hinweis block" id="mModusHinweis" style="margin-bottom:12px">Behält das ganze Spiel: Die ersten 10 Minuten nach dem Start bleiben komplett, danach fliegt nur echter Leerlauf raus (über 18 Sekunden ohne Sprache und ohne Spiel-Ton).</span>
                   <label class="m-feld"><span>Max. Video-Länge pro Part</span><select class="ein" id="mPart"><option value="0">Aus (1 Gesamt-Video)</option><option value="15" selected>ca. 15 Minuten</option><option value="20">ca. 20 Minuten</option><option value="30">ca. 30 Minuten</option></select></label>
                   <span class="hinweis block">Episoden-Modus: Lange Videos werden in gleich lange Parts geteilt („Titel – Teil 1“, „Teil 2“ …), immer an der ruhigsten Stelle ohne Sprache (±2 Minuten). Jeder Part bekommt eigene Untertitel und Intro/Outro.</span>
                   <div class="intro-zeile gesetzt" data-io="intro"><div class="intro-symbol">▶</div><div class="intro-info"><b>Intro-Video (optional)</b><span>intro_streamcreator.mp4</span></div><button class="mbtn">Entfernen</button></div>
@@ -902,7 +905,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
           <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9146FF" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div>
             <div><h4>1-Klick-Export zu Buffer</h4><p>In „Fertige Clips &amp; Buffer“ prüfst du jeden Clip im Player, passt Titel und Hashtags an, hakst die besten an und schickst sie gesammelt an deine Buffer-Kanäle für TikTok, Instagram und YouTube.</p></div></div>
           <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="8" height="14" rx="1.5"/><rect x="13.5" y="5" width="8" height="14" rx="1.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg></div>
-            <div><h4>16:9-Episoden-Modus</h4><p>Lange Streams teilt die App auf Wunsch automatisch in knackige Parts von ca. 15, 20 oder 30 Minuten („Teil 1“, „Teil 2“ …). Geschnitten wird an ruhigen Sprechpausen statt stur nach der Uhr, und jeder Part bekommt eigene Untertitel und dein Intro &amp; Outro.</p></div></div>
+            <div><h4>16:9-Schnitt-Modi &amp; Episoden-Modus</h4><p>Für das 16:9-YouTube-Video wählst du zwei Schnitt-Modi: <b>Story / Let's Play</b> schützt die ersten 10 Minuten inkl. Spiel-Intro &amp; Cutscenes und kürzt danach nur echten Leerlauf (über 18 Sekunden ohne Sprache und Spiel-Ton). <b>Nur Sprach-Highlights (kompakt)</b> baut einen knappen Zusammenschnitt aus deinen besten gesprochenen Stellen. Perfekt dazu: Lange Streams teilt die App auf Wunsch automatisch in knackige Parts von ca. 15, 20 oder 30 Minuten („Teil 1“, „Teil 2“ …). Geschnitten wird an ruhigen Sprechpausen statt stur nach der Uhr, und jeder Part bekommt eigene Untertitel und dein Intro &amp; Outro.</p></div></div>
         </div>
       </div>
     </div>
@@ -1093,7 +1096,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
       <div class="schritt glas"><div class="zahl">2</div><h3>Start drücken</h3>
         <p>Die App lädt dein neuestes VOD (oder eins aus der Liste), findet die Highlights, setzt Facecam und Gameplay ins 9:16-Format und brennt die KI-Untertitel ein. Am PC oder per Handy.</p></div>
       <div class="schritt glas"><div class="zahl">3</div><h3>Prüfen &amp; posten</h3>
-        <p>Schau dir Clips und Videos im Player an. Die 9:16-Clips schickst du mit einem Klick an Buffer, das 16:9-Video (auf Wunsch in 15/20/30-Minuten-Parts geteilt) bekommt automatisch dein Intro &amp; Outro (oder nachträglich per 1-Klick) und geht mit Titel, Beschreibung, Tags, Thumbnail, Zeitplan und Playlist direkt auf YouTube.</p></div>
+        <p>Schau dir Clips und Videos im Player an. Die 9:16-Clips schickst du mit einem Klick an Buffer, das 16:9-Video (als Story / Let's Play oder kompakte Sprach-Highlights geschnitten, auf Wunsch in 15/20/30-Minuten-Parts geteilt) bekommt automatisch dein Intro &amp; Outro (oder nachträglich per 1-Klick) und geht mit Titel, Beschreibung, Tags, Thumbnail, Zeitplan und Playlist direkt auf YouTube.</p></div>
     </div>
   </div>
 </section>
@@ -1495,7 +1498,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
     ['Facecam-Vorschau prüfen','Unter <b>Facecam-Vorschau</b> erzeugt die App das Original mit erkanntem Gesicht und das fertige 9:16-Layout. Passt der Ausschnitt nicht, Werte anpassen oder die Erkennung ausschalten.'],
     ['VOD wählen &amp; Start drücken','Im <b>Dashboard</b> Twitch oder YouTube wählen, ein VOD nehmen und <b>Start</b> drücken. Die App schneidet bis zu 30 Highlight-Clips mit KI-Untertiteln und baut das 16:9-YouTube-Video.'],
     ['Smart-Untertitel prüfen &amp; verschieben','Untertitel landen automatisch in der ruhigsten Zone, ohne HUD, Minimap oder Lebensleisten. In <b>Fertige Clips &amp; Buffer</b> öffnet <b>Aa</b> den Höhen-Regler mit gelber Hilfslinie, danach <b>Neu rendern</b>.'],
-    ['Posten, hochladen &amp; vom Handy steuern','Clips an <b>Buffer</b> senden, das 16:9-Video mit Intro &amp; Outro <b>auf YouTube hochladen</b>. Lange Streams teilt der <b>Episoden-Modus</b> (Einstellungen → „Max. Video-Länge pro Part“) automatisch in Parts. Intro/Outro vergessen? Dann bei fertigen Videos einfach <b>Intro &amp; Outro anfügen</b> drücken. Mit der Handy-Fernsteuerung (QR-Code + PIN) geht alles auch vom Sofa.']
+    ['Posten, hochladen &amp; vom Handy steuern','Clips an <b>Buffer</b> senden, das 16:9-Video mit Intro &amp; Outro <b>auf YouTube hochladen</b>. Unter Einstellungen wählst du den <b>16:9-Schnitt-Modus</b> (Story / Let\'s Play oder Nur Sprach-Highlights). Lange Streams teilt der <b>Episoden-Modus</b> (Einstellungen → „Max. Video-Länge pro Part“) automatisch in Parts. Intro/Outro vergessen? Dann bei fertigen Videos einfach <b>Intro &amp; Outro anfügen</b> drücken. Mit der Handy-Fernsteuerung (QR-Code + PIN) geht alles auch vom Sofa.']
   ];
   function tutorial(box){
     var ov = box.querySelector(':scope > .tut-ov');
@@ -1596,6 +1599,12 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
   g.strokeStyle='#10B981'; g.lineWidth=M*.55; g.beginPath(); g.arc(m,m,M*1.9,0,Math.PI*2); g.stroke();
   g.fillStyle='#FBBF24'; g.beginPath(); g.arc(m,m,M*.85,0,Math.PI*2); g.fill();
 })();
+</script>
+<script>
+(function(){var m=document.getElementById('mModus'),h=document.getElementById('mModusHinweis');if(!m||!h)return;
+m.addEventListener('change',function(){h.textContent=m.value==='sprache'
+?'Kompakter Zusammenschnitt nur aus den Stellen, an denen du sprichst (ca. 12–15 Minuten). Stille Cutscenes und Spiel-Intros fliegen dabei raus.'
+:'Behält das ganze Spiel: Die ersten 10 Minuten nach dem Start bleiben komplett, danach fliegt nur echter Leerlauf raus (über 18 Sekunden ohne Sprache und ohne Spiel-Ton).';});})();
 </script>
 </body>
 </html>

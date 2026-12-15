@@ -1,4 +1,4 @@
 {
-  "version": "1.0.5",
-  "notes": "Intelligente 16:9-Episoden-Aufteilung an ruhigen Sprechpausen (15/20/30 Min)"
+  "version": "1.0.6",
+  "notes": "16:9-Schnitt-Modus Story/Lets Play (behaelt Spiel-Intros & Cutscenes)"
 }
