@@ -441,6 +441,7 @@ footer{margin-top:40px;border-top:1px solid var(--kante);background:rgba(10,12,1
 .mk .reihe .mbtn.ic{flex:none;width:38px;padding:8px 0}
 .mbtn.loesch.frage{flex:2!important;width:auto!important;padding:8px 10px!important;color:#fff;background:rgba(225,29,72,.25);border-color:rgba(225,29,72,.6)}
 .mbtn.io{flex:1;font-size:12.5px}
+.teil-chip{display:inline-block;margin-right:4px;padding:1px 8px;border-radius:99px;font-size:11px;font-weight:700;color:#22d3ee;background:rgba(34,211,238,.1);border:1px solid rgba(34,211,238,.35)}
 .mbtn.io.laeuft{color:#facc15;border-color:rgba(250,204,21,.45);opacity:1;cursor:default}
 .mbtn.io.fertig{color:#34D399;opacity:.9;cursor:default}
 .mk .st{min-height:18px;margin:8px 2px 0;font-size:12px;font-weight:600;color:#34D399}
@@ -708,6 +709,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
       <span class="badge"><i style="background:#FBBF24"></i>Bis zu 30 Clips pro Stream</span>
       <span class="badge"><i style="background:#FF0000"></i>YouTube-Upload-Studio</span>
       <span class="badge"><i style="background:#a855f7"></i>Intro &amp; Outro (16:9)</span>
+      <span class="badge"><i style="background:#22d3ee"></i>16:9-Episoden-Modus</span>
       <span class="badge"><i style="background:#10B981"></i>1-Klick-Buffer-Export</span>
       <span class="badge"><i style="background:#E11D48"></i>Handy-Fernsteuerung</span>
       <span class="badge"><i style="background:linear-gradient(135deg,#10b981,#facc15,#ef4444)"></i>5-Schritte-Tutorial</span>
@@ -811,6 +813,8 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
                   <div class="karte-kopf"><h5>16:9-YouTube-Video</h5></div>
                   <span class="hinweis block">Intro &amp; Outro kommen nur an das 16:9-Video, nie an die 9:16-Clips.</span>
                   <label class="schalter an" data-toggle style="margin:0 0 12px"><span class="spur"></span>Untertitel auch im 16:9-YouTube-Video</label>
+                  <label class="m-feld"><span>Max. Video-Länge pro Part</span><select class="ein" id="mPart"><option value="0">Aus (1 Gesamt-Video)</option><option value="15" selected>ca. 15 Minuten</option><option value="20">ca. 20 Minuten</option><option value="30">ca. 30 Minuten</option></select></label>
+                  <span class="hinweis block">Episoden-Modus: Lange Videos werden in gleich lange Parts geteilt („Titel – Teil 1“, „Teil 2“ …), immer an der ruhigsten Stelle ohne Sprache (±2 Minuten). Jeder Part bekommt eigene Untertitel und Intro/Outro.</span>
                   <div class="intro-zeile gesetzt" data-io="intro"><div class="intro-symbol">▶</div><div class="intro-info"><b>Intro-Video (optional)</b><span>intro_streamcreator.mp4</span></div><button class="mbtn">Entfernen</button></div>
                   <div class="intro-zeile gesetzt" data-io="outro"><div class="intro-symbol">■</div><div class="intro-info"><b>Outro-Video (optional)</b><span>outro_streamcreator.mp4</span></div><button class="mbtn">Entfernen</button></div>
                   <span class="hinweis block" style="margin-top:6px">.mp4, .mov oder .mkv. Auflösung, Bildrate und Ton (48 kHz, Stereo) gleicht die App automatisch an.</span>
@@ -897,6 +901,8 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
             <div><h4>Highlights automatisch finden</h4><p>Lautheit und Sprache werden analysiert, der lauteste Moment landet nach ein paar Sekunden im Clip. Bis zu 30 Clips pro Durchlauf, ideal für lange 6–8-Stunden-Streams. Anzahl (1–30) und Länge (10–90 s) stellst du selbst ein.</p></div></div>
           <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9146FF" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div>
             <div><h4>1-Klick-Export zu Buffer</h4><p>In „Fertige Clips &amp; Buffer“ prüfst du jeden Clip im Player, passt Titel und Hashtags an, hakst die besten an und schickst sie gesammelt an deine Buffer-Kanäle für TikTok, Instagram und YouTube.</p></div></div>
+          <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#22d3ee" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="8" height="14" rx="1.5"/><rect x="13.5" y="5" width="8" height="14" rx="1.5"/><path d="M6.5 9.5v5M17.5 9.5v5"/></svg></div>
+            <div><h4>16:9-Episoden-Modus</h4><p>Lange Streams teilt die App auf Wunsch automatisch in knackige Parts von ca. 15, 20 oder 30 Minuten („Teil 1“, „Teil 2“ …). Geschnitten wird an ruhigen Sprechpausen statt stur nach der Uhr, und jeder Part bekommt eigene Untertitel und dein Intro &amp; Outro.</p></div></div>
         </div>
       </div>
     </div>
@@ -904,7 +910,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
     <!-- (c) Medienverwaltung + YouTube-Upload-Studio -->
     <div class="vorschau" id="medien">
       <div class="vorschau-titel"><span class="nr">03</span><h3>Medienverwaltung &amp; YouTube-Upload-Studio</h3>
-        <p>9:16-Clips und 16:9-YouTube-Videos liegen getrennt. Clips gehen mit einem Klick an Buffer, Videos lädst du direkt aus der App auf YouTube hoch. Intro &amp; Outro kommen automatisch an jedes neue 16:9-Video oder nachträglich per 1-Klick mit „🎞 Intro &amp; Outro anfügen“ an fertige Videos. Probier „Aa“ (Untertitel-Höhe + Neu rendern), den Papierkorb, „Auf YouTube hochladen“ und „Intro &amp; Outro anfügen“ aus.</p></div>
+        <p>9:16-Clips und 16:9-YouTube-Videos liegen getrennt. Clips gehen mit einem Klick an Buffer, Videos (auf Wunsch als „Teil 1“, „Teil 2“ … aus dem Episoden-Modus) lädst du direkt aus der App auf YouTube hoch. Intro &amp; Outro kommen automatisch an jedes neue 16:9-Video oder nachträglich per 1-Klick mit „🎞 Intro &amp; Outro anfügen“ an fertige Videos. Probier „Aa“ (Untertitel-Höhe + Neu rendern), den Papierkorb, „Auf YouTube hochladen“ und „Intro &amp; Outro anfügen“ aus.</p></div>
       <div class="fenster">
         <div class="fenster-leiste"><span class="titel">Fisheye Cut Studio · Fertige Clips &amp; Buffer</span><span class="ctl"><span>—</span><span>▢</span><span>✕</span></span></div>
         <div class="mock medien mit-sb" id="medienApp" data-theme="rasta">
@@ -1087,7 +1093,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
       <div class="schritt glas"><div class="zahl">2</div><h3>Start drücken</h3>
         <p>Die App lädt dein neuestes VOD (oder eins aus der Liste), findet die Highlights, setzt Facecam und Gameplay ins 9:16-Format und brennt die KI-Untertitel ein. Am PC oder per Handy.</p></div>
       <div class="schritt glas"><div class="zahl">3</div><h3>Prüfen &amp; posten</h3>
-        <p>Schau dir Clips und Videos im Player an. Die 9:16-Clips schickst du mit einem Klick an Buffer, das 16:9-Video bekommt automatisch dein Intro &amp; Outro (oder nachträglich per 1-Klick) und geht mit Titel, Beschreibung, Tags, Thumbnail, Zeitplan und Playlist direkt auf YouTube.</p></div>
+        <p>Schau dir Clips und Videos im Player an. Die 9:16-Clips schickst du mit einem Klick an Buffer, das 16:9-Video (auf Wunsch in 15/20/30-Minuten-Parts geteilt) bekommt automatisch dein Intro &amp; Outro (oder nachträglich per 1-Klick) und geht mit Titel, Beschreibung, Tags, Thumbnail, Zeitplan und Playlist direkt auf YouTube.</p></div>
     </div>
   </div>
 </section>
@@ -1308,7 +1314,9 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
   var FARBEN = [['#22d3ee','#a855f7'],['#10B981','#FBBF24'],['#9146FF','#FF4FD8'],['#E11D48','#FBBF24']];
   /* [Name, Zeile 1, Zeile 2, Dauer, Untertitel-Höhe %, ohne Untertitel, Farben] – Höhen wie die Smart-Zonen der App (Trennlinie 39.5, Mitte 60, Unten 75) */
   var CLIPS = [['clip_01_clutch_1v4','WAS FÜR EIN','CLUTCH!','0:30',39.5,false,FARBEN[0]],['clip_02_letzter_headshot','LETZTER','HEADSHOT!','0:28',60,false,FARBEN[1]],['clip_03_danke_raid','DANKE FÜR','DEN RAID!','0:30',39.5,false,FARBEN[2]],['clip_04_das_ace','DAS IST','EIN ACE!','0:24',75,false,FARBEN[3]]];
-  var VIDEOS = [['youtube_2026-12-13_Ranked_bis_Diamant','13.12.2026','3:12:40','2 140 MB','DIAMANT III','RANKED BIS','DIAMANT',FARBEN[0],'','',76,['UND DAS WAR','DIAMANT!'],false,{angefuegt:[],laeuft:false}],
+  /* Index 14: [Teil, Teile] aus dem Episoden-Modus */
+  var VIDEOS = [['youtube_2026-12-13_Ranked_bis_Diamant_Teil_1','13.12.2026','14:52','690 MB','DIAMANT III','RANKED · TEIL 1','DIAMANT',FARBEN[0],'','',76,['UND DAS WAR','DIAMANT!'],false,{angefuegt:[],laeuft:false},[1,4]],
+                ['youtube_2026-12-13_Ranked_bis_Diamant_Teil_2','13.12.2026','15:06','702 MB','DIAMANT III','RANKED · TEIL 2','DIAMANT',FARBEN[1],'','',76,['JETZT WIRD','ES ERNST!'],false,{angefuegt:['intro','outro'],laeuft:false},[2,4]],
                 ['youtube_2026-12-11_Community-Games','11.12.2026','2:41:05','1 780 MB','HIGHLIGHTS','COMMUNITY','GAMES',FARBEN[2],'hl','',88,['DANKE FÜRS','ZUSCHAUEN!'],false,{angefuegt:['intro','outro'],laeuft:false}]];
   var gewaehlt = {}, ansicht = 'clips', aktVideo = null;
   function papierkorb(btn, karte, liste, idx, neu){
@@ -1378,7 +1386,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
     if(!VIDEOS.length){ r.innerHTML='<div class="m-leer">Noch keine fertigen YouTube-Videos. Sie entstehen bei jedem Durchlauf in YouTube_Ready.</div>'; return; }
     r.innerHTML = VIDEOS.map(function(v){
       return '<article class="mk glas"><div class="th" style="--n1:'+v[7][0]+';--n2:'+v[7][1]+'">'+ARENA+'<span class="vign"></span><span class="rang '+v[8]+'"><i></i>'+v[4]+'</span><div class="th-titel">'+v[5]+'<b>'+v[6]+'</b></div><span class="cam-ov"><span>'+STUDIO+'<span class="tr-mini"></span></span></span><span class="play">▶</span><span class="dauer links">'+v[2]+' · '+v[3]+'</span></div>'+
-        '<div class="nm">'+v[0]+'</div><div class="sub">Erstellt am '+v[1]+'</div>'+
+        '<div class="nm">'+v[0]+'</div><div class="sub">'+(v[14]?'<span class="teil-chip">Teil '+v[14][0]+' von '+v[14][1]+'</span> ':'')+'Erstellt am '+v[1]+'</div>'+
         '<div class="reihe"><button class="mbtn">▶ Abspielen</button><button class="mbtn ic aa" title="Untertitel verschieben (Höhe, ohne Untertitel, neu rendern)">Aa</button><button class="mbtn ic loesch">🗑</button></div>'+
         '<div class="reihe"><button class="mbtn yt hoch">'+(v[9]?'Erneut hochladen':'⬆ Auf YouTube hochladen')+'</button><button class="mbtn ic" title="Im YouTube Studio öffnen + Datei markieren">↗</button></div>'+
         '<div class="reihe">'+ioKnopf(v)+'</div>'+
@@ -1410,7 +1418,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
   function titelZahl(){ $('ytTitelZahl').textContent = $('ytTitel').value.length+' / 100'; }
   function oeffneYt(v){
     aktVideo=v; $('ytDatei').textContent=v[0]+'.mp4';
-    $('ytTitel').value = v[0].indexOf('Ranked')>-1 ? 'Ranked bis Diamant – der ganze Stream' : 'Community-Games mit euch – der ganze Stream';
+    $('ytTitel').value = v[14] ? 'Ranked bis Diamant – Teil '+v[14][0] : 'Community-Games mit euch – der ganze Stream';
     titelZahl(); $('ytBeschr').value=''; $('ytFort').classList.remove('an'); $('ytFertig').classList.remove('an');
     $('ytLos').disabled=false; $('ytLos').style.opacity='';
     $('ytDlg').classList.add('offen'); $('ytDlg').setAttribute('aria-hidden','false');
@@ -1487,7 +1495,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
     ['Facecam-Vorschau prüfen','Unter <b>Facecam-Vorschau</b> erzeugt die App das Original mit erkanntem Gesicht und das fertige 9:16-Layout. Passt der Ausschnitt nicht, Werte anpassen oder die Erkennung ausschalten.'],
     ['VOD wählen &amp; Start drücken','Im <b>Dashboard</b> Twitch oder YouTube wählen, ein VOD nehmen und <b>Start</b> drücken. Die App schneidet bis zu 30 Highlight-Clips mit KI-Untertiteln und baut das 16:9-YouTube-Video.'],
     ['Smart-Untertitel prüfen &amp; verschieben','Untertitel landen automatisch in der ruhigsten Zone, ohne HUD, Minimap oder Lebensleisten. In <b>Fertige Clips &amp; Buffer</b> öffnet <b>Aa</b> den Höhen-Regler mit gelber Hilfslinie, danach <b>Neu rendern</b>.'],
-    ['Posten, hochladen &amp; vom Handy steuern','Clips an <b>Buffer</b> senden, das 16:9-Video mit Intro &amp; Outro <b>auf YouTube hochladen</b>. Vergessen? Dann bei fertigen Videos einfach <b>Intro &amp; Outro anfügen</b> drücken. Mit der Handy-Fernsteuerung (QR-Code + PIN) geht alles auch vom Sofa.']
+    ['Posten, hochladen &amp; vom Handy steuern','Clips an <b>Buffer</b> senden, das 16:9-Video mit Intro &amp; Outro <b>auf YouTube hochladen</b>. Lange Streams teilt der <b>Episoden-Modus</b> (Einstellungen → „Max. Video-Länge pro Part“) automatisch in Parts. Intro/Outro vergessen? Dann bei fertigen Videos einfach <b>Intro &amp; Outro anfügen</b> drücken. Mit der Handy-Fernsteuerung (QR-Code + PIN) geht alles auch vom Sofa.']
   ];
   function tutorial(box){
     var ov = box.querySelector(':scope > .tut-ov');

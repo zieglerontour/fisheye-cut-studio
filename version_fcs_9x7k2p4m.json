@@ -1,4 +1,4 @@
 {
-  "version": "1.0.4",
-  "notes": "Nachtraegliches Intro & Outro bei fertigen 16:9-YouTube-Videos anfuegen"
+  "version": "1.0.5",
+  "notes": "Intelligente 16:9-Episoden-Aufteilung an ruhigen Sprechpausen (15/20/30 Min)"
 }
