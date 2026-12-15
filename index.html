@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fisheye Cut Studio – Highlight-Clips aus deinem Stream, lokal auf deinem PC</title>
-<meta name="description" content="Fisheye Cut Studio macht aus deinem Twitch- oder YouTube-Stream automatisch 9:16-Highlight-Clips mit Facecam-Tracking und KI-Untertiteln, schickt sie per Buffer an TikTok, Instagram und YouTube und lädt 16:9-Videos direkt auf YouTube hoch. Für Windows 10/11, Verarbeitung lokal auf deinem PC.">
+<meta name="description" content="Fisheye Cut Studio macht aus deinem Twitch- oder YouTube-Stream automatisch 9:16-Highlight-Clips mit Facecam-Tracking und KI-Untertiteln, schickt sie per Buffer an TikTok, Instagram und YouTube und lädt 16:9-Videos direkt auf YouTube hoch. Auch für lokale OBS-Aufnahmen, mit Live-Kanal-Statistiken und automatischer GPU-Erkennung. Für Windows 10/11 und macOS, Verarbeitung lokal auf deinem PC.">
 <meta name="theme-color" content="#0D0F12">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="apple-touch-icon" href="logo.png">
@@ -164,6 +164,15 @@ section{padding:70px 0}
 .pf-wahl button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:9px;border:0;border-radius:10px;background:transparent;color:var(--text2);font:700 14px var(--font);cursor:pointer;transition:.3s var(--ease)}
 .pf-wahl button svg{width:17px;height:17px}
 .pf-wahl button.aktiv[data-pf="twitch"]{background:linear-gradient(135deg,#7C3AED,#9146FF);color:#fff;box-shadow:0 6px 18px rgba(145,70,255,.35)}
+.pf-wahl button.aktiv[data-pf="lokal"]{background:linear-gradient(135deg,#059669,#10B981 55%,#FBBF24);color:#fff;box-shadow:0 6px 18px rgba(16,185,129,.35)}
+.pf-wahl button{white-space:nowrap;min-width:0}
+.lokal-box{display:flex;flex-direction:column;gap:8px}
+.lokal-datei{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid var(--kante);font-size:13px;min-width:0}
+.lokal-datei svg{width:18px;height:18px;flex:none;color:#34D399}
+.lokal-datei b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lokal-info{display:flex;flex-wrap:wrap;gap:6px}
+.lokal-info span{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.05);border:1px solid var(--kante);color:var(--text2)}
+.lokal-info span.ok{color:#34D399;border-color:rgba(16,185,129,.4);background:rgba(16,185,129,.1)}
 .pf-wahl button.aktiv[data-pf="youtube"]{background:linear-gradient(135deg,#DC2626,#FF0033);color:#fff;box-shadow:0 6px 18px rgba(255,0,51,.3)}
 .auswahl{flex:1;min-width:180px;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid var(--kante);font-size:13.5px}
 .vod-liste{margin-top:10px;display:grid;gap:6px}
@@ -253,6 +262,8 @@ section{padding:70px 0}
 .clip-meta .zeit{margin-left:auto;font-family:var(--mono);opacity:.85}
 .clip-fort{position:absolute;left:0;bottom:0;height:3px;background:var(--rasta);z-index:4;width:0}
 .feature-liste{display:grid;gap:14px}
+.feature-liste.v11{grid-template-columns:repeat(2,minmax(0,1fr));margin:-34px 0 70px}
+@media (max-width:860px){.feature-liste.v11{grid-template-columns:minmax(0,1fr);margin:-20px 0 48px}}
 .feature{display:flex;gap:14px;padding:18px}
 .feature .ic{width:42px;height:42px;border-radius:12px;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.05);border:1px solid var(--kante)}
 .feature .ic svg{width:21px;height:21px}
@@ -499,6 +510,35 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
 .status-chip.laeuft{color:#fde68a;font-weight:700;border-color:rgba(250,204,21,.55);background:rgba(250,204,21,.08)}
 .status-chip.laeuft i{background:#facc15;animation:pulsGelb 1.6s infinite;box-shadow:none}
 @keyframes pulsGelb{0%{box-shadow:0 0 0 0 rgba(250,204,21,.75)}70%{box-shadow:0 0 0 9px rgba(250,204,21,0)}100%{box-shadow:0 0 0 0 rgba(250,204,21,0)}}
+.hw-zeile{display:flex;flex-direction:column;gap:8px;margin:0 0 12px}
+.hw-badge{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:12px;background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.45);box-shadow:0 0 18px rgba(16,185,129,.15)}
+.hw-badge b{display:block;font-size:13px;color:#34D399}
+.hw-badge small{display:block;margin-top:2px;font-size:11.5px;color:var(--text2);line-height:1.45}
+.hw-punkt{flex:none;width:10px;height:10px;margin-top:4px;border-radius:50%;background:#22C55E;box-shadow:0 0 10px #22C55E}
+.hw-badge.laeuft{background:rgba(251,191,36,.08);border-color:rgba(251,191,36,.45)}.hw-badge.laeuft b{color:#FBBF24}.hw-badge.laeuft .hw-punkt{background:#FBBF24;box-shadow:0 0 10px #FBBF24;animation:puls 1s infinite}
+#mHwBtn{align-self:flex-start}
+.st-oben{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(0,1fr);gap:14px}
+.st-kacheln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.st-kacheln.vier{grid-template-columns:repeat(4,minmax(0,1fr))}
+.st-k{display:flex;flex-direction:column;gap:2px;padding:11px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--kante);min-width:0}
+.st-k b{font-size:19px;font-weight:800;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+.st-k span{font-size:11.5px;color:var(--text2)}
+.st-k em{font-style:normal;font-size:11px;font-weight:700;color:#34D399}
+.st-gross{font-size:34px;font-weight:800;line-height:1.1;background:linear-gradient(90deg,#25F4EE,#fff,#FE2C55);-webkit-background-clip:text;background-clip:text;color:transparent}
+.st-konto h5{display:flex;align-items:center;gap:8px}
+.st-punkt{width:10px;height:10px;border-radius:50%;display:inline-block}
+.st-konto.tw .st-punkt{background:#9146FF;box-shadow:0 0 8px #9146FF}.st-konto.yt .st-punkt{background:#FF0033;box-shadow:0 0 8px #FF0033}
+.st-konto.tw{box-shadow:inset 0 2px 0 rgba(145,70,255,.6)}.st-konto.yt{box-shadow:inset 0 2px 0 rgba(255,0,51,.55)}
+.st-liste{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.st-liste div{display:flex;justify-content:space-between;gap:10px;font-size:12px;padding:6px 9px;border-radius:9px;background:rgba(0,0,0,.2)}
+.st-liste span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text2)}.st-liste b{white-space:nowrap}
+.mk .up{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.mk .up .mbtn{width:100%;justify-content:center;padding:7px 8px;font-size:12px;border:0;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mbtn.short{background:linear-gradient(135deg,#CC0000,#FF0000 60%,#FF4D4D)}
+.mbtn.reel{background:linear-gradient(45deg,#F58529,#DD2A7B 45%,#8134AF 75%,#515BD4)}
+.mbtn.twup{background:linear-gradient(135deg,#772CE8,#9146FF 60%,#A970FF)}
+.mk .up .mbtn:disabled{opacity:.6;cursor:default}
+@media (max-width:860px){.st-oben{grid-template-columns:minmax(0,1fr)}.st-kacheln.vier{grid-template-columns:repeat(2,minmax(0,1fr))}.st-k b{font-size:16px}}
 .m-seite{display:none;flex-direction:column;gap:14px}
 .m-seite.aktiv{display:flex;animation:seiteRein .35s var(--ease)}
 @keyframes seiteRein{from{opacity:0;transform:translateY(8px)}}
@@ -700,7 +740,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
       <svg class="ersatz" viewBox="0 0 168 168" aria-hidden="true"><circle cx="84" cy="84" r="46" fill="none" stroke="#10B981" stroke-width="10"/><circle cx="84" cy="84" r="18" fill="#FBBF24"/></svg>
     </div>
     <h1><span class="verlauf-text">Fisheye Cut Studio</span></h1>
-    <p class="lead">Nach dem Stream: ein Klick, fertig ist dein Content. Fisheye Cut Studio findet die besten Momente in deinem Twitch- oder YouTube-VOD, schneidet sie ins 9:16-Hochformat mit Facecam oben und Gameplay unten und brennt Smart-Untertitel ein, die Spiel-HUDs automatisch ausweichen, direkt auf deinem Windows-PC oder Mac. Bis zu 30 Clips pro Stream, auch bei 6–8-Stunden-Marathons. Die Clips schickst du mit einem Klick über Buffer an TikTok, Instagram und YouTube, den 16:9-Schnitt (wahlweise Story / Let's Play mit Spiel-Intros &amp; Cutscenes oder kompakte Sprach-Highlights) mit automatischem Intro &amp; Outro lädst du im eingebauten Upload-Studio direkt auf YouTube hoch.</p>
+    <p class="lead">Nach dem Stream: ein Klick, fertig ist dein Content. Fisheye Cut Studio findet die besten Momente in deinem Twitch- oder YouTube-VOD oder deiner lokalen OBS-Aufnahme, schneidet sie ins 9:16-Hochformat mit Facecam oben und Gameplay unten und brennt Smart-Untertitel ein, die Spiel-HUDs automatisch ausweichen, direkt auf deinem Windows-PC oder Mac. Bis zu 30 Clips pro Stream, auch bei 6–8-Stunden-Marathons. Die Clips schickst du mit einem Klick über Buffer an TikTok, Instagram und YouTube oder einzeln als YouTube Shorts, Instagram Reels und per Twitch Upload, den 16:9-Schnitt (wahlweise Story / Let's Play mit Spiel-Intros &amp; Cutscenes oder kompakte Sprach-Highlights) mit automatischem Intro &amp; Outro lädst du im eingebauten Upload-Studio direkt auf YouTube hoch.</p>
     <div class="badges">
       <span class="badge"><i style="background:#9146FF"></i>Twitch &amp; YouTube OAuth</span>
       <span class="badge"><i style="background:#10B981"></i>2K 9:16 Facecam-Tracking</span>
@@ -712,6 +752,10 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
       <span class="badge"><i style="background:#22d3ee"></i>16:9-Episoden-Modus</span>
       <span class="badge"><i style="background:#FBBF24"></i>Story / Let's Play-Schnitt</span>
       <span class="badge"><i style="background:#10B981"></i>1-Klick-Buffer-Export</span>
+      <span class="badge"><i style="background:#10B981"></i>Lokale OBS-Aufnahmen</span>
+      <span class="badge"><i style="background:linear-gradient(135deg,#FF0000,#DD2A7B,#9146FF)"></i>Shorts, Reels &amp; Twitch Upload</span>
+      <span class="badge"><i style="background:#FBBF24"></i>Live-Kanal-Statistiken</span>
+      <span class="badge"><i style="background:#22C55E"></i>Auto-GPU-Erkennung</span>
       <span class="badge"><i style="background:#E11D48"></i>Handy-Fernsteuerung</span>
       <span class="badge"><i style="background:linear-gradient(135deg,#10b981,#facc15,#ef4444)"></i>5-Schritte-Tutorial</span>
       <span class="badge"><i style="background:conic-gradient(#10B981 0 33%,#FBBF24 0 66%,#E11D48 0)"></i>Rasta Studio &amp; Twitch Neon</span>
@@ -735,13 +779,13 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
     <!-- (a) Dashboard -->
     <div class="vorschau">
       <div class="vorschau-titel"><span class="nr">01</span><h3>Studio-Dashboard, Einstellungen &amp; Facecam</h3>
-        <p>Klick dich links durch Dashboard, Einstellungen und Facecam-Vorschau, wechsle das Farb-Theme, drück auf Start oder öffne oben rechts das 5-Schritte-Tutorial unter „? Hilfe“.</p></div>
+        <p>Klick dich links durch Dashboard (Twitch, YouTube oder „Lokale Aufnahme“), Einstellungen mit Hardware-Erkennung, Facecam-Vorschau und Statistiken, wechsle das Farb-Theme, drück auf Start oder öffne oben rechts das 5-Schritte-Tutorial unter „? Hilfe“.</p></div>
       <div class="fenster">
         <div class="fenster-leiste"><span class="titel">Fisheye Cut Studio</span><span class="ctl"><span>—</span><span>▢</span><span>✕</span></span></div>
         <div class="mock app" id="mockApp" data-theme="rasta">
           <aside class="sb glas">
             <div class="sb-marke"><img class="sb-logo" src="logo.png" alt="Fisheye Cut Studio" width="40" height="40" onerror="this.style.visibility='hidden'"><span class="sb-name1">Fisheye Cut Studio</span></div>
-            <button class="nav-i aktiv" data-seite="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</button><button class="nav-i" data-seite="einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</button><button class="nav-i" data-seite="facecam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg>Facecam-Vorschau</button><button class="nav-i" data-seite="clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Fertige Clips &amp; Buffer<em>12</em></button>
+            <button class="nav-i aktiv" data-seite="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</button><button class="nav-i" data-seite="einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</button><button class="nav-i" data-seite="facecam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg>Facecam-Vorschau</button><button class="nav-i" data-seite="clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Fertige Clips &amp; Buffer<em>12</em></button><button class="nav-i" data-seite="statistiken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistiken</button>
             <div class="sb-unten">
               <div class="label-k">Farb-Theme</div>
               <button class="theme-btn aktiv" data-theme-wahl="rasta"><span class="punkt rasta"></span>Rasta Studio</button>
@@ -778,6 +822,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
               <div class="pf-wahl" role="tablist" aria-label="Plattform">
                 <button class="aktiv" data-pf="twitch" role="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.3 3 3 6.4v13.2h4.5V22h2.6l2.4-2.4h3.6L21 14.8V3zm15.1 11-2.8 2.8h-4.5l-2.4 2.4v-2.4H5.9V4.6h13.5z"/><path d="M15.5 7.4h1.6v4.8h-1.6zM11.1 7.4h1.6v4.8h-1.6z"/></svg>Twitch</button>
                 <button data-pf="youtube" role="tab"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.6 12 4.6 12 4.6s-7 0-8.9.5A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12a31 31 0 0 0 .5 4.8 3 3 0 0 0 2.1 2.1c1.9.5 8.9.5 8.9.5s7 0 8.9-.5a3 3 0 0 0 2.1-2.1 31 31 0 0 0 .5-4.8 31 31 0 0 0-.5-4.8zM9.7 15V9l5.8 3z"/></svg>YouTube</button>
+                <button data-pf="lokal" role="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>Lokale Aufnahme</button>
               </div>
               <div class="zeile">
                 <button class="mbtn gold" id="mLaden"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></svg>VODs laden</button>
@@ -803,6 +848,8 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
                   <label class="m-feld"><span>Anzahl Clips <b id="mAnzahlW">12</b></span><input class="m-range" type="range" id="mAnzahl" min="1" max="30" step="1" value="12"></label>
                   <span class="m-tipp">✓ Bis zu 30 Clips pro Durchlauf, ideal für 6–8-Stunden-Streams</span>
                   <label class="m-feld"><span>Clip-Länge <b id="mLaengeW">30 s</b></span><input class="m-range" type="range" id="mLaenge" min="10" max="90" step="5" value="30"></label>
+                  <div class="hw-zeile"><div class="hw-badge"><i class="hw-punkt"></i><div><b>Erkanntes System: NVIDIA GPU → h264_nvenc optimiert</b><small id="mHwDetail">NVIDIA GeForce RTX 3060 · 32 GB RAM → Whisper medium · Untertitel per CUDA · geprüft heute, 18:40</small></div></div>
+                  <button class="mbtn" id="mHwBtn" title="Auto-Optimierung ausführen: Grafikkarte, Hardware-Encoder, CUDA und RAM prüfen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Hardware jetzt erkennen &amp; optimieren</button></div>
                   <div class="m-zeile2">
                     <label class="m-feld"><span>Whisper-Modell (Untertitel)</span><select class="ein"><option>medium</option><option>small</option><option>turbo</option><option>large-v3</option></select></label>
                     <label class="m-feld"><span>Video-Encoder</span><select class="ein"><option>Nvidia (NVENC)</option><option>AMD (AMF)</option><option>Apple (VideoToolbox)</option><option>CPU (libx264)</option></select></label>
@@ -823,6 +870,37 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
                   <span class="hinweis block" style="margin-top:6px">.mp4, .mov oder .mkv. Auflösung, Bildrate und Ton (48 kHz, Stereo) gleicht die App automatisch an.</span>
                 </div>
               </div>
+            </div>
+
+            <div class="m-seite" data-seite="statistiken">
+              <div class="st-oben">
+                <div class="karte glas">
+                  <div class="karte-kopf"><h5>Studio-Produktivität</h5><span class="hinweis">Aktualisiert: heute, 18:42</span></div>
+                  <div class="st-kacheln vier">
+                    <div class="st-k"><b>248</b><span>9:16-Clips erstellt</span><em>+24 diese Woche</em></div>
+                    <div class="st-k"><b>31</b><span>16:9-Videos erstellt</span><em>davon 14 Episoden-Parts</em></div>
+                    <div class="st-k"><b>19</b><span>Auf YouTube hochgeladen</span></div>
+                    <div class="st-k"><b>86,4 GB</b><span>Fertiges Material</span></div>
+                  </div>
+                </div>
+                <div class="karte glas st-tiktok">
+                  <div class="karte-kopf"><h5>TikTok &amp; Reels</h5><span class="hinweis">über Buffer</span></div>
+                  <div class="st-gross">112</div><span class="hinweis">Clips über Buffer gesendet</span>
+                </div>
+              </div>
+              <div class="m-zwei">
+                <div class="karte glas st-konto tw">
+                  <div class="karte-kopf"><h5><i class="st-punkt"></i>Twitch · @StreamCreator</h5></div>
+                  <div class="st-kacheln"><div class="st-k"><b>3.482</b><span>Follower</span></div><div class="st-k"><b>6.915</b><span>Aufrufe letzte 5 VODs</span></div><div class="st-k"><b>21.340</b><span>Aufrufe Top-5-Clips</span></div></div>
+                  <div class="st-liste"><div><span>Ranked bis Diamant 💎</span><b>1.904</b></div><div><span>Just Chatting &amp; Community-Games</span><b>1.488</b></div><div><span>Neues Spiel – Blind-Run</span><b>1.276</b></div></div>
+                </div>
+                <div class="karte glas st-konto yt">
+                  <div class="karte-kopf"><h5><i class="st-punkt"></i>YouTube · @StreamCreator</h5></div>
+                  <div class="st-kacheln"><div class="st-k"><b>12.700</b><span>Abonnenten</span></div><div class="st-k"><b>1,38 Mio.</b><span>Aufrufe gesamt</span></div><div class="st-k"><b>214</b><span>Videos gesamt</span></div></div>
+                  <div class="st-liste"><div><span>Ranked bis Diamant – Teil 1</span><b>8.412 · 👍 611</b></div><div><span>WAS FÜR EIN CLUTCH! #Shorts</span><b>23.950 · 👍 2.104</b></div><div><span>Community-Games mit euch</span><b>4.077 · 👍 298</b></div></div>
+                </div>
+              </div>
+              <span class="hinweis">Demo-Zahlen. Die App liest Kennzahlen deines eigenen Twitch- und YouTube-Kanals direkt von dort, nichts geht an einen Server des Entwicklers.</span>
             </div>
 
             <div class="m-seite" data-seite="facecam">
@@ -861,6 +939,17 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
     </div>
 
     <!-- (b) Clip -->
+    <div class="feature-liste v11">
+          <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/><circle cx="12" cy="13.5" r="2.5"/></svg></div>
+            <div><h4>Lokale OBS-Aufnahmen</h4><p>Neben Twitch und YouTube gibt es im Dashboard den Tab „Lokale Aufnahme“: Eigene Videodateien (.mp4, .mkv, .mov, .ts, .flv, .webm) schneidet die App direkt von der Festplatte, ganz ohne Download. Dein Original bleibt dabei unverändert.</p></div></div>
+          <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+            <div><h4>Live-Kanal-Statistiken</h4><p>Die neue Seite „Statistiken“ zeigt Abonnenten, Follower, Aufrufe und die Performance deiner letzten Videos und Top-Clips von Twitch und YouTube direkt in der App, dazu deine Studio-Zahlen: erstellte Clips, Videos, Episoden-Parts und Uploads.</p></div></div>
+          <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg></div>
+            <div><h4>All-in-One Clip-Upload-Studio</h4><p>Jeder 9:16-Clip hat eigene Buttons: „YouTube Shorts“ lädt ihn direkt hoch, „Instagram Reels“ postet ihn über Buffer oder die Instagram Graph API, „Twitch Upload“ öffnet den Twitch Video-Producer mit dem Clip schon markiert. 16:9-Videos gehen weiter mit „Auf YouTube hochladen“ und „Intro &amp; Outro anfügen“ raus.</p></div></div>
+          <div class="feature glas"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="#9146FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+            <div><h4>Automatische Hardware- &amp; GPU-Erkennung</h4><p>Beim ersten Start erkennt die App automatisch deine Grafikkarte (NVIDIA NVENC, AMD, Intel, Apple Silicon), CUDA und den Arbeitsspeicher und stellt Encoder und Whisper-Modell passend ein. Ein Klick auf „Hardware jetzt erkennen &amp; optimieren“ prüft alles erneut.</p></div></div>
+    </div>
+
     <div class="vorschau">
       <div class="vorschau-titel"><span class="nr">02</span><h3>9:16-Highlight-Clip</h3>
         <p>So kommt ein fertiger Clip aus der App: Facecam oben, Gameplay unten, Smart-Untertitel auf der ruhigsten Stelle, hier direkt auf der Naht.</p></div>
@@ -913,13 +1002,13 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
     <!-- (c) Medienverwaltung + YouTube-Upload-Studio -->
     <div class="vorschau" id="medien">
       <div class="vorschau-titel"><span class="nr">03</span><h3>Medienverwaltung &amp; YouTube-Upload-Studio</h3>
-        <p>9:16-Clips und 16:9-YouTube-Videos liegen getrennt. Clips gehen mit einem Klick an Buffer, Videos (auf Wunsch als „Teil 1“, „Teil 2“ … aus dem Episoden-Modus) lädst du direkt aus der App auf YouTube hoch. Intro &amp; Outro kommen automatisch an jedes neue 16:9-Video oder nachträglich per 1-Klick mit „🎞 Intro &amp; Outro anfügen“ an fertige Videos. Probier „Aa“ (Untertitel-Höhe + Neu rendern), den Papierkorb, „Auf YouTube hochladen“ und „Intro &amp; Outro anfügen“ aus.</p></div>
+        <p>9:16-Clips und 16:9-YouTube-Videos liegen getrennt. Clips gehen mit einem Klick an Buffer oder einzeln als YouTube Shorts, Instagram Reels und per Twitch Upload raus, Videos (auf Wunsch als „Teil 1“, „Teil 2“ … aus dem Episoden-Modus) lädst du direkt aus der App auf YouTube hoch. Intro &amp; Outro kommen automatisch an jedes neue 16:9-Video oder nachträglich per 1-Klick mit „🎞 Intro &amp; Outro anfügen“ an fertige Videos. Probier „Aa“ (Untertitel-Höhe + Neu rendern), den Papierkorb, die Upload-Buttons der Clips, „Auf YouTube hochladen“ und „Intro &amp; Outro anfügen“ aus.</p></div>
       <div class="fenster">
         <div class="fenster-leiste"><span class="titel">Fisheye Cut Studio · Fertige Clips &amp; Buffer</span><span class="ctl"><span>—</span><span>▢</span><span>✕</span></span></div>
         <div class="mock medien mit-sb" id="medienApp" data-theme="rasta">
           <aside class="sb glas">
             <div class="sb-marke"><img class="sb-logo" src="logo.png" alt="Fisheye Cut Studio" width="40" height="40" onerror="this.style.visibility='hidden'"><span class="sb-name1">Fisheye Cut Studio</span></div>
-            <button class="nav-i" data-seite="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</button><button class="nav-i" data-seite="einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</button><button class="nav-i" data-seite="facecam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg>Facecam-Vorschau</button><button class="nav-i aktiv" data-seite="clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Fertige Clips &amp; Buffer<em>12</em></button>
+            <button class="nav-i" data-seite="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Dashboard</button><button class="nav-i" data-seite="einstellungen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Einstellungen</button><button class="nav-i" data-seite="facecam"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="10" r="3"/><path d="M7 18c1-2.5 3-3.5 5-3.5s4 1 5 3.5"/></svg>Facecam-Vorschau</button><button class="nav-i aktiv" data-seite="clips"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 9h4M3 15h4M17 9h4M17 15h4"/></svg>Fertige Clips &amp; Buffer<em>12</em></button><button class="nav-i" data-seite="statistiken"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Statistiken</button>
             <div class="sb-unten">
               <div class="label-k">Farb-Theme</div>
               <button class="theme-btn aktiv" data-theme-wahl="rasta"><span class="punkt rasta"></span>Rasta Studio</button>
@@ -1094,9 +1183,9 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
       <div class="schritt glas"><div class="zahl">1</div><h3>Kanal verbinden</h3>
         <p>Melde dich mit Twitch oder Google/YouTube an. Das Passwort gibst du nur auf der echten Anmeldeseite ein, die App bekommt nur ein Token. Multistreamer verknüpfen einfach beide.</p></div>
       <div class="schritt glas"><div class="zahl">2</div><h3>Start drücken</h3>
-        <p>Die App lädt dein neuestes VOD (oder eins aus der Liste), findet die Highlights, setzt Facecam und Gameplay ins 9:16-Format und brennt die KI-Untertitel ein. Am PC oder per Handy.</p></div>
+        <p>Die App lädt dein neuestes VOD (oder eins aus der Liste) oder nimmt deine lokale OBS-Aufnahme ohne Download, findet die Highlights, setzt Facecam und Gameplay ins 9:16-Format und brennt die KI-Untertitel ein. Am PC oder per Handy.</p></div>
       <div class="schritt glas"><div class="zahl">3</div><h3>Prüfen &amp; posten</h3>
-        <p>Schau dir Clips und Videos im Player an. Die 9:16-Clips schickst du mit einem Klick an Buffer, das 16:9-Video (als Story / Let's Play oder kompakte Sprach-Highlights geschnitten, auf Wunsch in 15/20/30-Minuten-Parts geteilt) bekommt automatisch dein Intro &amp; Outro (oder nachträglich per 1-Klick) und geht mit Titel, Beschreibung, Tags, Thumbnail, Zeitplan und Playlist direkt auf YouTube.</p></div>
+        <p>Schau dir Clips und Videos im Player an. Die 9:16-Clips schickst du mit einem Klick an Buffer oder direkt als YouTube Short, Instagram Reel oder per Twitch Upload, das 16:9-Video (als Story / Let's Play oder kompakte Sprach-Highlights geschnitten, auf Wunsch in 15/20/30-Minuten-Parts geteilt) bekommt automatisch dein Intro &amp; Outro (oder nachträglich per 1-Klick) und geht mit Titel, Beschreibung, Tags, Thumbnail, Zeitplan und Playlist direkt auf YouTube.</p></div>
     </div>
   </div>
 </section>
@@ -1171,8 +1260,15 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
     twitch:[['Ranked bis Diamant 💎','vor 1 Tag','4:12:08',false],['Just Chatting & Community-Games','vor 3 Tagen','3:05:41',true],['Neues Spiel – Blind-Run','vor 5 Tagen','5:48:20',true]],
     youtube:[['Live: Speedrun-Versuche','vor 2 Tagen','2:44:10',false],['Sonntags-Stream mit Zuschauern','vor 6 Tagen','3:31:55',true],['Livestream: Bau-Projekt Teil 4','vor 9 Tagen','4:02:37',true]]
   };
-  var pf = 'twitch';
+  var pf = 'twitch', FOLDER_SVG = '<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\"><path d=\"M3 6.5A1.5 1.5 0 0 1 4.5 5H9l2 2.5h8.5A1.5 1.5 0 0 1 21 9v9.5a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z\"/></svg>';
   function zeigeVods(){
+    $('mLaden').lastChild.textContent = pf==='lokal' ? 'Aufnahme wählen' : 'VODs laden';
+    if(pf==='lokal'){
+      $('mVods').innerHTML = '<div class="lokal-box"><div class="lokal-datei">'+FOLDER_SVG+'<b>D:\\OBS\\2026-12-14 20-03-11.mkv</b></div><div class="lokal-info"><span>3:58:14</span><span>2560×1440 · 60 fps</span><span>14,6 GB</span><span class="ok">✓ Kein Download nötig</span><span class="ok">✓ Original bleibt erhalten</span></div></div>';
+      $('mVodHinweis').textContent = 'Eigene Aufnahme (z. B. OBS) direkt von der Festplatte: .mp4, .mkv, .mov, .ts, .flv, .webm';
+      $('mAuswahl').textContent = '2026-12-14 20-03-11.mkv';
+      return;
+    }
     $('mVods').innerHTML = VODS[pf].map(function(v){
       return '<div class="vod"><b>'+v[0]+'</b><span>'+v[1]+'</span>'+(v[3]?'<span class="ok">✓ Erledigt</span>':'')+'<span class="dauer">'+v[2]+'</span></div>';
     }).join('');
@@ -1184,10 +1280,10 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
       pf = b.getAttribute('data-pf');
       document.querySelectorAll('.pf-wahl button').forEach(function(x){x.classList.toggle('aktiv', x===b)});
       zeigeVods();
-      log('Plattform: '+(pf==='twitch'?'Twitch':'YouTube')+' · '+VODS[pf].length+' '+(pf==='twitch'?'VODs':'Livestreams')+' geladen');
+      log(pf==='lokal' ? 'Lokale Aufnahme gewählt: 2026-12-14 20-03-11.mkv (kein Download)' : 'Plattform: '+(pf==='twitch'?'Twitch':'YouTube')+' · '+VODS[pf].length+' '+(pf==='twitch'?'VODs':'Livestreams')+' geladen');
     });
   });
-  $('mLaden').addEventListener('click', function(){zeigeVods(); log((pf==='twitch'?'Twitch':'YouTube')+': letzte Streams geladen.')});
+  $('mLaden').addEventListener('click', function(){zeigeVods(); log(pf==='lokal' ? 'Aufnahme gewählt, Original bleibt unverändert.' : (pf==='twitch'?'Twitch':'YouTube')+': letzte Streams geladen.')});
   zeigeVods();
 
   function log(t){
@@ -1220,10 +1316,10 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
     if(lauf) return;
     var i=0, p=0; $('mStatus').classList.remove('bereit'); $('mStatus').classList.add('laeuft'); $('mStatus').querySelector('span').textContent='Läuft';
     $('mAbbr').classList.remove('aus');
-    log('Start: '+(pf==='twitch'?'Twitch':'YouTube')+' · '+VODS[pf][0][0]);
+    log(pf==='lokal' ? 'Start: Lokale Aufnahme · 2026-12-14 20-03-11.mkv' : 'Start: '+(pf==='twitch'?'Twitch':'YouTube')+' · '+VODS[pf][0][0]);
     lauf = setInterval(function(){
       if(p < 100) p++;
-      while(i < SCHRITTE.length && SCHRITTE[i][0] <= p){ log(SCHRITTE[i][2]); setze(p, SCHRITTE[i][1]); i++; }
+      while(i < SCHRITTE.length && SCHRITTE[i][0] <= p){ log(pf==='lokal' && i<2 ? (i ? 'Aufnahme bereit (2K, 60 fps), Original unverändert' : 'Lokale Aufnahme wird gelesen (kein Download) …') : SCHRITTE[i][2]); setze(p, SCHRITTE[i][1]); i++; }
       setze(p, SCHRITTE[Math.max(0,i-1)][1]);
       if(p>=100) stoppe('Fertig');
     }, 70);
@@ -1335,13 +1431,32 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
     if(!CLIPS.length){ r.innerHTML='<div class="m-leer">Keine Clips mehr. In der App entstehen sie bei jedem Durchlauf in Buffer_Ready.</div>'; return; }
     r.innerHTML = CLIPS.map(function(c,i){
       return '<article class="mk glas'+(gewaehlt[c[0]]?' gewaehlt':'')+'" data-n="'+c[0]+'"><div class="th"><div class="fc2">'+STUDIO+'<span class="rgb-mini"></span><span class="tr-mini"></span>'+welle(i+1)+'<span class="rec">● REC</span></div><div class="gp2" style="--n1:'+c[6][0]+';--n2:'+c[6][1]+'">'+ARENA+'<span class="fk-mini"></span></div><div class="ut2" style="top:'+c[4]+'%'+(c[5]?';display:none':'')+'"><span>'+c[1]+'</span><b>'+c[2]+'</b></div><span class="check">'+(gewaehlt[c[0]]?'✓':'')+'</span><span class="dauer">'+c[3]+'</span></div>'+
-        '<div class="nm">'+c[0]+'.mp4</div><div class="sub">#gaming #twitch #highlights</div><div class="reihe"><button class="mbtn">▶ Abspielen</button><button class="mbtn ic aa" title="Untertitel verschieben (Höhe, ohne Untertitel, neu rendern)">Aa</button><button class="mbtn ic loesch">🗑</button></div></article>';
+        '<div class="nm">'+c[0]+'.mp4</div><div class="sub">#gaming #twitch #highlights</div><div class="reihe"><button class="mbtn">▶ Abspielen</button><button class="mbtn ic aa" title="Untertitel verschieben (Höhe, ohne Untertitel, neu rendern)">Aa</button><button class="mbtn ic loesch">🗑</button></div>'+
+        '<div class="up"><button class="mbtn short" title="Als YouTube Short hochladen (#Shorts, Sichtbarkeit, Termin)">▶ YouTube Shorts</button><button class="mbtn reel" title="Als Instagram Reel posten (über Buffer oder Instagram Graph API)">📸 Instagram Reels</button><button class="mbtn twup" title="Ordner mit markiertem Clip + Twitch Video-Producer öffnen">🟣 Twitch Upload</button></div>'+
+        '<div class="st">'+(UPST[c[0]]||'')+'</div></article>';
     }).join('');
     r.querySelectorAll('.mk').forEach(function(k,i){
       var c = CLIPS[i];
+      clipUpload(k, c);
       k.querySelector('.check').addEventListener('click', function(){ gewaehlt[c[0]]=!gewaehlt[c[0]]; zeichneClips(); bufferText(); });
       k.querySelector('.aa').addEventListener('click', function(){ oeffneUt(c, 'clip'); });
       papierkorb(k.querySelector('.loesch'), k, CLIPS, c, function(){ delete gewaehlt[c[0]]; zeichneClips(); bufferText(); });
+    });
+  }
+  var UPST = {};
+  function clipUpload(k, c){
+    var st = k.querySelector('.st');
+    function setz(t){ UPST[c[0]] = t; st.textContent = t; }
+    k.querySelector('.short').addEventListener('click', function(){
+      var b=this, p=0; b.disabled=true;
+      var iv=setInterval(function(){ p+=10; st.textContent='⬆ Short wird hochgeladen … '+p+' %'; if(p>=100){ clearInterval(iv); b.disabled=false; setz('✓ Short (öffentlich) auf YouTube'); } },120);
+    });
+    k.querySelector('.reel').addEventListener('click', function(){
+      var b=this; b.disabled=true; st.textContent='⬆ Reel wird gesendet …';
+      setTimeout(function(){ b.disabled=false; setz('✓ Reel über Buffer geplant: morgen, 18:00'); },1100);
+    });
+    k.querySelector('.twup').addEventListener('click', function(){
+      setz('🟣 Twitch Video-Producer geöffnet, Clip im Ordner markiert');
     });
   }
   function bufferText(){
@@ -1461,6 +1576,7 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
   var SEITEN = {
     dashboard:['Dashboard','Nach dem Stream: ein Klick, fertig ist dein Content.'],
     einstellungen:['Einstellungen','Wird in config.json gespeichert und beim Start automatisch genutzt.'],
+    statistiken:['Statistiken','Twitch-, YouTube- & Studio-Kennzahlen auf einen Blick.'],
     facecam:['Facecam-Vorschau','Prüfe, ob Gesicht und Ausschnitt passen, bevor du die Clips erstellst.']
   };
   function zeigeSeite(k){
@@ -1475,6 +1591,11 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
       zeigeSeite(k);
       if(!imDash) app.closest('.vorschau').scrollIntoView({behavior:'smooth', block:'start'});
     });
+  });
+  $('mHwBtn').addEventListener('click', function(){
+    var b=this, bad=b.parentNode.querySelector('.hw-badge'), t=bad.querySelector('b'), d=$('mHwDetail');
+    b.disabled=true; bad.classList.add('laeuft'); t.textContent='Prüfe Hardware …'; d.textContent='Grafikkarte, Hardware-Encoder (kurzer Test-Encode), CUDA und Arbeitsspeicher';
+    setTimeout(function(){ b.disabled=false; bad.classList.remove('laeuft'); t.textContent='Erkanntes System: NVIDIA GPU → h264_nvenc optimiert'; d.textContent='NVIDIA GeForce RTX 3060 · 32 GB RAM → Whisper medium · Untertitel per CUDA · geprüft gerade eben'; }, 1600);
   });
   $('mAnzahl').addEventListener('input', function(){ $('mAnzahlW').textContent = this.value; });
   $('mLaenge').addEventListener('input', function(){ $('mLaengeW').textContent = this.value+' s'; });
@@ -1496,9 +1617,9 @@ button.nav-i:hover{color:var(--text);background:rgba(255,255,255,.05)}
   var TUT = [
     ['Twitch/YouTube &amp; Buffer verbinden','Melde dich mit Twitch und/oder YouTube an (<b>Einstellungen → Profil &amp; Plattformen</b>). Verarbeitet werden nur VODs deines eigenen Kanals. Optional den Buffer-API-Key eintragen, damit Clips direkt in deine Buffer-Warteschlange gehen.'],
     ['Facecam-Vorschau prüfen','Unter <b>Facecam-Vorschau</b> erzeugt die App das Original mit erkanntem Gesicht und das fertige 9:16-Layout. Passt der Ausschnitt nicht, Werte anpassen oder die Erkennung ausschalten.'],
-    ['VOD wählen &amp; Start drücken','Im <b>Dashboard</b> Twitch oder YouTube wählen, ein VOD nehmen und <b>Start</b> drücken. Die App schneidet bis zu 30 Highlight-Clips mit KI-Untertiteln und baut das 16:9-YouTube-Video.'],
+    ['VOD wählen &amp; Start drücken','Im <b>Dashboard</b> Twitch, YouTube oder <b>Lokale Aufnahme</b> (OBS-Datei, ohne Download) wählen, ein VOD nehmen und <b>Start</b> drücken. Die App schneidet bis zu 30 Highlight-Clips mit KI-Untertiteln und baut das 16:9-YouTube-Video.'],
     ['Smart-Untertitel prüfen &amp; verschieben','Untertitel landen automatisch in der ruhigsten Zone, ohne HUD, Minimap oder Lebensleisten. In <b>Fertige Clips &amp; Buffer</b> öffnet <b>Aa</b> den Höhen-Regler mit gelber Hilfslinie, danach <b>Neu rendern</b>.'],
-    ['Posten, hochladen &amp; vom Handy steuern','Clips an <b>Buffer</b> senden, das 16:9-Video mit Intro &amp; Outro <b>auf YouTube hochladen</b>. Unter Einstellungen wählst du den <b>16:9-Schnitt-Modus</b> (Story / Let\'s Play oder Nur Sprach-Highlights). Lange Streams teilt der <b>Episoden-Modus</b> (Einstellungen → „Max. Video-Länge pro Part“) automatisch in Parts. Intro/Outro vergessen? Dann bei fertigen Videos einfach <b>Intro &amp; Outro anfügen</b> drücken. Mit der Handy-Fernsteuerung (QR-Code + PIN) geht alles auch vom Sofa.']
+    ['Posten, hochladen &amp; vom Handy steuern','Clips an <b>Buffer</b> senden oder direkt als <b>YouTube Shorts</b>, <b>Instagram Reels</b> und per <b>Twitch Upload</b> veröffentlichen, das 16:9-Video mit Intro &amp; Outro <b>auf YouTube hochladen</b>. Unter Einstellungen wählst du den <b>16:9-Schnitt-Modus</b> (Story / Let\'s Play oder Nur Sprach-Highlights). Lange Streams teilt der <b>Episoden-Modus</b> (Einstellungen → „Max. Video-Länge pro Part“) automatisch in Parts. Intro/Outro vergessen? Dann bei fertigen Videos einfach <b>Intro &amp; Outro anfügen</b> drücken. Mit der Handy-Fernsteuerung (QR-Code + PIN) geht alles auch vom Sofa.']
   ];
   function tutorial(box){
     var ov = box.querySelector(':scope > .tut-ov');
